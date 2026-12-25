@@ -302,7 +302,7 @@ footer{font-size:14px;color:var(--mute);padding-bottom:40px}
   </div>
  </div>
 </section>
-<footer class="band"><div class="wrap" data-t="foot"></div><div class="wrap ver">v1.0.0</div></footer>
+<footer class="band"><div class="wrap" data-t="foot"></div><div class="wrap ver">v1.0.1</div></footer>
 
 <script>
 {
@@ -1317,7 +1317,7 @@ async function savePiece(){
  try{
   const old=MY.find(x=>x.id===id),prev=old&&Array.isArray(old.scans)?old.scans:[],sv=await impUpload(d.scans||[]);
   if(sv.ids.length)rec.scans=sv.ids;
-  if(sv.ok){d.scans=sv.ids.slice();imp.pages.forEach(p=>URL.revokeObjectURL(p.url));imp.pages=[]}   // pas de double envoi si l'enregistrement échoue puis est relancé
+  if(sv.ok){d.scans=sv.ids.slice();imp.pages.forEach(p=>URL.revokeObjectURL(p.url));imp.pages=[]}
   if(!sv.ok)alertLater=t('scanUpErr');
   if(store.mode==='db')await store.db.collection('data/users/'+store.uid).doc(id).set(rec);
   const i=MY.findIndex(x=>x.id===id),r={id,...rec};if(i>=0)MY[i]=r;else MY.unshift(r);
@@ -1561,7 +1561,7 @@ function renderImp(){
 }
 async function impRemove(i){
  const n=(S.draft.scans||[]).length;
- if(i<n){S.draft.scans=S.draft.scans.filter((_,j)=>j!==i)}   // l'asset est supprimé à l'enregistrement
+ if(i<n){S.draft.scans=S.draft.scans.filter((_,j)=>j!==i)}
  else{const p=imp.pages.splice(i-n,1)[0];if(p)URL.revokeObjectURL(p.url)}
  imp.big=null;renderImp();
 }
@@ -1735,7 +1735,7 @@ function hitNeck(el){
 svg.addEventListener('click',e=>{const g=e.target.closest('[data-p]');if(g)hitNeck(g)});
 svg.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const g=e.target.closest('[data-p]');if(g){e.preventDefault();hitNeck(g)}});
 
-const pickBtn=(k,x)=>{const ar=S.lang==='ar';const main=k==='maq'?(ar?x.ar:x.n):(ar?x.a:S.lang==='en'?x.e:x.n),sub='';   // un seul nom, dans la langue de l'interface (pas de traduction)
+const pickBtn=(k,x)=>{const ar=S.lang==='ar';const main=k==='maq'?(ar?x.ar:x.n):(ar?x.a:S.lang==='en'?x.e:x.n),sub='';
  const q=k==='maq'?mqEq(x):(()=>{const m=MAQ.find(y=>y.st.join()===x.st.join());return m?mqName(m):''})();
  return`<button class="pick" data-k="${k}" data-id="${x.id}" aria-pressed="${S.kind===k&&S.id===x.id}">${esc(main)}${sub?`<span class="${ar?'lat':'ar'}">${esc(sub)}</span>`:''}${q?`<span class="sub">= ${esc(q)}</span>`:''}</button>`};
 let iqT=null,iqK=0;
@@ -1957,7 +1957,7 @@ addEventListener('pointerdown',()=>actx(),{once:true,capture:true});
 
 function start(d){
  const ls=load();
- if(!ls.lang){const nl=String(navigator.language||'').slice(0,2).toLowerCase();if(nl==='ar'||nl==='en'){ls.lang=nl;if(nl==='en')ls.nm='en'}}   // première visite : langue de l'appareil
+ if(!ls.lang){const nl=String(navigator.language||'').slice(0,2).toLowerCase();if(nl==='ar'||nl==='en'){ls.lang=nl;if(nl==='en')ls.nm='en'}}
  S=Object.assign({tab:'explore',kind:'maq',id:'rast',ton:'0',tun:'csol',nm:'fr',lang:'fr',qt:false,q:null,absLv:'1',absOct:true,absLoop:false,absFree:'one',rhyC:'D..T..T.',iqa:'maqsum',iqBpm:'100',iqMode:'play',stats:{},prog:{},les:0,tuneS:'-1',aref:'440',tmode:'str',vl:12,va:0,vany:true,vcont:false,vmode:'man',vmaq:'rast',vsnap:'chr',vseq:'up',vloop:false,vding:true,pc:'1',bpm:'80',loop:false,edit:null,draft:null},ls,d||{});
  if(S.edit&&!S.draft)S.edit=null;
  if(!d||d.les==null){const i=LES.findIndex((_,i)=>!S.prog[i]);S.les=i<0?0:i}
