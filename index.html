@@ -207,6 +207,8 @@ footer{font-size:14px;color:var(--mute);padding-bottom:40px}
 .guide details{border-top:1px solid #4a3426;padding:9px 0}.guide summary{cursor:pointer;font-weight:700;color:var(--ivory);font-size:16px}
 .guide p,.guide li{color:#d8c7ae;font-size:15px;line-height:1.55;margin:8px 0 0}.guide ul,.guide ol{margin:6px 0 0;padding-inline-start:22px}
 .guide code,.rd code{background:#2a1911;border-radius:4px;padding:0 4px;font-size:14px}
+.sgroll{flex-basis:100%;overflow-x:auto;background:#1c120c;border:1px solid #4a3426;border-radius:12px;padding:4px 0}#sg-svg{display:block}#sg-svg .sg-ln{stroke:#3a281d;stroke-width:1}#sg-svg .sg-ton{stroke:#7a5a40;stroke-width:1.5}#sg-svg .sg-lb{fill:#b8a691;font-size:11px}#sg-svg .sg-n{cursor:pointer}#sg-svg .sg-n rect{fill:#c8963e}#sg-svg .sg-n.on rect{fill:#f4ead9}#sg-svg .sg-n.sel rect{stroke:#f4ead9;stroke-width:2}#sg-svg .sg-n.ok rect{fill:#2f9e7a}#sg-svg .sg-n.mid rect{fill:#c9a227}#sg-svg .sg-n.bad rect{fill:#b5523b}#sg-svg .sg-sy{fill:#e3d3bb;font-size:13px}#sg-svg .sg-nn{fill:#b8a691;font-size:10px}#sg-svg .sg-n.on .sg-nn{fill:#f4ead9}#sg-bpm,#sg-amp{width:150px}.note code{background:#2a1911;border-radius:4px;padding:0 4px;font-size:14px}#sg-svg .sg-n.on .sg-sy{fill:#fff;font-weight:700}#sg-dot{fill:#5ad1b8;stroke:#0d3b33;stroke-width:2}
+.sylls{display:flex;flex-wrap:wrap;gap:4px;align-items:center;flex-basis:100%}.syl{padding:2px 8px;border-radius:8px;background:#2a1911;color:#e3d3bb;font-size:14px}.syl.acc{font-weight:700;color:var(--ivory);outline:1px solid var(--brass)}.syl.end{margin-inline-end:10px}.sylls .note{font-size:13px;margin-inline-start:6px}
 </style>
 </head>
 <body>
@@ -241,6 +243,7 @@ footer{font-size:14px;color:var(--mute);padding-bottom:40px}
     <button id="tab-note" data-tab="note" data-t="tab_note">Trouver la note</button>
     <button id="tab-ear" data-tab="ear" data-t="tab_ear">À l'oreille</button>
     <button id="tab-pieces" data-tab="pieces" data-t="tab_pieces">Morceaux</button>
+    <button id="tab-sing" data-tab="sing" data-t="tab_sing">Chanter un texte</button>
    </div>
   </div>
 
@@ -313,7 +316,7 @@ footer{font-size:14px;color:var(--mute);padding-bottom:40px}
   </div>
  </div>
 </section>
-<footer class="band"><div class="wrap"><div class="guide inhelp" id="instHelp"></div></div><div class="wrap" data-t="foot"></div><div class="wrap ver">v1.4.2</div></footer>
+<footer class="band"><div class="wrap"><div class="guide inhelp" id="instHelp"></div></div><div class="wrap" data-t="foot"></div><div class="wrap ver">v1.5.0</div></footer>
 
 <script>
 {
@@ -496,7 +499,17 @@ const T={
   keyHelp:`Créez une clé sur console.anthropic.com (compte Console, facturé à l'usage). Elle reste uniquement dans ce navigateur et n'est envoyée qu'à l'API d'Anthropic ; ne l'utilisez pas sur un appareil partagé. Quelques centimes par page.`,
   keyBad:`Clé refusée : vérifiez qu'elle commence par « sk-ant- » et qu'elle est active sur console.anthropic.com.`,keyOk:`Clé enregistrée. Vous pouvez lancer la transcription.`,
   impRefuse:`Le service de transcription a refusé cette image.`,
-  instLink:`↓ Installer l'application (iPhone, Android)`,instHT:`Installer l'application (iPhone, Android)`,instHb:`<p>L'application s'installe gratuitement depuis le navigateur, sans passer par une boutique, à partir de la page <b>luth-maqams.github.io</b>. Une fois installée, elle s'ouvre en plein écran avec son icône et fonctionne hors connexion.</p><p><b>iPhone et iPad (Safari)</b></p><ol><li>Ouvrez la page dans Safari.</li><li>Touchez <b>Partager</b> (le carré avec une flèche vers le haut), en bas de l'écran sur iPhone, en haut sur iPad.</li><li>Faites défiler et touchez <b>« Sur l'écran d'accueil »</b>, puis <b>« Ajouter »</b>.</li></ol><p><b>Android (Chrome)</b></p><ol><li>Ouvrez la page dans Chrome.</li><li>Touchez <b>« Installer »</b> si Chrome le propose ; sinon, touchez le menu <b>⋮</b> en haut à droite, puis <b>« Installer l'application »</b> (ou « Ajouter à l'écran d'accueil »).</li><li>Confirmez : l'icône « Luth » apparaît sur l'écran d'accueil.</li></ol><p><b>Bon à savoir</b></p><ul><li>Micro : acceptez l'autorisation la première fois que vous l'allumez. Si vous l'avez refusée : sur iPhone, Réglages, puis Safari, puis Micro ; sur Android, menu ⋮ de Chrome, puis Paramètres, Paramètres des sites, Micro.</li><li>Mise à jour : fermez l'application et rouvrez-la. Le numéro de version est affiché en bas de page.</li><li>Vos réglages et vos scores restent sur chaque appareil : ils ne passent pas d'un téléphone à l'autre.</li></ul>`,instAsk:`Installez l'application pour l'ouvrir comme une app, même hors connexion.`,instIos:`Pour installer l'application sur l'iPhone : touchez Partager (carré avec une flèche), puis « Sur l'écran d'accueil ».`,instBtn:`Installer`,instClose:`Fermer`,
+  tab_sing:`Chanter un texte`,sgIntro:`Deux usages : <b>apprendre à chanter juste un texte</b> et <b>mettre un texte en musique</b>. Choisissez d'abord comment obtenir les notes (composées à partir du texte, relevées sur votre chant, ou tirées de votre voix parlée), puis entraînez-vous note par note ou en chantant en même temps que l'oud.`,sgM_rule:`Composer à partir du texte`,sgM_song:`Relever mon chant`,sgM_speech:`Ma parole en musique`,sgTip_rule:`L'application applique les règles de la mise en musique : une note par syllabe, la phrase monte vers la note forte du maqam (ghammaz) puis se pose sur la tonique ; virgule = suspension, point d'interrogation = montée. Vous pouvez ensuite corriger chaque note.`,sgTip_song:`Chantez le texte (20 secondes au plus). L'application relève vos notes, les cale sur le maqam choisi et attribue une note à chaque syllabe du texte.`,sgTip_speech:`Dites le texte naturellement (20 secondes au plus). L'application garde le rythme et la courbe de votre voix, l'agrandit, puis la cale sur les notes du maqam : votre phrase devient une mélodie.`,sgTxt:`Texte`,sgSyn:`Syllabes séparées par <b>-</b> (sinon découpage automatique, sauf en écriture arabe) ; <b>*</b> devant une syllabe accentuée ; <b>:</b> après une syllabe longue ; <b>. , ? !</b> en fin de mot pour finir ou suspendre la phrase. Exemple : <code>Le so-leil se lè-ve sur la *mer. Où vas-tu ce *soir ?</code>`,sgSylN:n=>`${n} syllabe${n>1?'s':''}`,sgReg:`Registre`,sgLow:`Grave (voix d'homme)`,sgHigh:`Aigu (voix de femme, d'enfant)`,sgComp:`Composer et écouter`,sgRec:`● Enregistrer`,sgRecStop:`■ Arrêter et analyser`,sgRecing:`Enregistrement en cours… Chantez ou parlez près du micro, puis touchez « Arrêter et analyser ».`,sgAmp:`Agrandir la courbe`,sgNone:`Aucune voix détectée. Rapprochez-vous du micro et recommencez.`,sgNoTxt:`Écrivez d'abord un texte.`,sgRollL:`Notes du texte, une barre par syllabe`,sgSel:`Touchez une barre pour l'entendre et la modifier. Hauteur = note, longueur = durée.`,sgUp:`▲ Plus haut`,sgDown:`▼ Plus bas`,sgLong:`+ Plus long`,sgShort:`− Plus court`,sgPlayN:`▶ Écouter les notes`,sgPlayRec:`▶ Notes + enregistrement`,sgPlayOrig:`▶ Enregistrement seul`,sgStopP:`■ Arrêter`,sgStep:`S'entraîner pas à pas`,sgSing:`Chanter en même temps`,sgAgain:`Réécouter la note`,sgSkip:`Passer`,sgTolL:`Tolérance`,sgAnyO:`Toutes les octaves`,sgGuide:`Oud pendant le chant`,sgPhone:`Avec des écouteurs, le micro n'entend que votre voix. Sinon, décochez « Oud pendant le chant ». Le point vert montre la note que vous chantez.`,sgEmpty_rule:`Écrivez un texte puis touchez « Composer et écouter ».`,sgEmpty_song:`Écrivez le texte, puis touchez « Enregistrer » et chantez-le.`,sgEmpty_speech:`Écrivez le texte, puis touchez « Enregistrer » et dites-le.`,sgStepNow:(s,n)=>`Chantez <b>${s}</b> sur <b>${n}</b> et tenez la note.`,sgReady:`Écoutez la première note… c'est parti dans un instant.`,sgScore:(k,n)=>`Résultat : <b>${k} / ${n}</b> syllabes justes. Vert = juste, jaune = presque, rouge = à retravailler.`,
+sgGh:`Comprendre : la voix, les mots et les notes`,
+sgGt1:`1. Ce qu'une note peut porter de la parole`,sgGb1:`<p>Une note a une <b>hauteur</b>, une <b>durée</b> et une <b>intensité</b>. On reconnaît les mots surtout grâce au <b>timbre</b> (la forme des voyelles et des consonnes), qu'aucune note ne contient.</p><p>Mais la mélodie de la parole porte beaucoup : le <b>rythme</b> et le nombre de syllabes, les <b>syllabes accentuées</b>, la <b>courbe</b> de la phrase (une question monte, une affirmation descend), l'émotion.</p><p>Conséquence : avec des notes seules, on ne devine pas une phrase inconnue ; mais quand on connaît le texte, on entend très bien si les notes « collent » aux mots. C'est le but de cet onglet.</p>`,
+sgGt2:`2. Les règles de la mise en musique (talḥīn)`,sgGb2:`<ul><li><b>Syllabique ou mélismatique</b> : une note par syllabe (clair, facile à comprendre) ou plusieurs notes sur une syllabe (ornement, émotion). Ici, une note par syllabe ; les mélismes sont regroupés.</li><li><b>Accent</b> : la syllabe accentuée va sur un temps fort, une note plus haute ou plus longue. Mettre l'accent musical sur une syllabe faible déforme le mot.</li><li><b>Longueur</b> : une syllabe longue reçoit une note longue. En arabe, la métrique (ʿarūḍ, codifiée par al-Khalīl au VIIIe siècle) distingue syllabes longues et brèves ; les voyelles longues (madd) accueillent naturellement les ornements.</li><li><b>Respiration</b> : on respire aux virgules et aux fins de phrase, jamais au milieu d'un mot.</li><li><b>En français</b>, l'accent tombe sur la dernière syllabe prononcée du groupe de mots, et le « e muet » se chante souvent comme une syllabe.</li></ul>`,
+sgGt3:`3. La courbe de la phrase dans un maqam`,sgGb3:`<p>Une phrase musicale ressemble à une phrase parlée : elle part, monte vers un sommet, puis se pose.</p><ul><li>Le <b>qarār</b> (la tonique) est la note de repos : une phrase qui finit par un point s'y pose.</li><li>Le <b>ghammaz</b> (la note forte du maqam, souvent la quarte ou la quinte) est une note de suspension : une phrase qui finit par une virgule s'y arrête, on attend la suite.</li><li>Une <b>question</b> monte vers la fin, comme la voix parlée.</li><li>Le <b>sommet</b> de la phrase tombe de préférence sur la syllabe accentuée la plus importante.</li></ul><p>C'est exactement ce que fait « Composer à partir du texte ». Le résultat est un point de départ : changez les notes à l'oreille jusqu'à ce que le texte sonne juste.</p>`,
+sgGt4:`4. La mélodie de la parole : les références`,sgGb4:`<ul><li><b>Leoš Janáček</b> a noté sur portée, à partir de la fin du XIXe siècle, des milliers de phrases entendues autour de lui (ses « mélodies de la parole ») et s'en est servi pour écrire ses opéras.</li><li><b>Steve Reich</b>, dans <i>Different Trains</i> (1988), fait rejouer par un quatuor à cordes la mélodie exacte de voix enregistrées.</li><li><b>L'illusion parole-chant</b> (Diana Deutsch, 1995) : une phrase parlée répétée plusieurs fois finit par sonner chantée. Le cerveau entend déjà des notes dans la parole.</li><li>Les <b>tambours parlants</b> d'Afrique de l'Ouest et les <b>langues sifflées</b> transmettent de vraies phrases avec la hauteur et le rythme seuls, parce que ces langues utilisent des tons.</li></ul><p>« Ma parole en musique » suit la même idée que Janáček et Reich.</p>`,
+sgGt5:`5. Relever un chant : comment fait l'application`,sgGb5:`<ol><li>Le micro mesure la hauteur de la voix vingt fois par seconde (algorithme YIN).</li><li>Une nouvelle note commence après un silence ou un saut de plus d'un demi-ton environ ; les bribes trop courtes sont ignorées.</li><li>Chaque note prend la hauteur médiane mesurée, puis est calée sur la note la plus proche du maqam, quarts de ton compris.</li><li>Le nombre de notes est ajusté au nombre de syllabes : notes voisines proches regroupées, ou note la plus longue partagée.</li><li>Les durées sont comparées à la durée la plus fréquente et arrondies (1 à 4 unités).</li></ol><p>Limites : vibrato large, glissandos, bruit de fond et écho gênent la mesure. Chantez net, une syllabe par note, dans une pièce calme.</p>`,
+sgGt6:`6. Mettre sa parole en musique : comment fait l'application`,sgGb6:`<ol><li>Les pics d'énergie de la voix repèrent les syllabes (autant que dans le texte).</li><li>Pour chaque syllabe, on prend la hauteur médiane de la voix parlée.</li><li>La voix parlée bouge peu (souvent quelques demi-tons seulement) : la courbe est agrandie autour de sa hauteur moyenne (×2 par défaut).</li><li>Chaque hauteur est calée sur le maqam ; le rythme parlé est gardé.</li></ol><p>Écoutez « Notes + enregistrement » : l'oud joue sur votre voix et vous entendez si la mélodie suit vos mots. Agrandissez la courbe si la mélodie est trop plate, réduisez-la si elle saute trop.</p>`,
+sgGt7:`7. Chanter juste un texte : la méthode`,sgGb7:`<ol><li><b>Dire le texte en rythme</b>, sans chanter, pour placer les syllabes.</li><li><b>Écouter la mélodie</b> à l'oud, plusieurs fois.</li><li><b>Chanter sur « la »</b>, sans les mots : seulement les notes.</li><li><b>Pas à pas</b> : chaque note est jouée, vous la chantez et la tenez ; un son confirme quand elle est juste.</li><li><b>Avec les mots, lentement</b> (tempo bas), puis plus vite.</li><li><b>Chanter en même temps</b> que l'oud, puis sans l'oud.</li><li><b>S'enregistrer</b> avec « Relever mon chant » et comparer les notes obtenues avec la mélodie voulue.</li></ol><p>Conseils : les voyelles portent la note, les consonnes doivent être brèves ; respirez avant la phrase, pas au milieu ; commencez avec la tolérance ± 50 cents, puis ± 30, puis ± 20.</p>`,
+sgGt8:`8. Écrire le texte pour l'application`,sgGb8:`<ul><li><b>-</b> sépare les syllabes : <code>so-leil</code>. Sans tirets, le découpage est automatique pour l'écriture latine ; en écriture arabe, mettez des tirets entre les syllabes.</li><li><b>*</b> devant une syllabe la marque accentuée : <code>a-*mour</code>.</li><li><b>:</b> après une syllabe la marque longue : <code>ya: *lay-li:</code>.</li><li><b>.</b> ou <b>!</b> en fin de mot : la phrase se pose ; <b>,</b> : elle reste suspendue ; <b>?</b> : elle monte.</li></ul><p>Vérifiez les petites cases sous le texte : elles montrent le découpage que l'application utilisera.</p>`,
+instLink:`↓ Installer l'application (iPhone, Android)`,instHT:`Installer l'application (iPhone, Android)`,instHb:`<p>L'application s'installe gratuitement depuis le navigateur, sans passer par une boutique, à partir de la page <b>luth-maqams.github.io</b>. Une fois installée, elle s'ouvre en plein écran avec son icône et fonctionne hors connexion.</p><p><b>iPhone et iPad (Safari)</b></p><ol><li>Ouvrez la page dans Safari.</li><li>Touchez <b>Partager</b> (le carré avec une flèche vers le haut), en bas de l'écran sur iPhone, en haut sur iPad.</li><li>Faites défiler et touchez <b>« Sur l'écran d'accueil »</b>, puis <b>« Ajouter »</b>.</li></ol><p><b>Android (Chrome)</b></p><ol><li>Ouvrez la page dans Chrome.</li><li>Touchez <b>« Installer »</b> si Chrome le propose ; sinon, touchez le menu <b>⋮</b> en haut à droite, puis <b>« Installer l'application »</b> (ou « Ajouter à l'écran d'accueil »).</li><li>Confirmez : l'icône « Luth » apparaît sur l'écran d'accueil.</li></ol><p><b>Bon à savoir</b></p><ul><li>Micro : acceptez l'autorisation la première fois que vous l'allumez. Si vous l'avez refusée : sur iPhone, Réglages, puis Safari, puis Micro ; sur Android, menu ⋮ de Chrome, puis Paramètres, Paramètres des sites, Micro.</li><li>Mise à jour : fermez l'application et rouvrez-la. Le numéro de version est affiché en bas de page.</li><li>Vos réglages et vos scores restent sur chaque appareil : ils ne passent pas d'un téléphone à l'autre.</li></ul>`,instAsk:`Installez l'application pour l'ouvrir comme une app, même hors connexion.`,instIos:`Pour installer l'application sur l'iPhone : touchez Partager (carré avec une flèche), puis « Sur l'écran d'accueil ».`,instBtn:`Installer`,instClose:`Fermer`,
   impRate:`Trop de demandes pour le moment : réessayez dans quelques minutes.`,impPdfErr:`Ce PDF n'a pas pu être lu. Faites une capture d'écran de chaque page et importez les images.`,impMax:`8 pages au plus : les suivantes ont été ignorées.`,
   impWarn:`Remarques de la transcription :`,scans:`Partition`,scanDel:`Retirer cette page`,scanUpErr:`Le morceau est enregistré, mais les images de la partition n'ont pas pu être gardées.`,
   my:`Mes morceaux`,newP:`+ Nouveau morceau`,edit:`Modifier`,ptitle:`Titre`,rhythm:`Rythme`,notesL:`Notes`,save:`Enregistrer`,cancel:`Annuler`,del:`Supprimer`,delC:`Confirmer la suppression`,
@@ -569,7 +582,17 @@ const T={
   keyHelp:`Create a key at console.anthropic.com (Console account, pay as you go). It stays only in this browser and is sent only to Anthropic's API; don't use it on a shared device. A few cents per page.`,
   keyBad:`Key rejected: check that it starts with "sk-ant-" and is active at console.anthropic.com.`,keyOk:`Key saved. You can start the transcription.`,
   impRefuse:`The transcription service declined this image.`,
-  instLink:`↓ Install the app (iPhone, Android)`,instHT:`Install the app (iPhone, Android)`,instHb:`<p>The app installs for free from the browser, without an app store, from the page <b>luth-maqams.github.io</b>. Once installed, it opens full screen with its icon and works offline.</p><p><b>iPhone and iPad (Safari)</b></p><ol><li>Open the page in Safari.</li><li>Tap <b>Share</b> (the square with an upward arrow), at the bottom of the screen on iPhone, at the top on iPad.</li><li>Scroll and tap <b>"Add to Home Screen"</b>, then <b>"Add"</b>.</li></ol><p><b>Android (Chrome)</b></p><ol><li>Open the page in Chrome.</li><li>Tap <b>"Install"</b> if Chrome offers it; otherwise tap the <b>⋮</b> menu at the top right, then <b>"Install app"</b> (or "Add to Home screen").</li><li>Confirm: the "Luth" icon appears on the home screen.</li></ol><p><b>Good to know</b></p><ul><li>Microphone: accept the permission the first time you turn it on. If you refused it: on iPhone, Settings, then Safari, then Microphone; on Android, Chrome's ⋮ menu, then Settings, Site settings, Microphone.</li><li>Updates: close the app and open it again. The version number is shown at the bottom of the page.</li><li>Your settings and scores stay on each device: they do not move from one phone to another.</li></ul>`,instAsk:`Install the app to open it like an app, even offline.`,instIos:`To install the app on iPhone: tap Share (square with an arrow), then "Add to Home Screen".`,instBtn:`Install`,instClose:`Close`,
+  tab_sing:`Sing a text`,sgIntro:`Two uses: <b>learning to sing a text in tune</b> and <b>setting a text to music</b>. First choose how to get the notes (composed from the text, taken from your singing, or drawn from your speaking voice), then practise note by note or by singing along with the oud.`,sgM_rule:`Compose from the text`,sgM_song:`Transcribe my singing`,sgM_speech:`My speech as music`,sgTip_rule:`The app applies the rules of text setting: one note per syllable, the phrase rises towards the strong note of the maqam (ghammaz) then settles on the tonic; comma = suspension, question mark = rise. You can then adjust each note.`,sgTip_song:`Sing the text (20 seconds at most). The app transcribes your notes, fits them to the chosen maqam and gives one note to each syllable of the text.`,sgTip_speech:`Say the text naturally (20 seconds at most). The app keeps the rhythm and contour of your voice, enlarges it, then fits it to the notes of the maqam: your sentence becomes a melody.`,sgTxt:`Text`,sgSyn:`Syllables separated by <b>-</b> (otherwise automatic split, except in Arabic script); <b>*</b> before a stressed syllable; <b>:</b> after a long syllable; <b>. , ? !</b> at the end of a word to end or suspend the phrase. Example: <code>The sun is ri-sing on the *sea. Where are you *go-ing ?</code>`,sgSylN:n=>`${n} syllable${n>1?'s':''}`,sgReg:`Register`,sgLow:`Low (male voice)`,sgHigh:`High (female, child voice)`,sgComp:`Compose and listen`,sgRec:`● Record`,sgRecStop:`■ Stop and analyse`,sgRecing:`Recording… Sing or speak close to the mic, then tap "Stop and analyse".`,sgAmp:`Enlarge the contour`,sgNone:`No voice detected. Move closer to the mic and try again.`,sgNoTxt:`Write a text first.`,sgRollL:`Notes of the text, one bar per syllable`,sgSel:`Tap a bar to hear it and change it. Height = pitch, length = duration.`,sgUp:`▲ Higher`,sgDown:`▼ Lower`,sgLong:`+ Longer`,sgShort:`− Shorter`,sgPlayN:`▶ Play the notes`,sgPlayRec:`▶ Notes + recording`,sgPlayOrig:`▶ Recording only`,sgStopP:`■ Stop`,sgStep:`Practise step by step`,sgSing:`Sing along`,sgAgain:`Hear the note again`,sgSkip:`Skip`,sgTolL:`Tolerance`,sgAnyO:`Any octave`,sgGuide:`Oud while singing`,sgPhone:`With headphones, the mic hears only your voice. Otherwise, untick "Oud while singing". The green dot shows the note you are singing.`,sgEmpty_rule:`Write a text then tap "Compose and listen".`,sgEmpty_song:`Write the text, then tap "Record" and sing it.`,sgEmpty_speech:`Write the text, then tap "Record" and say it.`,sgStepNow:(s,n)=>`Sing <b>${s}</b> on <b>${n}</b> and hold the note.`,sgReady:`Listen to the first note… starting in a moment.`,sgScore:(k,n)=>`Result: <b>${k} / ${n}</b> syllables in tune. Green = in tune, yellow = nearly, red = needs work.`,
+sgGh:`Understanding: voice, words and notes`,
+sgGt1:`1. What a note can carry from speech`,sgGb1:`<p>A note has a <b>pitch</b>, a <b>duration</b> and a <b>loudness</b>. We recognise words mostly through <b>timbre</b> (the shape of vowels and consonants), which no note contains.</p><p>But the melody of speech carries a lot: the <b>rhythm</b> and number of syllables, the <b>stressed syllables</b>, the <b>contour</b> of the sentence (a question rises, a statement falls), the emotion.</p><p>As a result, notes alone do not let you guess an unknown sentence; but when you know the text, you hear very well whether the notes "fit" the words. That is the aim of this tab.</p>`,
+sgGt2:`2. The rules of text setting (talḥīn)`,sgGb2:`<ul><li><b>Syllabic or melismatic</b>: one note per syllable (clear, easy to understand) or several notes on one syllable (ornament, emotion). Here, one note per syllable; melismas are merged.</li><li><b>Stress</b>: the stressed syllable goes on a strong beat, a higher or longer note. Putting the musical accent on a weak syllable distorts the word.</li><li><b>Length</b>: a long syllable gets a long note. In Arabic, metre (ʿarūḍ, codified by al-Khalīl in the 8th century) distinguishes long and short syllables; long vowels (madd) naturally carry ornaments.</li><li><b>Breathing</b>: breathe at commas and phrase endings, never in the middle of a word.</li><li><b>In English</b>, keep the word stress of the spoken language on strong beats; unstressed syllables go on weak beats and short notes.</li></ul>`,
+sgGt3:`3. The contour of the phrase in a maqam`,sgGb3:`<p>A musical phrase resembles a spoken sentence: it starts, rises to a peak, then settles.</p><ul><li>The <b>qarār</b> (tonic) is the note of rest: a phrase ending with a full stop settles on it.</li><li>The <b>ghammaz</b> (the strong note of the maqam, often the fourth or fifth) is a note of suspension: a phrase ending with a comma stops there, and we wait for what follows.</li><li>A <b>question</b> rises towards the end, like the speaking voice.</li><li>The <b>peak</b> of the phrase preferably falls on the most important stressed syllable.</li></ul><p>This is exactly what "Compose from the text" does. The result is a starting point: change the notes by ear until the text sounds right.</p>`,
+sgGt4:`4. The melody of speech: references`,sgGb4:`<ul><li><b>Leoš Janáček</b>, from the late 19th century, notated thousands of sentences he heard around him (his "speech melodies") and used them to write his operas.</li><li><b>Steve Reich</b>, in <i>Different Trains</i> (1988), has a string quartet replay the exact melody of recorded voices.</li><li><b>The speech-to-song illusion</b> (Diana Deutsch, 1995): a spoken phrase repeated several times ends up sounding sung. The brain already hears notes in speech.</li><li>West African <b>talking drums</b> and <b>whistled languages</b> convey real sentences with pitch and rhythm alone, because those languages use tones.</li></ul><p>"My speech as music" follows the same idea as Janáček and Reich.</p>`,
+sgGt5:`5. Transcribing a song: how the app does it`,sgGb5:`<ol><li>The mic measures the pitch of the voice twenty times a second (YIN algorithm).</li><li>A new note starts after a silence or a jump of more than about a semitone; fragments that are too short are ignored.</li><li>Each note takes the median measured pitch, then is fitted to the nearest note of the maqam, quarter tones included.</li><li>The number of notes is adjusted to the number of syllables: close neighbouring notes are merged, or the longest note is shared.</li><li>Durations are compared with the most common duration and rounded (1 to 4 units).</li></ol><p>Limits: wide vibrato, glides, background noise and echo disturb the measurement. Sing cleanly, one syllable per note, in a quiet room.</p>`,
+sgGt6:`6. Turning your speech into music: how the app does it`,sgGb6:`<ol><li>Energy peaks of the voice locate the syllables (as many as in the text).</li><li>For each syllable, the median pitch of the speaking voice is taken.</li><li>The speaking voice moves little (often only a few semitones): the contour is enlarged around its average pitch (×2 by default).</li><li>Each pitch is fitted to the maqam; the spoken rhythm is kept.</li></ol><p>Listen to "Notes + recording": the oud plays over your voice and you hear whether the melody follows your words. Enlarge the contour if the melody is too flat, reduce it if it jumps too much.</p>`,
+sgGt7:`7. Singing a text in tune: the method`,sgGb7:`<ol><li><b>Say the text in rhythm</b>, without singing, to place the syllables.</li><li><b>Listen to the melody</b> on the oud, several times.</li><li><b>Sing on "la"</b>, without the words: only the notes.</li><li><b>Step by step</b>: each note is played, you sing and hold it; a sound confirms when it is in tune.</li><li><b>With the words, slowly</b> (low tempo), then faster.</li><li><b>Sing along</b> with the oud, then without it.</li><li><b>Record yourself</b> with "Transcribe my singing" and compare the notes obtained with the intended melody.</li></ol><p>Tips: vowels carry the note, consonants should be short; breathe before the phrase, not in the middle; start with ± 50 cents tolerance, then ± 30, then ± 20.</p>`,
+sgGt8:`8. Writing the text for the app`,sgGb8:`<ul><li><b>-</b> separates syllables: <code>ri-sing</code>. Without hyphens, the split is automatic for Latin script; in Arabic script, put hyphens between syllables.</li><li><b>*</b> before a syllable marks it stressed: <code>*go-ing</code>.</li><li><b>:</b> after a syllable marks it long: <code>ya: *lay-li:</code>.</li><li><b>.</b> or <b>!</b> at the end of a word: the phrase settles; <b>,</b>: it stays suspended; <b>?</b>: it rises.</li></ul><p>Check the small boxes under the text: they show the split the app will use.</p>`,
+instLink:`↓ Install the app (iPhone, Android)`,instHT:`Install the app (iPhone, Android)`,instHb:`<p>The app installs for free from the browser, without an app store, from the page <b>luth-maqams.github.io</b>. Once installed, it opens full screen with its icon and works offline.</p><p><b>iPhone and iPad (Safari)</b></p><ol><li>Open the page in Safari.</li><li>Tap <b>Share</b> (the square with an upward arrow), at the bottom of the screen on iPhone, at the top on iPad.</li><li>Scroll and tap <b>"Add to Home Screen"</b>, then <b>"Add"</b>.</li></ol><p><b>Android (Chrome)</b></p><ol><li>Open the page in Chrome.</li><li>Tap <b>"Install"</b> if Chrome offers it; otherwise tap the <b>⋮</b> menu at the top right, then <b>"Install app"</b> (or "Add to Home screen").</li><li>Confirm: the "Luth" icon appears on the home screen.</li></ol><p><b>Good to know</b></p><ul><li>Microphone: accept the permission the first time you turn it on. If you refused it: on iPhone, Settings, then Safari, then Microphone; on Android, Chrome's ⋮ menu, then Settings, Site settings, Microphone.</li><li>Updates: close the app and open it again. The version number is shown at the bottom of the page.</li><li>Your settings and scores stay on each device: they do not move from one phone to another.</li></ul>`,instAsk:`Install the app to open it like an app, even offline.`,instIos:`To install the app on iPhone: tap Share (square with an arrow), then "Add to Home Screen".`,instBtn:`Install`,instClose:`Close`,
   impRate:`Too many requests right now: try again in a few minutes.`,impPdfErr:`This PDF could not be read. Take a screenshot of each page and import the images.`,impMax:`8 pages at most: the rest were ignored.`,
   impWarn:`Transcription notes:`,scans:`Score`,scanDel:`Remove this page`,scanUpErr:`The piece is saved, but the score images could not be kept.`,
   my:`My pieces`,newP:`+ New piece`,edit:`Edit`,ptitle:`Title`,rhythm:`Rhythm`,notesL:`Notes`,save:`Save`,cancel:`Cancel`,del:`Delete`,delC:`Confirm deletion`,
@@ -642,7 +665,17 @@ const T={
   keyHelp:`أنشئ مفتاحاً على console.anthropic.com (حساب Console، يُدفع حسب الاستخدام). يبقى في هذا المتصفح فقط ولا يُرسل إلا إلى واجهة Anthropic؛ لا تستعمله على جهاز مشترك. بضعة سنتيمات لكل صفحة.`,
   keyBad:`رُفض المفتاح: تأكد أنه يبدأ بـ «sk-ant-» وأنه مفعّل على console.anthropic.com.`,keyOk:`حُفظ المفتاح. يمكنك بدء النسخ.`,
   impRefuse:`رفضت خدمة النسخ هذه الصورة.`,
-  instLink:`↓ تثبيت التطبيق (iPhone، Android)`,instHT:`تثبيت التطبيق (iPhone، Android)`,instHb:`<p>يُثبَّت التطبيق مجانًا من المتصفح، دون متجر تطبيقات، انطلاقًا من الصفحة <b>luth-maqams.github.io</b>. بعد التثبيت يُفتح بملء الشاشة بأيقونته ويعمل دون اتصال.</p><p><b>iPhone وiPad (Safari)</b></p><ol><li>افتح الصفحة في Safari.</li><li>المس <b>«مشاركة»</b> (المربع ذو السهم المتجه إلى الأعلى)، أسفل الشاشة على iPhone وأعلاها على iPad.</li><li>مرّر والمس <b>«إضافة إلى الشاشة الرئيسية»</b>، ثم <b>«إضافة»</b>.</li></ol><p><b>Android (Chrome)</b></p><ol><li>افتح الصفحة في Chrome.</li><li>المس <b>«تثبيت»</b> إن اقترحه Chrome؛ وإلا فالمس القائمة <b>⋮</b> أعلى الشاشة، ثم <b>«تثبيت التطبيق»</b> (أو «إضافة إلى الشاشة الرئيسية»).</li><li>أكّد: تظهر أيقونة «Luth» على الشاشة الرئيسية.</li></ol><p><b>معلومات مفيدة</b></p><ul><li>الميكروفون: اقبل الإذن عند تشغيله أول مرة. إن رفضته: على iPhone، الإعدادات ثم Safari ثم الميكروفون؛ على Android، قائمة ⋮ في Chrome ثم الإعدادات ثم إعدادات المواقع ثم الميكروفون.</li><li>التحديث: أغلق التطبيق وافتحه من جديد. رقم الإصدار ظاهر أسفل الصفحة.</li><li>إعداداتك ونتائجك تبقى على كل جهاز: لا تنتقل من هاتف إلى آخر.</li></ul>`,instAsk:`ثبّت التطبيق لتفتحه كتطبيق، حتى دون اتصال.`,instIos:`لتثبيت التطبيق على iPhone: المس «مشاركة» (مربع بسهم)، ثم «إضافة إلى الشاشة الرئيسية».`,instBtn:`تثبيت`,instClose:`إغلاق`,
+  tab_sing:`غناء نص`,sgIntro:`استعمالان: <b>تعلّم غناء نص بدقة</b> و<b>تلحين نص</b>. اختر أولاً طريقة الحصول على النغمات (تلحين من النص، أو تدوين غنائك، أو استخراجها من صوتك وأنت تتكلم)، ثم تدرّب نغمة نغمة أو بالغناء مع العود.`,sgM_rule:`تلحين من النص`,sgM_song:`تدوين غنائي`,sgM_speech:`كلامي لحناً`,sgTip_rule:`يطبّق التطبيق قواعد التلحين: نغمة لكل مقطع، تصعد الجملة نحو غمّاز المقام ثم تستقر على القرار؛ الفاصلة = تعليق، علامة الاستفهام = صعود. يمكنك بعد ذلك تعديل كل نغمة.`,sgTip_song:`غنِّ النص (20 ثانية على الأكثر). يدوّن التطبيق نغماتك ويضبطها على المقام المختار ويعطي كل مقطع من النص نغمة.`,sgTip_speech:`قل النص بشكل طبيعي (20 ثانية على الأكثر). يحتفظ التطبيق بإيقاع صوتك ومنحناه، ويكبّره، ثم يضبطه على نغمات المقام: تصبح جملتك لحناً.`,sgTxt:`النص`,sgSyn:`افصل المقاطع بـ <b>-</b> (وإلا فالتقطيع تلقائي، إلا في الكتابة العربية)؛ <b>*</b> قبل المقطع المنبور؛ <b>:</b> بعد المقطع الطويل؛ <b>. ، ؟ !</b> في آخر الكلمة لإنهاء الجملة أو تعليقها. مثال: <code>يا-لي-لي *يا-عي-ني.</code>`,sgSylN:n=>`${n} مقطع`,sgReg:`الطبقة`,sgLow:`منخفضة (صوت رجل)`,sgHigh:`عالية (صوت امرأة أو طفل)`,sgComp:`لحّن واستمع`,sgRec:`● سجّل`,sgRecStop:`■ أوقف وحلّل`,sgRecing:`جارٍ التسجيل… غنِّ أو تكلّم قرب الميكروفون، ثم المس «أوقف وحلّل».`,sgAmp:`تكبير المنحنى`,sgNone:`لم يُكتشف أي صوت. اقترب من الميكروفون وأعد المحاولة.`,sgNoTxt:`اكتب نصاً أولاً.`,sgRollL:`نغمات النص، شريط لكل مقطع`,sgSel:`المس شريطاً لتسمعه وتعدّله. الارتفاع = النغمة، الطول = المدة.`,sgUp:`▲ أعلى`,sgDown:`▼ أخفض`,sgLong:`+ أطول`,sgShort:`− أقصر`,sgPlayN:`▶ استمع إلى النغمات`,sgPlayRec:`▶ النغمات + التسجيل`,sgPlayOrig:`▶ التسجيل وحده`,sgStopP:`■ أوقف`,sgStep:`تدرّب خطوة خطوة`,sgSing:`غنِّ في الوقت نفسه`,sgAgain:`أعد سماع النغمة`,sgSkip:`تخطَّ`,sgTolL:`السماحية`,sgAnyO:`كل الدواوين`,sgGuide:`العود أثناء الغناء`,sgPhone:`مع سماعات الأذن لا يسمع الميكروفون إلا صوتك. وإلا فألغِ «العود أثناء الغناء». النقطة الخضراء تُظهر النغمة التي تغنّيها.`,sgEmpty_rule:`اكتب نصاً ثم المس «لحّن واستمع».`,sgEmpty_song:`اكتب النص، ثم المس «سجّل» وغنِّه.`,sgEmpty_speech:`اكتب النص، ثم المس «سجّل» وقله.`,sgStepNow:(s,n)=>`غنِّ <b>${s}</b> على <b>${n}</b> وأطِل النغمة.`,sgReady:`استمع إلى النغمة الأولى… نبدأ بعد لحظة.`,sgScore:(k,n)=>`النتيجة: <b>${k} / ${n}</b> مقاطع صحيحة. الأخضر = صحيح، الأصفر = قريب، الأحمر = يحتاج إلى تمرين.`,
+sgGh:`الفهم: الصوت والكلمات والنغمات`,
+sgGt1:`1. ما الذي تحمله النغمة من الكلام`,sgGb1:`<p>للنغمة <b>ارتفاع</b> و<b>مدة</b> و<b>شدة</b>. نتعرّف على الكلمات أساساً من <b>الجَرْس</b> (شكل الحروف الصائتة والصامتة)، ولا تحمله أي نغمة.</p><p>لكن لحن الكلام يحمل الكثير: <b>الإيقاع</b> وعدد المقاطع، و<b>المقاطع المنبورة</b>، و<b>منحنى</b> الجملة (السؤال يصعد والخبر يهبط)، والعاطفة.</p><p>النتيجة: بالنغمات وحدها لا نخمّن جملة مجهولة، لكن حين نعرف النص نسمع جيداً هل «تنطبق» النغمات على الكلمات. هذا هدف هذا القسم.</p>`,
+sgGt2:`2. قواعد التلحين`,sgGb2:`<ul><li><b>مقطعي أو مزخرف</b>: نغمة لكل مقطع (واضح وسهل الفهم) أو عدة نغمات على مقطع واحد (زخرفة وعاطفة). هنا نغمة لكل مقطع، وتُجمع الزخارف.</li><li><b>النبر</b>: يقع المقطع المنبور على ضربة قوية أو نغمة أعلى أو أطول. وضع النبر الموسيقي على مقطع ضعيف يشوّه الكلمة.</li><li><b>الطول</b>: المقطع الطويل يأخذ نغمة طويلة. في العربية يميّز العَروض، الذي وضعه الخليل بن أحمد في القرن الثامن، بين المقاطع الطويلة والقصيرة، وحروف المدّ تحمل الزخارف بشكل طبيعي.</li><li><b>التنفس</b>: نتنفس عند الفواصل ونهايات الجمل، لا في وسط الكلمة.</li></ul>`,
+sgGt3:`3. منحنى الجملة في المقام`,sgGb3:`<p>الجملة الموسيقية تشبه الجملة المنطوقة: تبدأ، وتصعد إلى قمة، ثم تستقر.</p><ul><li><b>القرار</b> نغمة الاستقرار: الجملة التي تنتهي بنقطة تستقر عليه.</li><li><b>الغمّاز</b> (النغمة القوية في المقام، غالباً الرابعة أو الخامسة) نغمة تعليق: الجملة التي تنتهي بفاصلة تتوقف عنده وننتظر ما يليها.</li><li><b>السؤال</b> يصعد في آخره، مثل الصوت المنطوق.</li><li>تقع <b>قمة</b> الجملة يُفضَّل على أهم مقطع منبور.</li></ul><p>هذا بالضبط ما يفعله «تلحين من النص». النتيجة نقطة انطلاق: غيّر النغمات بالأذن حتى يبدو النص صحيحاً.</p>`,
+sgGt4:`4. لحن الكلام: المراجع`,sgGb4:`<ul><li><b>ليوش ياناتشيك</b> دوّن منذ أواخر القرن التاسع عشر آلاف الجمل التي سمعها حوله («ألحان الكلام») واستعملها في كتابة أوبراته.</li><li><b>ستيف رايش</b> في <i>Different Trains</i> (1988) يجعل رباعياً وترياً يعيد اللحن الدقيق لأصوات مسجّلة.</li><li><b>وهم الكلام والغناء</b> (ديانا دويتش، 1995): جملة منطوقة تُكرَّر عدة مرات تبدو في النهاية مغنّاة. الدماغ يسمع نغمات في الكلام أصلاً.</li><li><b>الطبول الناطقة</b> في غرب أفريقيا و<b>اللغات المصفورة</b> تنقل جملاً حقيقية بالارتفاع والإيقاع وحدهما، لأن تلك اللغات نغمية.</li></ul><p>«كلامي لحناً» يتّبع فكرة ياناتشيك ورايش نفسها.</p>`,
+sgGt5:`5. تدوين الغناء: كيف يعمل التطبيق`,sgGb5:`<ol><li>يقيس الميكروفون ارتفاع الصوت عشرين مرة في الثانية (خوارزمية YIN).</li><li>تبدأ نغمة جديدة بعد صمت أو قفزة تزيد على نصف تون تقريباً، وتُهمل القطع القصيرة جداً.</li><li>تأخذ كل نغمة الارتفاع الوسيط المقيس، ثم تُضبط على أقرب نغمة في المقام، بما فيها أرباع التون.</li><li>يُعدَّل عدد النغمات ليساوي عدد المقاطع: تُدمج النغمات المتجاورة المتقاربة أو تُقسم أطول نغمة.</li><li>تُقارن المدد بالمدة الأكثر تكراراً وتُقرَّب (من 1 إلى 4 وحدات).</li></ol><p>الحدود: الاهتزاز الواسع والانزلاقات والضجيج والصدى تعيق القياس. غنِّ بوضوح، مقطعاً لكل نغمة، في غرفة هادئة.</p>`,
+sgGt6:`6. تحويل كلامك إلى لحن: كيف يعمل التطبيق`,sgGb6:`<ol><li>قمم طاقة الصوت تحدّد المقاطع (بعدد مقاطع النص).</li><li>لكل مقطع يُؤخذ الارتفاع الوسيط للصوت المنطوق.</li><li>الصوت المنطوق يتحرك قليلاً (غالباً بضعة أنصاف تون فقط)، فيُكبَّر المنحنى حول ارتفاعه المتوسط (×2 افتراضياً).</li><li>يُضبط كل ارتفاع على المقام، ويُحتفظ بالإيقاع المنطوق.</li></ol><p>استمع إلى «النغمات + التسجيل»: يعزف العود فوق صوتك فتسمع هل يتبع اللحن كلماتك. كبّر المنحنى إذا كان اللحن مسطّحاً، وصغّره إذا كان يقفز كثيراً.</p>`,
+sgGt7:`7. غناء نص بدقة: الطريقة`,sgGb7:`<ol><li><b>قل النص بإيقاع</b> دون غناء، لتضع المقاطع في أماكنها.</li><li><b>استمع إلى اللحن</b> على العود عدة مرات.</li><li><b>غنِّ على «لا»</b> دون الكلمات: النغمات فقط.</li><li><b>خطوة خطوة</b>: تُعزف كل نغمة فتغنّيها وتطيلها، ويؤكد صوت أنها صحيحة.</li><li><b>بالكلمات وببطء</b> (سرعة منخفضة)، ثم أسرع.</li><li><b>غنِّ مع العود</b>، ثم دونه.</li><li><b>سجّل نفسك</b> بـ«تدوين غنائي» وقارن النغمات الناتجة باللحن المقصود.</li></ol><p>نصائح: الحروف الصائتة تحمل النغمة والصامتة تكون قصيرة؛ تنفّس قبل الجملة لا في وسطها؛ ابدأ بسماحية ± 50 سنت، ثم ± 30، ثم ± 20.</p>`,
+sgGt8:`8. كتابة النص للتطبيق`,sgGb8:`<ul><li><b>-</b> تفصل المقاطع: <code>يا-لي-لي</code>. دون شَرطات يكون التقطيع تلقائياً في الكتابة اللاتينية فقط، أما في الكتابة العربية فضع الشَّرطات.</li><li><b>*</b> قبل المقطع تجعله منبوراً: <code>*عي-ني</code>.</li><li><b>:</b> بعد المقطع تجعله طويلاً: <code>ya: *lay-li:</code>.</li><li><b>.</b> أو <b>!</b> في آخر الكلمة: تستقر الجملة؛ <b>،</b>: تبقى معلّقة؛ <b>؟</b>: تصعد.</li></ul><p>تحقّق من الخانات الصغيرة تحت النص: إنها تُظهر التقطيع الذي سيستعمله التطبيق.</p>`,
+instLink:`↓ تثبيت التطبيق (iPhone، Android)`,instHT:`تثبيت التطبيق (iPhone، Android)`,instHb:`<p>يُثبَّت التطبيق مجانًا من المتصفح، دون متجر تطبيقات، انطلاقًا من الصفحة <b>luth-maqams.github.io</b>. بعد التثبيت يُفتح بملء الشاشة بأيقونته ويعمل دون اتصال.</p><p><b>iPhone وiPad (Safari)</b></p><ol><li>افتح الصفحة في Safari.</li><li>المس <b>«مشاركة»</b> (المربع ذو السهم المتجه إلى الأعلى)، أسفل الشاشة على iPhone وأعلاها على iPad.</li><li>مرّر والمس <b>«إضافة إلى الشاشة الرئيسية»</b>، ثم <b>«إضافة»</b>.</li></ol><p><b>Android (Chrome)</b></p><ol><li>افتح الصفحة في Chrome.</li><li>المس <b>«تثبيت»</b> إن اقترحه Chrome؛ وإلا فالمس القائمة <b>⋮</b> أعلى الشاشة، ثم <b>«تثبيت التطبيق»</b> (أو «إضافة إلى الشاشة الرئيسية»).</li><li>أكّد: تظهر أيقونة «Luth» على الشاشة الرئيسية.</li></ol><p><b>معلومات مفيدة</b></p><ul><li>الميكروفون: اقبل الإذن عند تشغيله أول مرة. إن رفضته: على iPhone، الإعدادات ثم Safari ثم الميكروفون؛ على Android، قائمة ⋮ في Chrome ثم الإعدادات ثم إعدادات المواقع ثم الميكروفون.</li><li>التحديث: أغلق التطبيق وافتحه من جديد. رقم الإصدار ظاهر أسفل الصفحة.</li><li>إعداداتك ونتائجك تبقى على كل جهاز: لا تنتقل من هاتف إلى آخر.</li></ul>`,instAsk:`ثبّت التطبيق لتفتحه كتطبيق، حتى دون اتصال.`,instIos:`لتثبيت التطبيق على iPhone: المس «مشاركة» (مربع بسهم)، ثم «إضافة إلى الشاشة الرئيسية».`,instBtn:`تثبيت`,instClose:`إغلاق`,
   impRate:`طلبات كثيرة الآن: أعد المحاولة بعد بضع دقائق.`,impPdfErr:`تعذّرت قراءة ملف PDF هذا. التقط صورة شاشة لكل صفحة واستورد الصور.`,impMax:`ثماني صفحات على الأكثر: أُهملت الباقية.`,
   impWarn:`ملاحظات النسخ:`,scans:`المدوّنة`,scanDel:`أزل هذه الصفحة`,scanUpErr:`حُفظت المقطوعة، لكن تعذّر حفظ صور المدوّنة.`,
   my:`مقطوعاتي`,newP:`+ مقطوعة جديدة`,edit:`تعديل`,ptitle:`العنوان`,rhythm:`الإيقاع`,notesL:`النغمات`,save:`حفظ`,cancel:`إلغاء`,del:`حذف`,delC:`تأكيد الحذف`,
@@ -782,6 +815,7 @@ function tick(){
  else if(now-mic.last>700)mic.hist=[];
  const h=[...mic.hist].sort((a,b)=>a-b);
  const f=h.length>=3?h[h.length>>1]:-1;
+ if(S.tab==='sing'){sgTick(fr,Math.sqrt(e2/mic.buf.length),f,now);return}
  if(S.tab==='pieces'){if(!dict)practice(f)}else showTune(f);
 }
 function showTune(f){
@@ -1685,7 +1719,7 @@ function scoreIt(ok){
  if(q.t==='abs'){const s=S.stats[q.pc]||(S.stats[q.pc]={n:0,ok:0});s.n++;if(ok)s.ok++}
  save();
 }
-function save(){try{localStorage.setItem('luth-maqams-v1',JSON.stringify({stats:S.stats,prog:S.prog,lang:S.lang,nm:S.nm,tun:S.tun,absLv:S.absLv,absOct:S.absOct,absLoop:S.absLoop,absFree:S.absFree,frLoop:S.frLoop,frWith:S.frWith,rhyC:S.rhyC,iqa:S.iqa,iqBpm:S.iqBpm,iqMode:S.iqMode,aref:S.aref,tmode:S.tmode,vl:S.vl,va:S.va,vany:S.vany,vmode:S.vmode,vmaq:S.vmaq,vsnap:S.vsnap,vseq:S.vseq,vloop:S.vloop,vding:S.vding}))}catch(e){}}
+function save(){try{localStorage.setItem('luth-maqams-v1',JSON.stringify({stats:S.stats,prog:S.prog,lang:S.lang,nm:S.nm,tun:S.tun,absLv:S.absLv,absOct:S.absOct,absLoop:S.absLoop,absFree:S.absFree,frLoop:S.frLoop,frWith:S.frWith,rhyC:S.rhyC,iqa:S.iqa,iqBpm:S.iqBpm,iqMode:S.iqMode,aref:S.aref,tmode:S.tmode,vl:S.vl,va:S.va,vany:S.vany,vmode:S.vmode,vmaq:S.vmaq,vsnap:S.vsnap,vseq:S.vseq,vloop:S.vloop,vding:S.vding,sgTxt:S.sgTxt,sgMode:S.sgMode,sgNotes:S.sgNotes,sgBpm:S.sgBpm,sgAmp:S.sgAmp,sgOct:S.sgOct,sgTol:S.sgTol,sgAny:S.sgAny,sgGuide:S.sgGuide}))}catch(e){}}
 function load(){try{return JSON.parse(localStorage.getItem('luth-maqams-v1')||'{}')||{}}catch(e){return{}}}
 
 const svg=$('neck');
@@ -1836,11 +1870,309 @@ function renderIqa(P){
   $('iq-cells').innerHTML=cellsHTML(rhyOf('custom'));$('iq-info').textContent=iqInfo('custom',rhyOf('custom'))};
 }
 
+const SG={rec:false,frames:[],t0:0,tim:[],mark:-1,prac:null,audio:null,mr:null,chunks:[],sel:-1,msg:'',src:null,end:null,ux:[],geo:null};
+const sgN=()=>Array.isArray(S.sgNotes)?S.sgNotes:[];
+const sgMed=a=>{const b=a.filter(x=>x!=null).sort((x,y)=>x-y);return b.length?b[b.length>>1]:null};
+function sgEnd(p){return /[?؟]/.test(p)?'?':/!/.test(p)?'!':/\./.test(p)?'.':/[,;،؛]/.test(p)?',':null}
+function autoSyl(w){
+ if(/[\u0600-\u06FF]/.test(w))return[w];
+ const isV=c=>/[aeiouyàâäéèêëîïôöùûüœæ]/i.test(c),r=[];let s='',seen=false;
+ for(let i=0;i<w.length;i++){
+  const c=w[i];
+  if(isV(c)&&seen&&i>0&&!isV(w[i-1])){
+   let j=s.length;while(j>0&&!isV(s[j-1]))j--;
+   const cl=s.slice(j);let mv=cl.slice(-1);
+   if(cl.length>=2&&/^(bl|br|cl|cr|dr|fl|fr|gl|gr|pl|pr|tr|vr|ch|ph|th|gn)$/i.test(cl.slice(-2)))mv=cl.slice(-2);
+   r.push(s.slice(0,s.length-mv.length));s=mv;
+  }
+  if(isV(c))seen=true;
+  s+=c;
+ }
+ if(s)r.push(s);
+ return r.filter(Boolean);
+}
+function sylSplit(txt){
+ const out=[];let w=0;
+ String(txt||'').split(/\s+/).forEach(tok=>{
+  if(!tok)return;
+  const m=tok.match(/^(.*?)([.,;!?؟،؛…]*)$/),body=m[1].replace(/(.)\*/g,'$1-*'),e=sgEnd(m[2]);
+  const parts=body.includes('-')?body.split('-'):body?autoSyl(body):[];
+  let n=0;
+  parts.forEach(x=>{let s=x,acc=false,lg=false;if(s.includes('*')){acc=true;s=s.replace(/\*/g,'')}if(/[:ː]$/.test(s)){lg=true;s=s.replace(/[:ː]+$/,'')}if(s){out.push({s,w,acc,lg,end:null});n++}});
+  if(e&&out.length)out[out.length-1].end=e;
+  if(n)w++;
+ });
+ if(out.length&&!out[out.length-1].end)out[out.length-1].end='.';
+ return out;
+}
+function scPcs(sc){const m={};[...notes(sc),...notes(sc,true)].forEach(n=>{const pc=((n.p%24)+24)%24;if(!(pc in m))m[pc]={l:n.li%7,a:n.a}});return m}
+function snapSc(x,sc){const m=scPcs(sc);let tp=null;for(let c=Math.floor(x)-14;c<=Math.ceil(x)+14;c++)if(((c%24)+24)%24 in m&&(tp==null||Math.abs(c-x)<Math.abs(tp-x)))tp=c;return tp}
+function pName(p,sc,o){o=o!==false;const k=scPcs(sc)[((p%24)+24)%24];if(k)return nm(k.l+7*Math.floor((p-k.a)/24),k.a,o);const n=spell(p);return nm(n.li,n.a,o)}
+function composeRule(syl,sc,oct){
+ const asc=notes(sc).map(n=>n.p+24*(+oct||0)),gh=sc.gh>0?sc.gh:4,res=[];let i=0,ph=0;
+ while(i<syl.length){
+  let j=i;while(j<syl.length-1&&!syl[j].end)j++;
+  const n=j-i+1,e=syl[j].end||'.',ed=e==='?'?Math.min(7,gh+1):e===','?gh:0,s0=ph?2:0;
+  let pk=e==='?'?n-1:Math.round(.6*(n-1)),bd=1e9;
+  if(e!=='?'){for(let k=0;k<n-1;k++)if(syl[i+k].acc){const d=Math.abs(k-.6*(n-1));if(d<bd){bd=d;pk=k}}pk=Math.max(0,Math.min(pk,n-2))}
+  const top=e==='?'?ed:Math.min(7,gh+(syl[i+pk].acc?1:0));
+  for(let k=0;k<n;k++){
+   const y=syl[i+k],last=k===n-1;let dg;
+   if(n===1)dg=ed;else if(k<=pk)dg=pk?s0+(top-s0)*k/pk:top;else dg=top+(ed-top)*(k-pk)/(n-1-pk);
+   dg=Math.max(0,Math.min(7,Math.round(dg)+(y.acc&&k!==pk&&!last?1:0)));
+   res.push({s:y.s,p:asc[dg],d:last?(e===','?2:3):(y.acc&&y.lg?3:y.acc||y.lg?2:1),r:last?(e===','?1:2):0});
+  }
+  i=j+1;ph++;
+ }
+ return res;
+}
+function segSong(fr){
+ const segs=[];let c=null;
+ for(const o of fr){
+  const x=o.f>0?24*Math.log2(o.f/fOf(0)):null;
+  if(x==null){if(c&&o.t-c.t1>120){segs.push(c);c=null}continue}
+  if(c&&(o.t-c.t1>120||Math.abs(x-sgMed(c.xs.slice(-6)))>1.2)){segs.push(c);c=null}
+  if(!c)c={t0:o.t,t1:o.t,xs:[]};
+  c.xs.push(x);c.t1=o.t;
+ }
+ if(c)segs.push(c);
+ const r=[];
+ segs.filter(s=>s.t1-s.t0>=80).forEach(s=>{const x=sgMed(s.xs),p=r[r.length-1];if(p&&Math.abs(p.x-x)<.8&&s.t0-p.t1<=60)p.t1=s.t1+50;else r.push({t0:s.t0,t1:s.t1+50,x})});
+ return r;
+}
+function segSpeech(fr,n){
+ if(fr.length<3)return[];
+ const e=fr.map(o=>o.e),L=e.length,sm=e.map((_,i)=>(e[Math.max(0,i-1)]+2*e[i]+e[Math.min(L-1,i+1)])/4),th=Math.max(...sm)*.15;
+ const pk=[];for(let i=0;i<L;i++)if(sm[i]>th&&(i===0||sm[i]>=sm[i-1])&&(i===L-1||sm[i]>sm[i+1]))pk.push(i);
+ pk.sort((a,b)=>sm[b]-sm[a]);const kp=[];for(const i of pk)if(kp.every(j=>Math.abs(fr[j].t-fr[i].t)>=110))kp.push(i);
+ const use=(n?kp.slice(0,n):kp).sort((a,b)=>a-b);
+ return use.map((p,k)=>{
+  let a=p,b=p;
+  if(k>0){let m=use[k-1];for(let q=use[k-1];q<=p;q++)if(sm[q]<sm[m])m=q;a=m+1}else while(a>0&&sm[a-1]>th)a--;
+  if(k<use.length-1){let m=p;for(let q=p;q<=use[k+1];q++)if(sm[q]<sm[m])m=q;b=m}else while(b<L-1&&sm[b+1]>th)b++;
+  const xs=[];for(let q=a;q<=b;q++)if(fr[q].f>0)xs.push(24*Math.log2(fr[q].f/fOf(0)));
+  return{t0:fr[a].t,t1:fr[b].t+50,x:sgMed(xs)};
+ });
+}
+function fitCount(segs,n){
+ const s=segs.map(o=>({...o}));
+ if(!n||!s.length)return s;
+ while(s.length>n){
+  let bi=0,bv=1e9;
+  for(let i=0;i<s.length-1;i++){const v=(s[i].x==null||s[i+1].x==null?0:Math.abs(s[i].x-s[i+1].x))+Math.min(s[i].t1-s[i].t0,s[i+1].t1-s[i+1].t0)/1000;if(v<bv){bv=v;bi=i}}
+  const a=s[bi],b=s[bi+1];s.splice(bi,2,{t0:a.t0,t1:b.t1,x:a.t1-a.t0>=b.t1-b.t0?a.x:b.x});
+ }
+ while(s.length<n){
+  let bi=0;s.forEach((o,i)=>{if(o.t1-o.t0>s[bi].t1-s[bi].t0)bi=i});
+  const o=s[bi],m=(o.t0+o.t1)/2;s.splice(bi,1,{t0:o.t0,t1:m,x:o.x},{t0:m,t1:o.t1,x:o.x});
+ }
+ return s;
+}
+function recNotes(segs,syl,sc,mode,amp){
+ const c=sgMed(segs.map(s=>s.x));if(c==null)return[];
+ const xs=segs.map(s=>s.x==null?c:s.x),tx=mode==='speech'?xs.map(x=>c+(x-c)*(amp||2)):xs;
+ const ds=segs.map(s=>s.t1-s.t0),u=Math.max(80,sgMed(ds));
+ return segs.map((s,i)=>{const nx=segs[i+1],gap=nx?nx.t0-s.t1:0;return{s:syl[i]?syl[i].s:'·',p:snapSc(tx[i],sc),d:Math.max(1,Math.min(4,Math.round(ds[i]/u))),r:gap>u*.8?Math.min(2,Math.round(gap/u)):0,t0:Math.round(s.t0)}});
+}
+function sylHTML(){
+ const y=sylSplit(S.sgTxt);
+ return y.length?y.map(o=>`<span class="syl${o.acc?' acc':''}${o.end?' end':''}">${esc(o.s)}${o.lg?'ː':''}${o.end&&o.end!=='.'?' '+o.end:''}</span>`).join('')+`<span class="note">${t('sgSylN')(y.length)}</span>`:'';
+}
+function rollSVG(ns,sc){
+ if(!ns.length)return'';
+ const U=40,k=7,L=64,ps=ns.map(n=>n.p),hiP=Math.max(...ps)+4,loP=Math.min(...ps)-3,top=18,H=top+(hiP-loP)*k+44,m=scPcs(sc);
+ const tot=ns.reduce((a,n)=>a+n.d+n.r,0),W=L+tot*U+20,y=p=>top+(hiP-p)*k;
+ SG.geo={U,k,L,top,hiP,H};SG.ux=[];
+ let g='',u=0,ly=-99;
+ for(let p=Math.floor(hiP);p>=Math.ceil(loP);p--)if(((p%24)+24)%24 in m){g+=`<line x1="${L-6}" x2="${W-10}" y1="${y(p)}" y2="${y(p)}" class="sg-ln${((p-sc.tp)%24+24)%24===0?' sg-ton':''}"/>`;if(y(p)-ly>=12){ly=y(p);g+=`<text x="${L-10}" y="${y(p)+4}" class="sg-lb" text-anchor="end">${esc(pName(p,sc))}</text>`}}
+ ns.forEach((n,i)=>{const x=L+u*U;SG.ux.push(x+n.d*U/2);g+=`<g data-sg="${i}" class="sg-n${i===SG.sel?' sel':''}${n.sc?' '+n.sc:''}"><rect x="${x+2}" y="${y(n.p)-7}" width="${n.d*U-4}" height="14" rx="6"/><text x="${x+3}" y="${y(n.p)-11}" class="sg-nn">${esc(pName(n.p,sc,false))}</text><text x="${x+2}" y="${H-12}" class="sg-sy">${esc(n.s)}</text></g>`;u+=n.d+n.r});
+ return`<svg id="sg-svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(t('sgRollL'))}">${g}<circle id="sg-dot" r="6" cx="-20" cy="-20"/></svg>`;
+}
+function sgDot(i,xp){
+ const d=$('sg-dot'),G=SG.geo;if(!d||!G)return;
+ if(i==null||xp==null){d.setAttribute('cx',-20);return}
+ d.setAttribute('cx',SG.ux[i]);d.setAttribute('cy',Math.max(4,Math.min(G.H-30,G.top+(G.hiP-xp)*G.k)));
+}
+function sgSt(h){const e=$('sg-st');if(e)e.innerHTML=h}
+function sgMark(i){
+ SG.mark=i;const s=$('sg-svg'),NK=$('neck');
+ if(NK)NK.querySelectorAll('.on').forEach(g=>g.classList.remove('on'));
+ if(!s)return;
+ s.querySelectorAll('.sg-n.on').forEach(g=>g.classList.remove('on'));
+ if(i<0)return;
+ const g=s.querySelector(`[data-sg="${i}"]`),R=$('sg-roll');
+ if(g){g.classList.add('on');const x=SG.ux[i];if(R&&(x<R.scrollLeft+40||x>R.scrollLeft+R.clientWidth-40))R.scrollLeft=Math.max(0,x-80)}
+ const n=sgN()[i];if(n&&NK){const el=NK.querySelector(`[data-p="${n.p}"][data-s="${posFor(n.p)}"]`);if(el)el.classList.add('on')}
+}
+function sgStop(all){
+ SG.tim.forEach(clearTimeout);SG.tim=[];
+ if(SG.src){try{SG.src.stop()}catch(e){}SG.src=null}
+ SG.prac=null;sgMark(-1);sgDot(null);
+ if(all&&SG.rec)sgRecStop(true);
+}
+function sgPlay(how){
+ sgStop();const ns=sgN();if(!ns.length||!actx())return;
+ if(how!=='notes'&&SG.audio){
+  const s=ac.createBufferSource();s.buffer=SG.audio;s.connect(out);s.start();SG.src=s;
+  if(how==='both')ns.forEach((n,i)=>{if(n.t0!=null)SG.tim.push(setTimeout(()=>{pluck(n.p);sgMark(i)},n.t0))});
+  SG.tim.push(setTimeout(()=>{SG.src=null;sgMark(-1)},SG.audio.duration*1000+150));
+  return;
+ }
+ const ms=60000/(+S.sgBpm||150);let at=0;
+ ns.forEach((n,i)=>{SG.tim.push(setTimeout(()=>{pluck(n.p);sgMark(i)},at));at+=(n.d+n.r)*ms});
+ SG.tim.push(setTimeout(()=>sgMark(-1),at+300));
+}
+function sgStep(){
+ sgStop();const ns=sgN();if(!ns.length||!actx())return;
+ ns.forEach(n=>delete n.sc);SG.msg='';
+ SG.prac={m:'step',i:0,hold:0,lt:0,wait:false};
+ renderPanel();if(!mic)micStart();sgStepGo();
+}
+function sgStepGo(){
+ const P=SG.prac,ns=sgN();if(!P)return;
+ if(P.i>=ns.length){sgDone();return}
+ P.wait=false;P.hold=0;P.lt=0;sgMark(P.i);pluck(ns[P.i].p);vMute=performance.now()+900;
+ sgSt(t('sgStepNow')(esc(ns[P.i].s),esc(pName(ns[P.i].p,cur()))));
+}
+function sgSing(){
+ sgStop();const ns=sgN();if(!ns.length||!actx())return;
+ ns.forEach(n=>delete n.sc);SG.msg='';
+ SG.prac={m:'sing',acc:{},marks:[]};renderPanel();if(!mic)micStart();
+ const ms=60000/(+S.sgBpm||150);let at=1500;pluck(ns[0].p);
+ sgSt(t('sgReady'));
+ ns.forEach((n,i)=>{SG.tim.push(setTimeout(()=>{if(S.sgGuide!==false)pluck(n.p);sgMark(i);if(SG.prac&&SG.prac.marks)SG.prac.marks.push([performance.now(),i]);sgSt(esc(n.s)+' · '+esc(pName(n.p,cur())))},at));at+=(n.d+n.r)*ms});
+ SG.tim.push(setTimeout(sgDone,at+200));
+}
+function sgDone(){
+ const P=SG.prac,ns=sgN();if(!P)return;
+ if(P.m==='sing')ns.forEach((n,i)=>{const a=P.acc[i],r=a&&a.n?a.k/a.n:0;n.sc=r>=.5?'ok':r>=.2?'mid':'bad'});
+ SG.prac=null;SG.mark=-1;sgDot(null);SG.msg=t('sgScore')(ns.filter(n=>n.sc==='ok').length,ns.length);
+ SG.tim.forEach(clearTimeout);SG.tim=[];save();renderPanel();
+}
+function sgTick(fr,e,f,now){
+ if(SG.rec){
+  SG.frames.push({t:now-SG.t0,f:now>=vMute?fr:-1,e});
+  const l=$('sg-lvl');if(l)l.textContent=fr>0?pName(snapSc(24*Math.log2(fr/fOf(0)),cur()),cur()):'…';
+  return;
+ }
+ const P=SG.prac;if(!P||P.wait)return;
+ let i=P.m==='step'?P.i:-1;if(P.m==='sing')for(const[mt,mi]of P.marks)if(mt<=now-220)i=mi;
+ const ns=sgN(),n=ns[i];
+ if(f<0||!n||now<vMute){sgDot(null);if(P.m==='step'){P.lt=0;P.hold=0}return}
+ let c=(24*Math.log2(f/fOf(0))-n.p)*50;if(S.sgAny!==false)c-=1200*Math.round(c/1200);
+ sgDot(i,n.p+c/50);
+ const ok=Math.abs(c)<=(+S.sgTol||30);
+ if(P.m==='sing'){const a=P.acc[i]||(P.acc[i]={n:0,k:0});a.n++;if(ok)a.k++;return}
+ sgSt(`${esc(n.s)} · ${esc(pName(n.p,cur()))} — ${ok?t('okT'):c<0?t('lo'):t('hi')} (${c>0?'+':''}${Math.round(c)} cents)`);
+ if(!ok){P.lt=0;P.hold=0;return}
+ P.hold+=P.lt?now-P.lt:0;P.lt=now;
+ if(P.hold<450)return;
+ n.sc='ok';const g=$('sg-svg')&&$('sg-svg').querySelector(`[data-sg="${i}"]`);if(g)g.classList.add('ok');
+ if(S.vding!==false)vDing();
+ P.i++;P.wait=true;SG.tim.push(setTimeout(sgStepGo,550));
+}
+async function sgRec(){
+ if(SG.rec){sgRecStop();return}
+ sgStop();
+ if(!mic){await micStart();if(!mic)return}
+ SG.frames=[];SG.audio=null;SG.msg='';SG.rec=true;SG.t0=performance.now();
+ clearInterval(mic.iv);mic.iv=setInterval(tick,50);
+ SG.chunks=[];SG.mr=null;
+ try{
+  if(window.MediaRecorder){
+   const r=new MediaRecorder(mic.stream);
+   r.ondataavailable=e=>{if(e.data&&e.data.size)SG.chunks.push(e.data)};
+   r.onstop=()=>{new Blob(SG.chunks,{type:r.mimeType||'audio/webm'}).arrayBuffer().then(ab=>ac.decodeAudioData(ab)).then(a=>{SG.audio=a;if(S.tab==='sing'&&!SG.prac&&!SG.rec)renderPanel()}).catch(()=>{SG.audio=null})};
+   r.start();SG.mr=r;
+  }
+ }catch(e){SG.mr=null}
+ SG.end=setTimeout(()=>sgRecStop(),20000);
+ renderPanel();
+}
+function sgRecStop(quiet){
+ if(!SG.rec)return;
+ SG.rec=false;clearTimeout(SG.end);
+ try{if(SG.mr&&SG.mr.state!=='inactive')SG.mr.stop()}catch(e){}
+ if(mic){clearInterval(mic.iv);mic.iv=setInterval(tick,70)}
+ if(quiet)return;
+ sgAnalyse();renderPanel();
+}
+function sgAnalyse(){
+ const syl=sylSplit(S.sgTxt),sc=cur(),n=syl.length,m=S.sgMode==='speech'?'speech':'song';
+ const segs=fitCount(m==='speech'?segSpeech(SG.frames,n):segSong(SG.frames),n);
+ if(!segs.length||segs.every(s=>s.x==null)){SG.msg=t('sgNone');return}
+ S.sgNotes=recNotes(segs,syl,sc,m,+S.sgAmp||2);SG.sel=-1;SG.msg='';save();
+}
+function sgMove(dir){
+ const n=sgN()[SG.sel];if(!n)return;
+ const m=scPcs(cur());let p=n.p+dir;
+ while(!(((p%24)+24)%24 in m)&&Math.abs(p-n.p)<24)p+=dir;
+ if(p<0||p>95)return;
+ n.p=p;delete n.t0;pluck(p);save();renderPanel();
+}
+const sgGuide=()=>`<div class="guide"><h3>${t('sgGh')}</h3>${[1,2,3,4,5,6,7,8].map(i=>`<details><summary>${t('sgGt'+i)}</summary>${t('sgGb'+i)}</details>`).join('')}</div>`;
+function renderSing(P){
+ const m=['rule','song','speech'].includes(S.sgMode)?S.sgMode:'rule',ns=sgN(),sc=cur(),busy=SG.rec,pr=SG.prac;
+ const maqSel=`<label class="opts">${t('maqam')} <select id="sg-maq"><optgroup label="${esc(t('lab_maq'))}">${MAQ.map(x=>`<option value="maq:${x.id}"${S.kind==='maq'&&S.id===x.id?' selected':''}>${mqOpt(x)}</option>`).join('')}</optgroup><optgroup label="${esc(t('lab_mod'))}">${MOD.map(x=>`<option value="mod:${x.id}"${S.kind==='mod'&&S.id===x.id?' selected':''}>${esc(scName(x))}</option>`).join('')}</optgroup></select></label>`;
+ const make=m==='rule'
+  ?`<label class="opts">${t('sgReg')} <select id="sg-oct"><option value="0">${t('sgLow')}</option><option value="1"${+S.sgOct===1?' selected':''}>${t('sgHigh')}</option></select></label><button class="act" id="sg-comp">${t('sgComp')}</button>`
+  :`<button class="act" id="sg-rec">${busy?t('sgRecStop'):t('sgRec')}</button>${busy?`<span class="iqm" id="sg-lvl" style="flex-basis:auto">…</span>`:''}${m==='speech'?`<label class="opts">${t('sgAmp')} <input type="range" id="sg-amp" min="1" max="3" step=".25" value="${+S.sgAmp||2}"> <span id="sg-ampv">×${dec(+S.sgAmp||2,2).replace(/[.,]?0+$/,'')}</span></label>`:''}`;
+ const sel=SG.sel>=0&&ns[SG.sel];
+ P.innerHTML=`<div class="big">${t('tab_sing')}</div>
+ <p class="rd">${t('sgIntro')}</p>
+ <div class="row" style="flex-basis:100%">${['rule','song','speech'].map(k=>`<button class="pick" data-sgm="${k}" aria-pressed="${k===m}">${t('sgM_'+k)}</button>`).join('')}</div>
+ <p class="note" style="flex-basis:100%">${t('sgTip_'+m)}</p>
+ <label class="fld" style="flex-basis:100%"><span>${t('sgTxt')}</span><textarea id="sg-txt" rows="2" maxlength="400" spellcheck="false">${esc(S.sgTxt||'')}</textarea></label>
+ <p class="note" style="flex-basis:100%">${t('sgSyn')}</p>
+ <div class="sylls" id="sg-syl">${sylHTML()}</div>
+ <div class="row" style="flex-basis:100%">${maqSel}${make}</div>
+ <div id="tmic" role="status" style="display:none;flex-basis:100%;background:#5a2a1c;color:#ffe6dc;border-radius:12px;padding:10px 16px;font-size:15px"></div>
+ ${busy?`<p class="q" style="flex-basis:100%">${t('sgRecing')}</p>`:''}
+ ${SG.msg?`<p class="q" style="flex-basis:100%">${SG.msg}</p>`:''}
+ ${ns.length?`<div class="sgroll" id="sg-roll" dir="ltr">${rollSVG(ns,sc)}</div>
+ <p class="note" style="flex-basis:100%">${t('sgSel')}</p>
+ ${sel?`<div class="row" style="flex-basis:100%"><span class="iqm" style="flex-basis:auto">${esc(sel.s)} · ${esc(pName(sel.p,sc))}</span><button class="small" id="sg-up">${t('sgUp')}</button><button class="small" id="sg-dn">${t('sgDown')}</button><button class="small" id="sg-lg">${t('sgLong')}</button><button class="small" id="sg-sh">${t('sgShort')}</button></div>`:''}
+ <div class="row" style="flex-basis:100%"><button class="act" id="sg-play">${t('sgPlayN')}</button>${SG.audio&&ns.some(n=>n.t0!=null)?`<button class="act alt" id="sg-both">${t('sgPlayRec')}</button><button class="small" id="sg-orig">${t('sgPlayOrig')}</button>`:''}<button class="small" id="sg-stop">${t('sgStopP')}</button>
+ <label class="opts">${t('tempo')} <input type="range" id="sg-bpm" min="60" max="300" step="10" value="${+S.sgBpm||150}" aria-label="${t('tempo')}"> <span id="sg-bpmv">${+S.sgBpm||150}</span></label></div>
+ <div class="row" style="flex-basis:100%"><button class="act" id="sg-step">${t('sgStep')}</button><button class="act alt" id="sg-sing">${t('sgSing')}</button>${pr&&pr.m==='step'?`<button class="small" id="sg-again">${t('sgAgain')}</button><button class="small" id="sg-skip">${t('sgSkip')}</button>`:''}
+ <label class="opts">${t('sgTolL')} <select id="sg-tol" dir="ltr">${[20,30,50].map(v=>`<option value="${v}"${(+S.sgTol||30)===v?' selected':''}>± ${v} cents</option>`).join('')}</select></label>
+ <label class="opts"><input type="checkbox" id="sg-any"${S.sgAny!==false?' checked':''}> ${t('sgAnyO')}</label>
+ <label class="opts"><input type="checkbox" id="sg-guide"${S.sgGuide!==false?' checked':''}> ${t('sgGuide')}</label></div>
+ <div class="q" id="sg-st" role="status" style="flex-basis:100%"></div>
+ <p class="note" style="flex-basis:100%">${t('sgPhone')}</p>`:`<p class="note" style="flex-basis:100%">${t('sgEmpty_'+m)}</p>`}
+ ${sgGuide()}`;
+ P.querySelectorAll('[data-sgm]').forEach(b=>b.onclick=()=>{sgStop(true);S.sgMode=b.dataset.sgm;SG.msg='';SG.frames=[];SG.audio=null;SG.sel=-1;save();renderPanel()});
+ $('sg-txt').oninput=e=>{S.sgTxt=e.target.value;save();$('sg-syl').innerHTML=sylHTML()};
+ $('sg-maq').onchange=e=>{const[k,id]=e.target.value.split(':');S.kind=k;S.id=id;sgStop();if(S.sgMode==='rule'&&ns.length)S.sgNotes=composeRule(sylSplit(S.sgTxt),cur(),S.sgOct);else if(SG.frames.length)sgAnalyse();save();render()};
+ if($('sg-oct'))$('sg-oct').onchange=e=>{S.sgOct=e.target.value;save()};
+ if($('sg-comp'))$('sg-comp').onclick=()=>{sgStop();const y=sylSplit(S.sgTxt);if(!y.length){SG.msg=t('sgNoTxt');renderPanel();return}S.sgNotes=composeRule(y,cur(),S.sgOct);SG.sel=-1;SG.msg='';save();renderPanel();sgPlay('notes')};
+ if($('sg-rec'))$('sg-rec').onclick=()=>sgRec();
+ if($('sg-amp')){$('sg-amp').oninput=e=>{S.sgAmp=e.target.value;$('sg-ampv').textContent='×'+dec(+S.sgAmp,2).replace(/[.,]?0+$/,'')};$('sg-amp').onchange=()=>{save();if(SG.frames.length){sgAnalyse();renderPanel()}}}
+ if(!ns.length)return;
+ $('sg-svg').addEventListener('click',e=>{const g=e.target.closest('[data-sg]');if(!g)return;const i=+g.dataset.sg;SG.sel=i===SG.sel?-1:i;const n=sgN()[i];if(n)pluck(n.p);renderPanel()});
+ if(sel){
+  $('sg-up').onclick=()=>sgMove(1);$('sg-dn').onclick=()=>sgMove(-1);
+  $('sg-lg').onclick=()=>{sel.d=Math.min(4,sel.d+1);delete sel.t0;save();renderPanel()};
+  $('sg-sh').onclick=()=>{sel.d=Math.max(1,sel.d-1);delete sel.t0;save();renderPanel()};
+ }
+ $('sg-play').onclick=()=>sgPlay('notes');
+ if($('sg-both')){$('sg-both').onclick=()=>sgPlay('both');$('sg-orig').onclick=()=>sgPlay('orig')}
+ $('sg-stop').onclick=()=>{sgStop();renderPanel()};
+ $('sg-bpm').oninput=e=>{S.sgBpm=e.target.value;$('sg-bpmv').textContent=S.sgBpm};$('sg-bpm').onchange=()=>save();
+ $('sg-step').onclick=sgStep;$('sg-sing').onclick=sgSing;
+ if($('sg-again')){$('sg-again').onclick=()=>{const n=SG.prac&&sgN()[SG.prac.i];if(n){pluck(n.p);vMute=performance.now()+900}};$('sg-skip').onclick=()=>{const P=SG.prac,n=P&&sgN()[P.i];if(!n)return;n.sc='bad';P.i++;sgStepGo()}}
+ $('sg-tol').onchange=e=>{S.sgTol=e.target.value;save()};
+ $('sg-any').onchange=e=>{S.sgAny=e.target.checked;save()};
+ $('sg-guide').onchange=e=>{S.sgGuide=e.target.checked;save()};
+ if(SG.mark>=0)sgMark(SG.mark);
+ if(pr&&pr.m==='step'&&sgN()[pr.i])sgSt(t('sgStepNow')(esc(sgN()[pr.i].s),esc(pName(sgN()[pr.i].p,sc))));
+}
 function renderPanel(){
  const P=$('panel'),k=kind();
  if(S.tab==='tune'){renderTune(P);return}
  if(S.tab==='pieces'){renderPieces(P);return}
  if(S.tab==='iqa'){renderIqa(P);return}
+ if(S.tab==='sing'){renderSing(P);return}
  if(!k){
   const sc=cur();
   P.innerHTML=`<div class="big">${esc(sc.kind==='maq'?mqName(sc):sc.title)}</div>
@@ -1980,7 +2312,7 @@ function render(){
  instBar();
  const IH=$('instHelp');if(IH&&IH.dataset.l!==S.lang){IH.dataset.l=S.lang;IH.innerHTML=`<details><summary>${t('instHT')}</summary>${t('instHb')}</details>`}
  document.querySelectorAll('[data-t]').forEach(e=>{const v=t(e.dataset.t);if(typeof v==='string')e.textContent=v});
- ['explore','abs','tune','iqa','lessons','note','ear','pieces'].forEach(x=>$('tab-'+x).setAttribute('aria-pressed',S.tab===x));
+ ['explore','abs','tune','iqa','lessons','note','ear','pieces','sing'].forEach(x=>$('tab-'+x).setAttribute('aria-pressed',S.tab===x));
  $('ctl').style.display=S.tab==='explore'?'':'none';
  $('les').style.display=S.tab==='lessons'?'':'none';
  $('absopt').style.display=S.tab==='abs'?'':'none';
@@ -1998,7 +2330,7 @@ function render(){
  $('lest').textContent=(S.les+1)+'. '+L[S.lang][0];$('lesp').textContent=L[S.lang][1];
  drawNeck();renderPanel();renderStats();renderScale();renderCmp();
 }
-document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;S.tab=b.dataset.tab;seqCancel();stopPiece();if(S.tab!=='pieces'){prac=null;dictStop()}if(S.tab!=='tune'&&S.tab!=='pieces')micStop();if(S.tab!=='tune'){exStop();vtStop();S.vcont=false}render()});
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;S.tab=b.dataset.tab;seqCancel();stopPiece();if(S.tab!=='pieces'){prac=null;dictStop()}if(S.tab!=='sing')sgStop(true);if(S.tab!=='tune'&&S.tab!=='pieces'&&S.tab!=='sing')micStop();if(S.tab!=='tune'){exStop();vtStop();S.vcont=false}render()});
 $('ctl').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;S.kind=b.dataset.k;S.id=b.dataset.id;render();playSeq(notes(cur()).map(n=>n.p))});
 $('leslist').addEventListener('click',e=>{const b=e.target.closest('[data-les]');if(!b)return;S.les=+b.dataset.les;S.q=null;render()});
 $('ton').onchange=e=>{S.ton=e.target.value;render()};
@@ -2015,7 +2347,7 @@ addEventListener('pointerdown',()=>actx(),{once:true,capture:true});
 function start(d){
  const ls=load();
  if(!ls.lang){const nl=String(navigator.language||'').slice(0,2).toLowerCase();if(nl==='ar'||nl==='en'){ls.lang=nl;if(nl==='en')ls.nm='en'}}
- S=Object.assign({tab:'explore',kind:'maq',id:'rast',ton:'0',tun:'csol',nm:'fr',lang:'fr',qt:false,q:null,absLv:'1',absOct:'var',absLoop:false,absFree:'one',frLoop:false,frWith:true,rhyC:'D..T..T.',iqa:'maqsum',iqBpm:'100',iqMode:'play',stats:{},prog:{},les:0,tuneS:'-1',aref:'440',tmode:'str',vl:12,va:0,vany:true,vcont:false,vmode:'man',vmaq:'rast',vsnap:'chr',vseq:'up',vloop:false,vding:true,pc:'1',bpm:'80',loop:false,edit:null,draft:null},ls,d||{});
+ S=Object.assign({tab:'explore',kind:'maq',id:'rast',ton:'0',tun:'csol',nm:'fr',lang:'fr',qt:false,q:null,absLv:'1',absOct:'var',absLoop:false,absFree:'one',frLoop:false,frWith:true,rhyC:'D..T..T.',iqa:'maqsum',iqBpm:'100',iqMode:'play',stats:{},prog:{},les:0,tuneS:'-1',aref:'440',tmode:'str',vl:12,va:0,vany:true,vcont:false,vmode:'man',vmaq:'rast',vsnap:'chr',vseq:'up',vloop:false,vding:true,sgTxt:'Le so-leil se lè-ve sur la *mer. Où vas-tu ce *soir ?',sgMode:'rule',sgNotes:[],sgBpm:'150',sgAmp:'2',sgOct:'0',sgTol:'30',sgAny:true,sgGuide:true,pc:'1',bpm:'80',loop:false,edit:null,draft:null},ls,d||{});
  if(S.edit&&!S.draft)S.edit=null;
  if(!d||d.les==null){const i=LES.findIndex((_,i)=>!S.prog[i]);S.les=i<0?0:i}
  window.claude?.hot?.snapshot?.(()=>S);
