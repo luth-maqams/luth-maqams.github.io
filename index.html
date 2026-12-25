@@ -1,0 +1,1796 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<script>(function(){if(!/(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname))return;var m=document.createElement('meta');m.httpEquiv='Content-Security-Policy';m.content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' blob: data:; connect-src 'self' blob: https://api.anthropic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'";document.head.appendChild(m)})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="theme-color" content="#26170f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Luth et maqams">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>Luth et maqams</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Noto+Sans:wght@400;600;700&family=Noto+Naskh+Arabic:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f3,#15100c);--ink:light-dark(#1d140e,#f1e7da);--mute:light-dark(#6b5a4c,#b8a691);--line:light-dark(#e4d9cb,#3a2c22);--card:light-dark(#fff,#20170f);--wood:#26170f;--ivory:#f4ead9;--tq:#17a596;--tqi:light-dark(#0a7268,#4fd1c0);--brass:#d9a44c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
+:lang(ar) body{font-family:"Noto Naskh Arabic","Noto Sans",sans-serif;font-size:17px}
+h1,h2,h3{font-family:"Reem Kufi","Noto Sans",sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5vw,50px);font-weight:700}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:700}
+h3{font-size:20px;font-weight:500}
+.ar{font-family:"Noto Naskh Arabic",serif;font-weight:500}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.inst{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px max(5vw,16px);background:#3a2516;color:#f1e7da;font-size:15px}
+.inst[hidden]{display:none}.inst p{margin:0;flex:1 1 240px}.inst button{font:inherit}
+.keybox{display:grid;gap:6px;margin-top:8px}.keybox input{font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-width:0;flex:1 1 220px}
+.hero{background:var(--wood);color:var(--ivory);color-scheme:dark}
+.hero p.lead{color:#d8c7ae;max-width:62ch;margin:10px 0 0}
+.top{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between}
+.setup{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 18px;margin:-8px 0 18px}
+.langs{display:flex;justify-content:flex-end;gap:4px;margin-inline-start:auto}
+.langs button{border:1px solid #6b4a32;background:transparent;color:#d8c7ae;font:600 15px "Noto Sans",sans-serif;padding:0 14px;min-height:44px;border-radius:999px;cursor:pointer}
+.langs button[lang=ar]{font-family:"Noto Naskh Arabic",serif;font-size:17px}
+.langs button[aria-pressed=true]{background:var(--ivory);color:var(--wood);border-color:var(--ivory)}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;background:#1a100a;padding:5px;border-radius:24px}
+.tabs button{border:0;background:transparent;color:#d8c7ae;font-weight:600;font-size:15px;padding:0 16px;min-height:44px;border-radius:999px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ivory);color:var(--wood)}
+button,select{font:inherit}
+button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.tool{margin-top:24px;display:grid;gap:12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row .lab{color:#bba68b;font-size:14px;width:150px;flex:none}
+.pick{border:1px solid #5a4030;background:transparent;color:var(--ivory);padding:0 14px;min-height:44px;border-radius:10px;cursor:pointer;font-size:15px}
+.pick .ar{margin-inline-start:6px;color:#d8c7ae}
+.sheet{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;flex-basis:100%}
+.tok{background:#1a100a;border:1px solid #3d2a1d;border-radius:10px;padding:6px 10px;display:flex;flex-direction:column;justify-content:center;cursor:pointer;color:var(--ivory);font:inherit;text-align:start}
+.tok b{font-size:16px;line-height:1.2}.tok small{color:#bba68b;font-size:13px}
+.tok.on{background:var(--tq);border-color:var(--tq)}.tok.on small{color:#e6fffb}
+.tok.done{border-color:var(--tq);opacity:.65}
+.barl{width:2px;background:#5a4030;margin-inline:4px;border-radius:1px}
+#bpm,#iq-bpm{width:150px;accent-color:var(--tq);height:44px}
+#pheard{color:#d8c7ae;font-size:15px;flex-basis:100%}
+.ed{flex-basis:100%;display:grid;gap:14px}
+.fld{display:grid;gap:6px;color:#d8c7ae;font-size:15px}
+.fld input,.fld textarea{background:#1a100a;color:var(--ivory);border:1px solid #5a4030;border-radius:10px;padding:10px 12px;font:16px/1.6 "Noto Sans","Noto Naskh Arabic",sans-serif;width:100%;min-height:44px}
+.fld textarea{resize:vertical}
+.opts input[type=number]{width:96px;height:44px;background:#1a100a;color:var(--ivory);border:1px solid #5a4030;border-radius:10px;padding:0 10px;font-size:16px}
+#ed-bad{font-size:15px}
+#ed-save:disabled{opacity:.6}
+.fgrp{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center;padding:4px;border:1px solid #3d2a1d;border-radius:12px}
+.flab{font-size:13px;color:#bba68b;padding-inline:8px 4px}
+.pick[aria-pressed=true]{background:var(--tq);border-color:var(--tq);color:#fff}
+.pick[aria-pressed=true] .ar{color:#e6fffb}
+.pick.done{border-color:var(--tq)}
+.pick.good{background:var(--tq);border-color:var(--tq);color:#fff}
+.pick.bad{background:#b8402e;border-color:#b8402e;color:#fff}
+.opts{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font-size:15px;color:#d8c7ae}
+.opts select{background:#1a100a;color:var(--ivory);border:1px solid #5a4030;border-radius:10px;min-height:44px;padding:0 10px;font-size:16px}
+.opts label{display:flex;gap:8px;align-items:center}
+.opts input{width:20px;height:20px;accent-color:var(--tq)}
+.small{background:transparent;color:#d8c7ae;border:1px solid #5a4030;border-radius:10px;min-height:44px;padding:0 14px;cursor:pointer}
+.note{color:#bba68b;font-size:15px;max-width:75ch;margin:0}
+.lestxt h3{color:var(--ivory)}
+.lestxt p{color:#d8c7ae;margin:6px 0 0;max-width:70ch}
+.scroll{overflow-x:auto}
+.neckbox{margin:22px calc(-1 * max(5vw,16px)) 0;padding-inline:max(5vw,16px)}
+#neck{display:block;width:100%;min-width:680px;height:330px;user-select:none;-webkit-tap-highlight-color:transparent}
+#neck .d{cursor:pointer}
+#neck .hit{fill:transparent}
+#neck .sm{fill:#efe2c6;opacity:.45}
+#neck .qd{fill:#efe2c6;opacity:.3}
+#neck .pl rect{fill:var(--ivory);stroke:#1a0f0a;stroke-width:1.5}
+#neck .pl text{fill:#26170f;font:600 13px "Noto Sans","Noto Naskh Arabic",sans-serif;text-anchor:middle}
+#neck .pl.t rect{fill:var(--tq)}#neck .pl.t text{fill:#fff}
+#neck .pl.g rect{fill:var(--brass)}
+#neck .qz{fill:#efe2c6;opacity:.75}
+#neck .on rect,#neck .on circle:not(.hit){fill:#fff;opacity:1;stroke:var(--tq);stroke-width:4}
+#neck .on.pl text{fill:#26170f}
+#neck .tg circle:not(.hit){fill:var(--tq);opacity:1;stroke:#fff;stroke-width:2}
+#neck .bad circle:not(.hit){fill:#e5533d;opacity:1}
+#neck .sl{fill:#e9dcc3;font:600 13px "Noto Sans","Noto Naskh Arabic",sans-serif}
+#panel{margin-top:18px;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;min-height:64px}
+.big{font-family:"Reem Kufi",sans-serif;font-size:30px;font-weight:700;display:flex;gap:12px;align-items:baseline}
+.big .ar{font-size:28px;color:#d8c7ae}
+.act{border:0;background:var(--ivory);color:var(--wood);font-weight:700;padding:0 20px;min-height:44px;border-radius:999px;cursor:pointer}
+.act.alt{background:transparent;color:var(--ivory);border:1px solid #6a4c38}
+#st{color:#d8c7ae;font-size:15px;flex:1 1 260px}
+#st b{color:var(--ivory)}
+.score{font-family:"Reem Kufi",sans-serif;font-size:28px;color:var(--brass);line-height:1.1}
+.score small{display:block;font-size:14px;color:#bba68b;font-family:"Noto Sans",sans-serif}
+.q{font-size:19px;flex:1 1 300px}
+.q b{color:#fff}
+.ok{color:#6fe0cf}.no{color:#ff9b87}
+.won{flex-basis:100%;background:var(--tq);color:#fff;border-radius:12px;padding:10px 16px;font-weight:600}
+.ans{display:flex;flex-wrap:wrap;gap:8px;flex-basis:100%}
+.free{flex-basis:100%;display:grid;gap:10px;margin-top:14px;padding-top:14px;border-top:1px solid #4a3426}
+.free .lab{color:#d8c7ae;font-weight:600}
+.ans .pick{min-width:64px;font-size:17px;font-weight:600}
+#snd{display:none;margin-top:14px;background:#5a2a1c;color:#ffe6dc;border-radius:12px;padding:10px 16px;font-size:15px}
+#absstats{display:none;margin-top:20px}
+#absstats h3{color:var(--ivory);font-size:17px;margin-bottom:10px}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px 18px}
+.stat{font-size:14px;color:#d8c7ae}
+.stat b{color:var(--ivory);font-size:15px}
+.stat .tr{height:6px;background:#3d2a1d;border-radius:3px;margin-top:4px;overflow:hidden}
+.stat .tr i{display:block;height:100%;background:var(--tq)}
+.desc{max-width:68ch;color:var(--mute);margin:12px 0 0;font-size:17px}
+.fam{display:inline-block;margin-top:10px;font-size:14px;color:var(--tqi);font-weight:600}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:10px;margin-top:26px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 12px 10px;cursor:pointer;text-align:start;color:var(--ink);min-height:44px}
+.chip .n{font-size:13px;color:var(--mute)}
+.chip .w{font-family:"Reem Kufi",sans-serif;font-size:24px;font-weight:700;line-height:1.2}
+.chip .t{font-size:14px}
+.chip .ar{font-size:18px;color:var(--mute);display:block;line-height:1.4}
+.chip.t0{background:var(--tq);border-color:var(--tq);color:#fff}
+.chip.t0 .n,.chip.t0 .ar{color:#e6fffb}
+.chip.gh{border:2px solid var(--brass)}
+.oct{margin-top:30px}
+.bar{display:flex;height:46px;border-radius:10px;overflow:hidden;gap:3px}
+.seg{display:grid;place-items:center;background:light-dark(#efe5d7,#2c2016);font-weight:700;font-size:15px}
+.seg.q3{background:light-dark(#cfeee9,#123a35);color:var(--tqi)}
+.seg.q6{background:light-dark(#f6dfb6,#3d2b12)}
+.seg.x{outline:3px solid #e5533d;outline-offset:-3px}
+.jins{position:relative;margin-top:8px}
+.jn{position:absolute;height:30px;border:2px solid var(--brass);border-top:0;border-radius:0 0 10px 10px;font-size:14px;font-weight:600;display:grid;place-items:end center;padding-bottom:4px;color:var(--ink);white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin-top:14px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-inline-end:6px}
+.cmp{background:light-dark(#f2ebe1,#1c140e)}
+.pair{display:grid;gap:22px;margin-top:24px}
+.pair .cap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:600;margin-bottom:8px}
+.pair .cap span{color:var(--mute);font-weight:400}
+.diff{margin-top:20px;font-size:17px;max-width:70ch}
+.diff li{margin-bottom:4px}
+.diff b{color:var(--tqi)}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px 40px;margin-top:22px}
+.notes p{margin:8px 0 0;color:var(--mute)}
+footer{font-size:14px;color:var(--mute);padding-bottom:40px}
+.tuner{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:16px 32px;align-items:center;flex-basis:100%}
+@media(max-width:640px){.tuner{grid-template-columns:minmax(0,1fr)}}
+#gauge{width:100%;max-width:340px;display:block}
+#gauge .tk{stroke:#8a6e55;stroke-width:2}
+#gauge .tk.m{stroke:#d8c7ae;stroke-width:3}
+#gauge text{fill:#bba68b;font:600 13px "Noto Sans",sans-serif;text-anchor:middle}
+#needle line{stroke:#d8c7ae;stroke-width:4;stroke-linecap:round}
+#needle.ok line{stroke:#4fd1c0}#needle.mid line{stroke:var(--brass)}#needle.far line{stroke:#ff8a73}
+@media(prefers-reduced-motion:no-preference){#needle{transition:transform .12s linear}}
+#tnote{font-size:40px}
+#tcents{font-family:"Reem Kufi",sans-serif;font-size:24px;color:var(--brass)}
+#tmsg{font-size:19px;font-weight:600;margin-top:4px}
+#tmsg.ok{color:#6fe0cf}#tmsg.lo,#tmsg.hi{color:#ffb4a3}
+#tfreq{color:#bba68b;font-size:14px;margin-top:4px}
+.live{display:inline-block;width:10px;height:10px;border-radius:50%;background:#ff5b45;margin-inline-end:8px;vertical-align:1px}
+@media(prefers-reduced-motion:no-preference){#neck .d rect,#neck .d circle{transition:fill .15s}}
+.pick .sub{margin-inline-start:8px;font-size:14px;font-weight:400;opacity:.85}
+.imp[hidden]{display:none}
+.imp{flex-basis:100%;display:grid;gap:8px;margin-top:6px}
+.filebtn{position:relative;overflow:hidden;display:inline-flex;align-items:center;cursor:pointer}
+.filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:16px}
+.filebtn:focus-within{outline:3px solid var(--brass);outline-offset:2px}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px}
+.thumb{display:inline-flex;align-items:flex-start;gap:2px}
+.thumb .tb{padding:0;border:2px solid var(--brass);border-radius:6px;background:#fff;cursor:pointer;min-height:44px;line-height:0}
+.thumb img{height:96px;width:auto;border-radius:4px;display:block}
+.bigscan{max-width:100%;background:#fff;border-radius:8px;cursor:zoom-out}
+.bigscan[hidden]{display:none}
+.cells{display:flex;flex-wrap:wrap;gap:6px;flex-basis:100%;margin:6px 0}
+.cell{min-width:52px;min-height:52px;padding:0 6px;display:grid;place-items:center;border-radius:10px;border:1px solid #6a4c38;color:var(--ivory);font-weight:700;font-size:15px}
+.cD{background:#7a3b1d}.cT{background:#2f6f66}.cK{background:#2b4a46}.cQ{background:#5d5f6e}.c0{color:#8a7462}
+.cell.on{outline:3px solid var(--brass);outline-offset:1px}
+</style>
+</head>
+<body>
+<div id="inst" class="inst" role="region" aria-live="polite" hidden></div>
+<header class="band hero">
+ <div class="wrap">
+  <div class="setup" id="setup">
+   <div class="opts">
+     <label><span data-t="tun">Accordage</span>
+      <select id="tun"></select></label>
+     <label><span data-t="names">Noms</span>
+      <select id="nm"><option value="fr">Do Ré Mi</option><option value="en">C D E</option><option value="ar">دو ري مي</option></select></label>
+   </div>
+   <div class="langs" id="langs" role="group" aria-label="Langue · Language · اللغة">
+    <button data-lang="fr" lang="fr">Français</button><button data-lang="en" lang="en">English</button><button data-lang="ar" lang="ar">العربية</button>
+   </div>
+  </div>
+  <div class="top">
+   <div>
+    <h1 data-t="title">Le luth et les maqams</h1>
+    <p class="lead" data-t="lead">Le manche d'un oud arabe, sans frettes.</p>
+   </div>
+   <div class="tabs" role="group" aria-label="Mode">
+    <button id="tab-explore" data-tab="explore" data-t="tab_explore">Explorer</button>
+    <button id="tab-lessons" data-tab="lessons" data-t="tab_les">Leçons</button>
+    <button id="tab-note" data-tab="note" data-t="tab_note">Trouver la note</button>
+    <button id="tab-ear" data-tab="ear" data-t="tab_ear">À l'oreille</button>
+    <button id="tab-abs" data-tab="abs" data-t="tab_abs">Oreille absolue</button>
+    <button id="tab-pieces" data-tab="pieces" data-t="tab_pieces">Morceaux</button>
+    <button id="tab-tune" data-tab="tune" data-t="tab_tune">Accordeur</button>
+    <button id="tab-iqa" data-tab="iqa" data-t="tab_iqa">Rythmes</button>
+   </div>
+  </div>
+
+  <div id="ctl" class="tool">
+   <div class="row"><span class="lab" data-t="lab_maq">Maqams arabes</span><span class="row" id="pm"></span></div>
+   <div class="row"><span class="lab" data-t="lab_mod">Modes occidentaux</span><span class="row" id="pw"></span></div>
+   <div class="opts">
+    <label id="tonbox"><span data-t="ton">Tonique</span>
+     <select id="ton"></select></label>
+    <label><input type="checkbox" id="qt"> <span data-t="qt">Toutes les positions en quarts de ton</span></label>
+   </div>
+  </div>
+
+  <div id="les" class="tool">
+   <div class="row" id="leslist"></div>
+   <div class="lestxt"><h3 id="lest"></h3><p id="lesp"></p></div>
+  </div>
+
+  <div id="absopt" class="tool">
+   <div class="opts">
+    <label><span data-t="level">Niveau</span>
+     <select id="absLv"></select></label>
+    <label><input type="checkbox" id="absOct"> <span data-t="octv">Varier l'octave</span></label>
+    <button class="small" id="absReset" data-t="reset">Remettre à zéro</button>
+   </div>
+   <p class="note" data-t="absNote"></p>
+  </div>
+
+  <div class="scroll neckbox" dir="ltr"><svg id="neck" role="group" aria-label="Oud"></svg></div>
+  <div id="panel"></div>
+  <div id="snd" role="status"></div>
+  <div id="absstats"><h3 data-t="stats">Vos résultats par note</h3><div class="stats" id="statgrid"></div></div>
+ </div>
+</header>
+
+<section class="band" id="secScale">
+ <div class="wrap">
+  <h2 id="sn"></h2>
+  <span class="fam" id="sf"></span>
+  <p class="desc" id="sd"></p>
+  <div class="chips" id="chips"></div>
+  <div class="oct">
+   <div class="bar" id="bar"></div>
+   <div class="jins" id="jins"></div>
+   <div class="legend">
+    <span><i style="background:var(--tq)"></i><span data-t="leg_ton">Tonique</span></span>
+    <span><i style="background:var(--brass)"></i><span data-t="leg_gh">Ghammaz</span></span>
+    <span data-t="leg_steps"></span>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band cmp" id="secCmp">
+ <div class="wrap">
+  <h2 id="cn"></h2>
+  <div class="pair" id="pair"></div>
+  <ul class="diff" id="diff"></ul>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2 data-t="know">Bon à savoir</h2>
+  <div class="notes">
+   <div><h3 data-t="k1h"></h3><p data-t="k1p"></p></div>
+   <div><h3 data-t="k2h"></h3><p data-t="k2p"></p></div>
+   <div><h3 data-t="k3h"></h3><p data-t="k3p"></p></div>
+  </div>
+ </div>
+</section>
+<footer class="band"><div class="wrap" data-t="foot"></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LQ=[0,4,8,10,14,18,22];
+const NM={fr:['Do','Ré','Mi','Fa','Sol','La','Si'],en:['C','D','E','F','G','A','B'],ar:['دو','ري','مي','فا','صول','لا','سي']};
+const ACC={'-2':'♭','-1':'½♭','0':'','1':'½♯','2':'♯'};
+const DEF=[[0,0],[0,1],[0,2],[1,-1],[1,0],[1,1],[2,-2],[2,-1],[2,0],[3,-1],[3,0],[3,1],[3,2],[4,-1],[4,0],[4,1],[5,-2],[5,-1],[5,0],[5,1],[6,-2],[6,-1],[6,0],[7,-1]];
+const AR={14:['Yakah','يكاه'],18:['Ushayran','عشيران'],20:['Ajam ushayran','عجم عشيران'],21:['Iraq','عراق'],22:['Kawasht','كوشت'],24:['Rast','راست'],26:['Zirkulah','زيركولاه'],28:['Dukah','دوكاه'],30:['Kurdi','كردي'],31:['Sikah','سيكاه'],32:['Busalik','بوسليك'],34:['Jaharkah','جهاركاه'],36:['Hijaz','حجاز'],38:['Nawa','نوى'],40:['Hisar','حصار'],42:['Husayni','حسيني'],44:['Ajam','عجم'],45:['Awj','أوج'],46:['Mahur','ماهور'],48:['Kirdan','كردان'],50:['Shahnaz','شهناز'],52:['Muhayyar','محير'],54:['Sunbula','سنبلة'],55:['Buzurk','بزرك'],58:['Mahuran','ماهوران'],62:['Ramal tuti','رمل توتي']};
+const TUN={csol:[0,14,18,28,38,48],std:[0,10,18,28,38,48],re:[4,14,18,28,38,48]};
+const JAR={Rast:'راست',Bayati:'بياتي',Sikah:'سيكاه',Hijaz:'حجاز',Saba:'صبا',Nahawand:'نهاوند',Kurd:'كرد',Ajam:'عجم',Nikriz:'نكريز',Jiharkah:'جهاركاه','Saba Zamzam':'صبا زمزم'};
+const MAQ=[
+ {id:'rast',n:'Rast',ar:'راست',fam:'Rast',tp:24,tl:7,st:[4,3,3,4,4,3,3],j:[['Rast',0,3],['Rast',4,7]],gh:4,dn:{6:20},
+  d:`Le maqam « père », souvent comparé au majeur. Mais sa tierce (Mi½♭) et sa septième (Si½♭) sont neutres, entre mineur et majeur. En descendant, le Si½♭ devient souvent Si♭.`,
+  da:`المقام «الأب»، يُقارن غالباً بالسلم الكبير. لكن درجته الثالثة (مي نصف بيمول) والسابعة (سي نصف بيمول) محايدتان بين الكبير والصغير. في الهبوط تصبح سي نصف بيمول غالباً سي بيمول.`,
+  de:`The "father" maqam, often compared to major. But its third (E½♭) and seventh (B½♭) are neutral, between minor and major. When descending, B½♭ often becomes B♭.`},
+ {id:'suznak',n:'Suznak',ar:'سوزناك',fam:'Rast',tp:24,tl:7,st:[4,3,3,4,2,6,2],j:[['Rast',0,3],['Hijaz',4,7]],gh:4,
+  d:`Un jins Rast sur Do, puis un jins Hijaz sur Sol, qui donne une couleur plus tendue dans l'aigu.`,
+  da:`جنس راست على دو ثم جنس حجاز على صول، فيعطي لوناً أكثر توتراً في الجواب.`,
+  de:`A Rast jins on C, then a Hijaz jins on G, which gives a tenser colour in the upper register.`},
+ {id:'nairuz',n:'Nairuz',ar:'نيروز',fam:'Rast',tp:24,tl:7,st:[4,3,3,4,3,3,4],j:[['Rast',0,3],['Bayati',4,7]],gh:4,
+  d:`Un jins Rast sur Do, puis un jins Bayati sur Sol (La½♭, Si♭). Une couleur entre Rast et Bayati.`,
+  da:`جنس راست على دو ثم جنس بياتي على صول (لا نصف بيمول، سي بيمول). لون بين الراست والبياتي.`,
+  de:`A Rast jins on C, then a Bayati jins on G (A½♭, B♭). A colour between Rast and Bayati.`},
+ {id:'mahur',n:'Mahur',ar:'ماهور',fam:'Rast',tp:24,tl:7,st:[4,3,3,4,4,4,2],j:[['Rast',0,3],['Ajam',4,7]],gh:4,
+  d:`Rast en bas, Ajam (majeur) en haut, avec un Si naturel. Plus brillant que Rast dans l'aigu.`,
+  da:`جنس راست في الأسفل وجنس عجم في الأعلى بسي طبيعية. أكثر لمعاناً من الراست في الجواب.`,
+  de:`Rast below, Ajam (major) above, with a natural B. Brighter than Rast in the upper register.`},
+ {id:'bayati',n:'Bayati',ar:'بياتي',fam:'Bayati',tp:28,tl:8,st:[3,3,4,4,2,4,4],j:[['Bayati',0,3],['Nahawand',3,6]],gh:3,
+  d:`Le plus répandu dans le chant populaire et la récitation. Sa deuxième note, Mi½♭, se place entre le Mi♭ et le Mi.`,
+  da:`الأكثر انتشاراً في الغناء الشعبي والتلاوة. درجته الثانية، مي نصف بيمول، تقع بين مي بيمول ومي.`,
+  de:`The most widespread in folk singing and recitation. Its second note, E½♭, sits between E♭ and E.`},
+ {id:'husayni',n:'Husayni',ar:'حسيني',fam:'Bayati',tp:28,tl:8,st:[3,3,4,4,3,3,4],j:[['Bayati',0,3],['Bayati',4,7]],gh:4,
+  d:`De la famille Bayati, mais avec Si½♭ au lieu de Si♭ : un second jins Bayati sur La lui donne une montée plus lumineuse.`,
+  da:`من عائلة البياتي، لكن بسي نصف بيمول بدل سي بيمول: جنس بياتي ثانٍ على لا يعطيه صعوداً أكثر إشراقاً.`,
+  de:`From the Bayati family, but with B½♭ instead of B♭: a second Bayati jins on A gives it a brighter ascent.`},
+ {id:'bayatishuri',n:'Bayati Shuri',ar:'بياتي شوري',fam:'Bayati',tp:28,tl:8,st:[3,3,4,2,6,2,4],j:[['Bayati',0,3],['Hijaz',3,6]],gh:3,
+  d:`Un jins Bayati sur Ré, puis Hijaz sur Sol. Très utilisé pour moduler depuis Bayati.`,
+  da:`جنس بياتي على ري ثم جنس حجاز على صول. يُستعمل كثيراً للتحويل انطلاقاً من البياتي.`,
+  de:`A Bayati jins on D, then Hijaz on G. Widely used to modulate from Bayati.`},
+ {id:'sikah',n:'Sikah',ar:'سيكاه',fam:'Sikah',tp:31,tl:9,st:[3,4,4,3,3,4,3],j:[['Sikah',0,2],['Rast',2,5]],gh:2,
+  d:`Sa tonique est elle-même un quart de ton : Mi½♭. Très présent dans le chant religieux et la musique égyptienne.`,
+  da:`قراره نفسه ربع صوت: مي نصف بيمول. حاضر بقوة في الإنشاد الديني والموسيقى المصرية.`,
+  de:`Its tonic is itself a quarter tone: E½♭. Very present in religious chant and Egyptian music.`},
+ {id:'huzam',n:'Huzam',ar:'هزام',fam:'Sikah',tp:31,tl:9,st:[3,4,2,6,2,4,3],j:[['Sikah',0,2],['Hijaz',2,5]],gh:2,
+  d:`Famille Sikah : un jins Sikah sur Mi½♭, puis Hijaz sur Sol. Très courant dans la musique égyptienne.`,
+  da:`من عائلة السيكاه: جنس سيكاه على مي نصف بيمول ثم جنس حجاز على صول. شائع جداً في الموسيقى المصرية.`,
+  de:`Sikah family: a Sikah jins on E½♭, then Hijaz on G. Very common in Egyptian music.`},
+ {id:'iraq',n:'Iraq',ar:'عراق',fam:'Sikah',tp:21,tl:6,st:[3,4,3,3,4,4,3],j:[['Sikah',0,2],['Bayati',2,5]],gh:2,
+  d:`Sur Si½♭, la note Iraq : un jins Sikah, puis un jins Bayati sur Ré.`,
+  da:`على سي نصف بيمول، نغمة العراق: جنس سيكاه ثم جنس بياتي على ري.`,
+  de:`On B½♭, the note Iraq: a Sikah jins, then a Bayati jins on D.`},
+ {id:'hijaz',n:'Hijaz',ar:'حجاز',fam:'Hijaz',tp:28,tl:8,st:[2,6,2,4,2,4,4],j:[['Hijaz',0,3],['Nahawand',3,6]],gh:3,
+  d:`Reconnaissable à sa seconde augmentée Mi♭–Fa♯. Sans quart de ton, il correspond au phrygien dominant occidental.`,
+  da:`يُعرف بالمسافة الزائدة بين مي بيمول وفا دييز. لا ربع صوت فيه، ويطابق السلم الفريجي المسيطر الغربي.`,
+  de:`Recognisable by its augmented second E♭–F♯. With no quarter tone, it matches the Western Phrygian dominant.`},
+ {id:'hijazkar',n:'Hijazkar',ar:'حجازكار',fam:'Hijaz',tp:24,tl:7,st:[2,6,2,4,2,6,2],j:[['Hijaz',0,3],['Hijaz',4,7]],gh:4,
+  d:`Deux jins Hijaz, sur Do et sur Sol : deux secondes augmentées, sans quart de ton. Équivaut à la gamme « double harmonique ».`,
+  da:`جنسا حجاز على دو وعلى صول: مسافتان زائدتان دون ربع صوت. يطابق السلم «الهارموني المزدوج».`,
+  de:`Two Hijaz jins, on C and on G: two augmented seconds, no quarter tone. Equivalent to the "double harmonic" scale.`},
+ {id:'saba',n:'Saba',ar:'صبا',fam:'Saba',tp:28,tl:8,st:[3,3,2,6,2,4,4],j:[['Saba',0,3],['Hijaz',2,5]],gh:2,
+  d:`Le plus mélancolique. Sa quarte diminuée (Sol♭) l'empêche de « s'ouvrir ». En pratique, l'octave est souvent abaissée en Ré♭.`,
+  da:`أكثر المقامات حزناً. رابعته الناقصة (صول بيمول) تمنعه من «الانفتاح». في الممارسة يُخفض الجواب غالباً إلى ري بيمول.`,
+  de:`The most melancholic. Its diminished fourth (G♭) keeps it from "opening". In practice, the octave is often lowered to D♭.`},
+ {id:'sabazamzam',n:'Saba Zamzam',ar:'صبا زمزم',fam:'Saba',tp:28,tl:8,st:[2,4,2,6,2,4,4],j:[['Saba Zamzam',0,3],['Hijaz',2,5]],gh:2,
+  d:`Comme Saba, mais avec Mi♭ au lieu de Mi½♭. Aucun quart de ton, une couleur encore plus sombre.`,
+  da:`مثل الصبا لكن بمي بيمول بدل مي نصف بيمول. لا ربع صوت فيه، ولونه أكثر قتامة.`,
+  de:`Like Saba, but with E♭ instead of E½♭. No quarter tone, an even darker colour.`},
+ {id:'nahawand',n:'Nahawand',ar:'نهاوند',fam:'Nahawand',tp:24,tl:7,st:[4,2,4,4,2,6,2],j:[['Nahawand',0,3],['Hijaz',4,7]],gh:4,dn:{6:20},
+  d:`Équivaut au mineur harmonique en montant. En descendant, le Si devient Si♭, comme dans le mineur naturel.`,
+  da:`يطابق السلم الصغير الهارموني في الصعود. في الهبوط تصبح سي سي بيمول كما في الصغير الطبيعي.`,
+  de:`Equivalent to harmonic minor when ascending. When descending, B becomes B♭, as in natural minor.`},
+ {id:'kurd',n:'Kurd',ar:'كرد',fam:'Kurd',tp:28,tl:8,st:[2,4,4,4,2,4,4],j:[['Kurd',0,3],['Nahawand',3,6]],gh:3,
+  d:`Aucun quart de ton : c'est exactement le mode phrygien occidental.`,
+  da:`لا ربع صوت فيه: هو تماماً السلم الفريجي الغربي.`,
+  de:`No quarter tone: it is exactly the Western Phrygian mode.`},
+ {id:'ajam',n:'Ajam',ar:'عجم',fam:'Ajam',tp:24,tl:7,st:[4,4,2,4,4,4,2],j:[['Ajam',0,3],['Ajam',4,7]],gh:4,
+  d:`Même structure que la gamme majeure. Traditionnellement joué sur Si♭, il est placé ici sur Do pour comparer avec le majeur.`,
+  da:`له بنية السلم الكبير نفسها. يُعزف تقليدياً على سي بيمول، ووضعناه هنا على دو للمقارنة مع الكبير.`,
+  de:`Same structure as the major scale. Traditionally played on B♭, it is placed here on C for comparison with major.`},
+ {id:'jiharkah',n:'Jiharkah',ar:'جهاركاه',fam:'Ajam',tp:34,tl:10,st:[4,4,2,4,4,3,3],j:[['Jiharkah',0,4],['Rast',4,7]],gh:4,
+  d:`Sur Fa : un jins Jiharkah, proche du majeur, puis Rast sur Do avec un Mi½♭. Comme un majeur à septième neutre.`,
+  da:`على فا: جنس جهاركاه القريب من الكبير، ثم جنس راست على دو بمي نصف بيمول. كأنه سلم كبير بسابعة محايدة.`,
+  de:`On F: a Jiharkah jins, close to major, then Rast on C with an E½♭. Like a major scale with a neutral seventh.`},
+ {id:'nikriz',n:'Nikriz',ar:'نكريز',fam:'Nikriz',tp:24,tl:7,st:[4,2,6,2,4,2,4],j:[['Nikriz',0,4],['Nahawand',4,7]],gh:4,
+  d:`Un jins Nikriz sur Do, avec sa seconde augmentée Mi♭–Fa♯, puis Nahawand sur Sol. Sans quart de ton.`,
+  da:`جنس نكريز على دو بمسافته الزائدة بين مي بيمول وفا دييز، ثم جنس نهاوند على صول. لا ربع صوت فيه.`,
+  de:`A Nikriz jins on C, with its augmented second E♭–F♯, then Nahawand on G. No quarter tone.`},
+ {id:'nawaathar',n:'Nawa Athar',ar:'نوى أثر',fam:'Nikriz',tp:24,tl:7,st:[4,2,6,2,2,6,2],j:[['Nikriz',0,4],['Hijaz',4,7]],gh:4,
+  d:`Jins Nikriz sur Do puis Hijaz sur Sol : deux secondes augmentées dans la même gamme. Sans quart de ton.`,
+  da:`جنس نكريز على دو ثم جنس حجاز على صول: مسافتان زائدتان في السلم نفسه. لا ربع صوت فيه.`,
+  de:`Nikriz jins on C then Hijaz on G: two augmented seconds in the same scale. No quarter tone.`}
+];
+const MOD=[
+ {id:'maj',n:'Majeur',f:'Gamme majeure (ionien)',e:'Major',ef:'major scale (Ionian)',de:`The reference scale in the West. Same structure as maqam Ajam.`,a:'السلم الكبير',st:[4,4,2,4,4,4,2],d:`La gamme de référence en Occident. Même structure que le maqam Ajam.`,da:`السلم المرجعي في الغرب. له بنية مقام العجم نفسها.`},
+ {id:'min',n:'Mineur',f:'Mineur naturel (éolien)',e:'Minor',ef:'natural minor (Aeolian)',de:`The "natural" minor. Matches Nahawand when descending.`,a:'الصغير الطبيعي',st:[4,2,4,4,2,4,4],d:`Le mineur « naturel ». Correspond au Nahawand joué en descendant.`,da:`الصغير «الطبيعي». يطابق النهاوند في الهبوط.`},
+ {id:'harm',n:'Mineur harm.',f:'Mineur harmonique',e:'Harm. minor',ef:'harmonic minor',de:`Minor with a raised seventh, and an augmented second between the 6th and 7th. Matches Nahawand when ascending.`,a:'الصغير الهارموني',st:[4,2,4,4,2,6,2],d:`Mineur à septième relevée, avec une seconde augmentée entre la 6e et la 7e. Correspond au Nahawand montant.`,da:`صغير بسابعة مرفوعة، مع مسافة زائدة بين الدرجتين السادسة والسابعة. يطابق النهاوند في الصعود.`},
+ {id:'dor',n:'Dorien',f:'Mode dorien',e:'Dorian',ef:'Dorian mode',de:`Minor with a major sixth, common in jazz and modal music.`,a:'الدوري',st:[4,2,4,4,4,2,4],d:`Mineur à sixte majeure, fréquent dans le jazz et la musique modale.`,da:`صغير بسادسة كبيرة، شائع في الجاز والموسيقى المودالية.`},
+ {id:'phr',n:'Phrygien',f:'Mode phrygien',e:'Phrygian',ef:'Phrygian mode',de:`Minor with a minor second. Same structure as maqam Kurd.`,a:'الفريجي',st:[2,4,4,4,2,4,4],d:`Mineur à seconde mineure. Même structure que le maqam Kurd.`,da:`صغير بثانية صغيرة. له بنية مقام الكرد نفسها.`},
+ {id:'lyd',n:'Lydien',f:'Mode lydien',e:'Lydian',ef:'Lydian mode',de:`Major with an augmented fourth, with a bright colour.`,a:'الليدي',st:[4,4,4,2,4,4,2],d:`Majeur à quarte augmentée, à la couleur lumineuse.`,da:`كبير برابعة زائدة، لونه مضيء.`},
+ {id:'mix',n:'Mixolydien',f:'Mode mixolydien',e:'Mixolydian',ef:'Mixolydian mode',de:`Major with a minor seventh, common in rock and folk.`,a:'الميكسوليدي',st:[4,4,2,4,4,2,4],d:`Majeur à septième mineure, fréquent dans le rock et le folk.`,da:`كبير بسابعة صغيرة، شائع في الروك والفولك.`},
+ {id:'phd',n:'Phryg. dominant',f:'Phrygien dominant',e:'Phryg. dominant',ef:'Phrygian dominant',de:`5th mode of harmonic minor, widely used in flamenco. Same structure as maqam Hijaz.`,a:'الفريجي المسيطر',st:[2,6,2,4,2,4,4],d:`5e mode du mineur harmonique, très utilisé dans le flamenco. Même structure que le maqam Hijaz.`,da:`الطور الخامس من الصغير الهارموني، مستعمل كثيراً في الفلامنكو. له بنية مقام الحجاز نفسها.`},
+ {id:'ukr',n:'Dorien ♯4',f:'Dorien ♯4 (mode roumain)',e:'Dorian ♯4',ef:'Dorian ♯4 (Romanian mode)',de:`Dorian with an augmented fourth, also called the Romanian mode. Same structure as maqam Nikriz.`,a:'الدوري برابعة مرفوعة',st:[4,2,6,2,4,2,4],d:`Dorien à quarte augmentée, aussi appelé mode roumain. Même structure que le maqam Nikriz.`,da:`دوري برابعة مرفوعة، يُسمى أيضاً السلم الروماني. له بنية مقام النكريز نفسها.`},
+ {id:'dhm',n:'Double harmonique',f:'Double harmonique (byzantine)',e:'Double harmonic',ef:'double harmonic (Byzantine)',de:`Two symmetrical augmented seconds, common in the eastern Mediterranean. Same structure as maqam Hijazkar.`,a:'الهارموني المزدوج',st:[2,6,2,4,2,6,2],d:`Deux secondes augmentées symétriques, fréquente en Méditerranée orientale. Même structure que le maqam Hijazkar.`,da:`مسافتان زائدتان متناظرتان، شائع في شرق المتوسط. له بنية مقام الحجازكار نفسها.`},
+ {id:'hun',n:'Mineur hongrois',f:'Mineur hongrois',e:'Hungarian minor',ef:'Hungarian minor',de:`Minor with an augmented fourth and a raised seventh. Same structure as maqam Nawa Athar.`,a:'الصغير المجري',st:[4,2,6,2,2,6,2],d:`Mineur à quarte augmentée et septième relevée. Même structure que le maqam Nawa Athar.`,da:`صغير برابعة زائدة وسابعة مرفوعة. له بنية مقام نوى أثر نفسها.`}
+];
+const PIE={
+ rast:'0 1 2 3 4:2 | 5 4 3 2:.5 3:.5 2:2 | 1 2 0 -1 0:2 | 4 5 6 7:2 | 6v 5 4 3 2:.5 1:.5 0:3',
+ suznak:'0 1 2 3 4:2 | 5 6 7:2 6 5 | 4 5 4 3 2 1:.5 2:.5 0:3',
+ nairuz:'0 1 2 3 4:2 | 5 6 5 4:2 | 3 4 3 2 1:.5 2:.5 0:3',
+ mahur:'0 2 4:2 5 6 7:2 | 7 6 5 4:2 | 3 2 1 2 0:3',
+ bayati:'0 1 2 1 0:2 | 0 1 2 3 4:2 | 5 4 3:.5 4:.5 3 2:2 | 1 2 1:.5 2:.5 0:3',
+ husayni:'0 1 2 3 4:2 | 5 6 7:2 6 | 5 4 3:.5 4:.5 3 2 | 1 0:3',
+ bayatishuri:'0 1 2 3:2 | 4 5 4 3:2 | 2 3 2:.5 1:.5 2 0:3',
+ sikah:'0 1 2:2 1 0 | 2 3 4:2 3 2 | 3 2 1:.5 2:.5 1 0:3',
+ huzam:'0 1 2:2 3 | 4 5 4 3 2:2 | 3 2 1 0:3',
+ iraq:'0 1 2:2 1 | 2 3 4 5:2 | 4 3 2 1:.5 2:.5 1 0:3',
+ hijaz:'0 1 2 3:2 | 4 3 2:.5 3:.5 2 1 | 2 1 0:3',
+ hijazkar:'0 1 2 3 4:2 | 5 6 7:2 | 6 5 4 3 2:.5 1:.5 0:3',
+ saba:'0 1 2 3:2 2 | 1 2 3 4:2 | 3 2 1:.5 2:.5 1 0:3',
+ sabazamzam:'0 1 2 1 2 3:2 | 4 3 2 1 0:3',
+ nahawand:'0 1 2 3 4:2 | 5 6 7:2 | 6v 5 4 3:.5 4:.5 3 2 1 0:3',
+ kurd:'0 1 2 3:2 | 4 5 4 3 2:2 | 1 2 1:.5 0:3.5',
+ ajam:'0 2 4 2 0:2 | 3 5 7:2 | 6 5 4 3 2 1 0:3',
+ jiharkah:'0 1 2 3 4:2 | 5 6 7:2 | 6 5 4 2 1 0:3',
+ nikriz:'0 1 2 3 4:2 | 3 2 3:.5 2:.5 1 0:2 | 4 5 6 5 4:2 | 3 2 1 0:3',
+ nawaathar:'0 1 2 3 4:2 | 5 6 7:2 | 6 5 4 3 2:.5 1:.5 0:3'
+};
+const ABS={1:[0,4,8,10,14,18,22],2:[0,2,4,6,8,10,12,14,16,18,20,22],3:[0,2,4,6,7,8,10,11,12,14,16,17,18,20,21,22]};
+const LES=[
+ {k:'note',pool:'open',g:5,fr:[`Les cordes à vide`,`Touchez la note demandée sur une corde à vide, tout à gauche du manche. Les cordes vont du grave (en bas) à l'aigu (en haut).`],ar:[`الأوتار المطلقة`,`المس النغمة المطلوبة على وتر مطلق، في أقصى يسار الزند. الأوتار من الغليظ (أسفل) إلى الحاد (أعلى).`],en:[`Open strings`,`Touch the requested note on an open string, at the far left of the neck. Strings go from low (bottom) to high (top).`]},
+ {k:'note',m:'rast',pool:[24,28,31,34,38],g:6,fr:[`Le jins Rast`,`Les cinq premières notes du Rast : Rast, Dukah, Sikah, Jaharkah, Nawa. Attention à Sikah (Mi½♭), entre Mi♭ et Mi.`],ar:[`جنس الراست`,`النغمات الخمس الأولى للراست: راست، دوكاه، سيكاه، جهاركاه، نوى. انتبه إلى السيكاه بين مي بيمول ومي.`],en:[`The Rast jins`,`The first five notes of Rast: Rast, Dukah, Sikah, Jaharkah, Nawa. Watch out for Sikah (E½♭), between E♭ and E.`]},
+ {k:'note',m:'rast',pool:[24,28,31,34,38,42,45,48],g:8,fr:[`L'octave de Rast`,`Toute la gamme de Rast, de Rast (Do3) à Kirdan (Do4).`],ar:[`ديوان الراست`,`سلم الراست كاملاً من الراست (دو3) إلى الكردان (دو4).`],en:[`The Rast octave`,`The whole Rast scale, from Rast (C3) to Kirdan (C4).`]},
+ {k:'ear',pool:['rast','ajam'],g:4,fr:[`Rast ou Ajam ?`,`Les deux gammes commencent sur Do. Seuls le 3e et le 7e degrés changent, d'un quart de ton. Écoutez la tierce.`],ar:[`راست أم عجم؟`,`يبدأ السلمان على دو. تتغير الدرجتان الثالثة والسابعة فقط بربع صوت. استمع إلى الثالثة.`],en:[`Rast or Ajam?`,`Both scales start on C. Only the 3rd and 7th degrees change, by a quarter tone. Listen to the third.`]},
+ {k:'note',m:'bayati',pool:[28,31,34,38,42,44,48,52],g:8,fr:[`L'octave de Bayati`,`Bayati commence sur Dukah (Ré3). Repérez Sikah (Mi½♭) et Ajam (Si♭).`],ar:[`ديوان البياتي`,`يبدأ البياتي على الدوكاه (ري3). حدّد السيكاه (مي نصف بيمول) والعجم (سي بيمول).`],en:[`The Bayati octave`,`Bayati starts on Dukah (D3). Find Sikah (E½♭) and Ajam (B♭).`]},
+ {k:'ear',pool:['bayati','kurd','hijaz'],g:5,fr:[`Bayati, Kurd ou Hijaz ?`,`Trois maqams sur Ré. Seules la 2e et la 3e notes changent : Mi½♭ (Bayati), Mi♭ (Kurd), Mi♭ puis Fa♯ (Hijaz).`],ar:[`بياتي أم كرد أم حجاز؟`,`ثلاثة مقامات على ري. تتغير النغمتان الثانية والثالثة فقط: مي نصف بيمول (بياتي)، مي بيمول (كرد)، مي بيمول ثم فا دييز (حجاز).`],en:[`Bayati, Kurd or Hijaz?`,`Three maqams on D. Only the 2nd and 3rd notes change: E½♭ (Bayati), E♭ (Kurd), E♭ then F♯ (Hijaz).`]},
+ {k:'note',m:'hijaz',pool:[28,30,31,34,36,42,44,48],g:8,fr:[`Hijaz et Saba`,`Les notes des deux maqams sur Ré : Kurdi (Mi♭), Sikah (Mi½♭), Hijaz (Fa♯ ou Sol♭).`],ar:[`الحجاز والصبا`,`نغمات المقامين على ري: كردي (مي بيمول)، سيكاه (مي نصف بيمول)، حجاز (فا دييز أو صول بيمول).`],en:[`Hijaz and Saba`,`The notes of both maqams on D: Kurdi (E♭), Sikah (E½♭), Hijaz (F♯ or G♭).`]},
+ {k:'ear',pool:['saba','hijaz','nahawand','sikah'],g:6,fr:[`Quatre couleurs`,`Saba, Hijaz, Nahawand et Sikah. Saba se reconnaît à sa quarte « fermée », Sikah à son départ sur un quart de ton.`],ar:[`أربعة ألوان`,`صبا، حجاز، نهاوند وسيكاه. يُعرف الصبا برابعته «المغلقة»، والسيكاه بقراره على ربع صوت.`],en:[`Four colours`,`Saba, Hijaz, Nahawand and Sikah. Saba is recognised by its "closed" fourth, Sikah by its start on a quarter tone.`]},
+ {k:'abs',pool:1,g:8,fr:[`Oreille absolue : notes naturelles`,`Une note est jouée sans référence. Trouvez son nom parmi les sept notes naturelles.`],ar:[`الأذن المطلقة: النغمات الطبيعية`,`تُعزف نغمة دون مرجع. اعرف اسمها من بين النغمات الطبيعية السبع.`],en:[`Absolute pitch: natural notes`,`A note is played with no reference. Find its name among the seven natural notes.`]},
+ {k:'abs',pool:2,g:10,fr:[`Oreille absolue : les demi-tons`,`Les douze notes de la gamme chromatique, sans référence.`],ar:[`الأذن المطلقة: أنصاف الأصوات`,`النغمات الاثنتا عشرة في السلم الكروماتي، دون مرجع.`],en:[`Absolute pitch: semitones`,`The twelve notes of the chromatic scale, with no reference.`]},
+ {k:'ear',pool:'all',g:8,fr:[`Tous les maqams`,`Reconnaître n'importe quel maqam de l'application, parmi quatre propositions.`],ar:[`كل المقامات`,`تعرّف على أي مقام في التطبيق من بين أربعة اختيارات.`],en:[`All maqams`,`Recognise any maqam in the app, among four choices.`]}
+];
+const T={
+ fr:{title:`Le luth et les maqams`,lead:`Le manche d'un oud arabe, sans frettes. Touchez une note pour l'entendre, choisissez un maqam ou un mode pour voir où le jouer, puis entraînez votre oreille.`,
+  tab_explore:`Explorer`,tab_les:`Leçons`,tab_note:`Trouver la note`,tab_ear:`À l'oreille`,tab_abs:`Oreille absolue`,
+  lab_maq:`Maqams arabes`,lab_mod:`Modes occidentaux`,ton:`Tonique`,tun:`Accordage`,names:`Noms`,lang:`Langue`,qt:`Toutes les positions en quarts de ton`,
+  level:`Niveau`,lv1:`1 · notes naturelles`,lv2:`2 · les 12 demi-tons`,lv3:`3 · avec les quarts de ton`,octv:`Varier l'octave`,reset:`Remettre à zéro`,stats:`Vos résultats par note`,
+  absNote:`Une note est jouée sans référence : retrouvez son nom. L'oreille absolue complète est rare chez l'adulte ; cet entraînement développe surtout la mémoire des hauteurs, utile pour s'accorder et reconnaître les toniques. Les notes que vous ratez reviennent plus souvent.`,
+  leg_ton:`Tonique`,leg_gh:`Ghammaz (note pivot où commence le 2e jins)`,leg_steps:`1 = un ton · ½ = demi-ton · ¾ = trois quarts de ton · 1½ = seconde augmentée`,
+  know:`Bon à savoir`,
+  k1h:`Les quarts de ton sont approximatifs`,k1p:`Le « demi-bémol » (½♭) est ici calculé sur une échelle de 24 quarts de ton égaux. En pratique, le Sikah ou le Mi½♭ du Rast se jouent un peu plus haut ou plus bas selon le maqam et selon la région (Égypte, Syrie, Irak). L'oreille et les enregistrements restent la référence.`,
+  k2h:`Un maqam se construit avec des ajnas`,k2p:`Un jins est un petit groupe de 3 à 5 notes avec une couleur propre (Rast, Bayati, Hijaz…). Un maqam enchaîne un jins de base et un jins supérieur, qui commence sur la note pivot, le ghammaz. Apprendre les ajnas, c'est apprendre tous les maqams à la fois.`,
+  k3h:`Un maqam n'est pas qu'une gamme`,k3p:`Chaque maqam a aussi un parcours mélodique (sayr) : des notes sur lesquelles on s'arrête, une manière de monter et de descendre, des modulations habituelles. Le Rast et le Nahawand descendent souvent avec un Si♭ : essayez le bouton « Descente ».`,
+  foot:`Son synthétisé dans le navigateur (corde pincée). Accordages et noms de notes : système arabe usuel, octave de Rast = Do3. Vos scores restent dans ce navigateur.`,
+  up:`▶ Montée`,down:`◀ Descente`,tap:`Touchez une note du manche pour l'entendre.`,played:`Note jouée : `,
+  maqam:`Maqam`,jins:`Jins`,fam:f=>`Famille ${f}`,on:`sur`,deg:i=>`${['1er','2e','3e','4e','5e','6e','7e','8e'][i]} degré`,
+  cmp_maq:`Son équivalent occidental le plus proche`,cmp_mod:`Le maqam le plus proche`,cap:`intervalles en tons`,
+  same:(a,b)=>`<b>Identiques :</b> même succession d'intervalles. ${a} et ${b} sonnent pareil sur la même tonique.`,
+  diff:(i,a,b,o,d)=>`${['1er','2e','3e','4e','5e','6e','7e','8e'][i]} degré : <b>${a}</b> ici, ${b} dans ${o} (écart ${d===1?"d'un quart de ton":d===2?"d'un demi-ton":'de '+d/4+' ton'}).`,
+  inMode:o=>`le ${o.f.toLowerCase()}`,inMaq:o=>`le maqam ${o.n}`,
+  qtnote:`Les cases encadrées en rouge montrent les intervalles qui changent. Un clavier occidental ne peut pas jouer ces quarts de ton.`,
+  touch:(x)=>`Touchez ${x} sur le manche.`,bravo:x=>`<span class="ok">Bravo !</span> C'est bien ${x}.`,wrong:x=>`<span class="no">Non :</span> vous avez joué ${x}. La bonne position est en turquoise.`,
+  hear:`Écouter la note`,nextNote:`Note suivante`,earAsk:`Écoutez, puis choisissez le maqam :`,listen:`▶ Écouter`,
+  exact:x=>`<span class="ok">Exact :</span> c'était ${x}.`,was:x=>`<span class="no">Non :</span> c'était <b>${x}</b>.`,nextMaq:`Maqam suivant`,
+  absAsk:`Quelle est cette note ?`,replay:`▶ Réécouter`,compare:`Comparer avec votre réponse`,frTitle:`Comparer librement`,frOne:`Une note`,frMany:`Plusieurs notes`,frTog:`▶ Ensemble`,frSeq:`▶ L'une après l'autre`,frClr:`Effacer`,
+  frNote:`Touchez une note pour l'entendre, dans l'octave de la note mystère, et la comparer à elle, avant ou après votre réponse. En mode « Plusieurs notes », choisissez-en plusieurs, puis jouez-les ensemble ou l'une après l'autre. Comparer entraîne l'oreille relative : répondez aussi parfois sans comparer.`,cmpStop:`■ Arrêter la comparaison`,
+  absOk:x=>`<span class="ok">Exact :</span> ${x}.`,absNo:(x,y)=>`<span class="no">Non :</span> c'était <b>${x}</b>, vous avez répondu ${y}.`,
+  streak:`d'affilée`,goal:(s,g)=>`Objectif : ${g} bonnes réponses d'affilée (${Math.min(s,g)} / ${g})`,won:`Leçon réussie ! Passez à la suivante quand vous voulez.`,nextLes:`Leçon suivante`,
+  sndOff:`Pas de son ? Touchez à nouveau un bouton, vérifiez le volume et, sur iPhone, désactivez le mode silencieux.`,sndNo:`Ce navigateur ne permet pas de produire du son.`,
+  tab_tune:`Accordeur`,micOn:`Activer le micro`,micOff:`Arrêter le micro`,live:`Micro actif`,auto:`Auto`,aref:`La de référence`,refTone:`Son de référence`,
+  play:`Jouez une corde à vide…`,lo:`Trop bas : tendez la corde`,hi:`Trop haut : détendez la corde`,okT:`Juste ✓`,target:`cible`,
+  micNo:`Le micro n'est pas disponible ici (par exemple dans certaines applications). Ouvrez la page dans un navigateur, ou accordez à l'oreille avec le son de référence.`,
+  micDenied:`L'accès au micro a été refusé. Si vous venez de l'autoriser, touchez à nouveau « Activer le micro ».`,
+  imp:`Importer une partition`,impBtn:`Choisir des photos ou un PDF`,impGo:`Transcrire la partition`,impOct:`Écrite une octave au-dessus du son réel (usage courant pour l'oud)`,
+  impHelp:`Photographiez la partition bien à plat, en entier et nette, ou choisissez un PDF (8 pages au plus). La transcription automatique lit la ligne mélodique et l'écrit dans le champ Notes. La transcription automatique peut se tromper, surtout sur les quarts de ton et les rythmes : écoutez le résultat en regardant la partition, puis corrigez le texte. Les images sont gardées avec le morceau.`,
+  impPdf:`Lecture du PDF…`,impWork:(i,n)=>`Transcription de la page ${i} sur ${n}… (quelques dizaines de secondes par page)`,impDone:n=>`${n} notes ajoutées. Écoutez et corrigez si besoin, puis enregistrez.`,
+  impNone:`Aucune note n'a été trouvée sur ces images.`,impErr:`La transcription a échoué. Réessayez, ou avec une photo plus nette.`,impNoAI:`La transcription automatique demande ici votre propre clé d'API Anthropic (champ ci-dessous). Vous pouvez aussi saisir les notes à la main en regardant la partition.`,
+  keyLab:`Clé d'API Anthropic (facultative)`,keySave:`Enregistrer la clé`,keyDel:`Effacer la clé`,keyOn:`Une clé est enregistrée sur cet appareil.`,
+  keyHelp:`Créez une clé sur console.anthropic.com (compte Console, facturé à l'usage). Elle reste uniquement dans ce navigateur et n'est envoyée qu'à l'API d'Anthropic ; ne l'utilisez pas sur un appareil partagé. Quelques centimes par page.`,
+  keyBad:`Clé refusée : vérifiez qu'elle commence par « sk-ant- » et qu'elle est active sur console.anthropic.com.`,keyOk:`Clé enregistrée. Vous pouvez lancer la transcription.`,
+  impRefuse:`Le service de transcription a refusé cette image.`,
+  instAsk:`Installez l'application pour l'ouvrir comme une app, même hors connexion.`,instIos:`Pour installer l'application sur l'iPhone : touchez Partager (carré avec une flèche), puis « Sur l'écran d'accueil ».`,instBtn:`Installer`,instClose:`Fermer`,
+  impRate:`Trop de demandes pour le moment : réessayez dans quelques minutes.`,impPdfErr:`Ce PDF n'a pas pu être lu. Faites une capture d'écran de chaque page et importez les images.`,impMax:`8 pages au plus : les suivantes ont été ignorées.`,
+  impWarn:`Remarques de la transcription :`,scans:`Partition`,scanDel:`Retirer cette page`,scanUpErr:`Le morceau est enregistré, mais les images de la partition n'ont pas pu être gardées.`,
+  my:`Mes morceaux`,newP:`+ Nouveau morceau`,edit:`Modifier`,ptitle:`Titre`,rhythm:`Rythme`,notesL:`Notes`,save:`Enregistrer`,cancel:`Annuler`,del:`Supprimer`,delC:`Confirmer la suppression`,
+  dictOn:`● Dictée au micro`,dictOff:`Arrêter la dictée`,metro:`Métronome`,snap:`Arrondir à`,sn_maq:`Notes du maqam`,sn_chr:`Demi-tons`,copy:`Copier le texte`,copied:`Copié`,preview:`▶ Écouter`,untitled:`Sans titre`,
+  badTok:`Notes non reconnues :`,empty:`Ce morceau n'a pas encore de notes : touchez « Modifier ».`,
+  r_none:`Aucun`,r_samai:`Samai thaqil (10 temps)`,r_maqsum:`Maqsum (8)`,r_baladi:`Baladi (8)`,r_saidi:`Sa'idi (8)`,r_malfuf:`Malfuf (8)`,r_chaabi:`Chaâbi marocain (6/8)`,r_gnawa:`Gnawa (6/8, qraqeb)`,r_filelia:`Filelia (12/8)`,r_ahidous:`Ahidous (12/8)`,r_custom:`Personnalisé`,rcyc:`Cycle`,
+  rcHelp:`Une lettre par temps : D dum (grave), T tak (aigu), K tak léger, Q qraqeb, . silence. Exemple : D..T..T. (32 temps au plus).`,
+  tab_iqa:`Rythmes (iqa')`,iqPlay:`Écouter les rythmes`,iqQuiz:`Quiz à l'oreille`,rqAsk:`Écoutez le cycle (joué deux fois), puis choisissez le rythme :`,nextRhy:`Rythme suivant`,
+  rqNote:`Après la réponse, le cycle s'affiche et chaque proposition se fait entendre au toucher. Commencez lentement, puis montez le tempo.`,cD:`Dum`,cT:`Tak`,cK:`ka`,cQ:`qr`,
+  iqaLeg:`Dum : grave, au centre de la peau · Tak : aigu, au bord · ka : tak léger · qr : qraqeb · « · » : silence. Une case = un temps au tempo choisi.`,
+  iqaNote:`Jouez sur votre luth par-dessus le cycle, ou choisissez ce rythme dans Mes morceaux pour l'entendre sous une mélodie. « Personnalisé » sert à entrer un rythme appris auprès d'un maître ou relevé sur un enregistrement, par exemple la dakka marrakchia.`,
+  rhyMa:`Rythme marocain : motif d'étude simplifié, d'après des méthodes de percussion (1 case = 1 croche). Le jeu réel varie, notamment le balancement des qraqeb chez les Gnawa : écoutez des enregistrements.`,
+  det:`Détecter le maqam`,detRes:`Maqams possibles d'après les notes :`,detIn:x=>`${x} % de la durée dans la gamme`,detEnd:`finit sur la tonique`,detTr:x=>`transposé sur ${x}`,detUse:`Choisir`,
+  detNone:`Pas assez de notes pour détecter un maqam (5 au moins).`,detAI:x=>`Suggestion de la transcription : ${x}.`,
+  detNote:`Détection approximative : elle compare les notes et leurs durées aux 20 maqams, sur toutes les toniques, et favorise la note finale. Un maqam se reconnaît aussi à son parcours et à ses modulations : vérifiez à l'oreille.`,
+  help:`Écrivez les notes séparées par des espaces : Do Ré Mi Fa Sol La Si (ou C D E F G A B). Altérations : b (bémol), # (dièse), ½b (demi-bémol, ex. Mi½b), ½# (demi-dièse). Octave facultative (Ré3, Sol2) : sans chiffre, l'application prend la note la plus proche de la précédente. Durée en temps après deux-points : Sol:2, La:0.5. Silence : - ou -:2. Barre de mesure : |. Avec un rythme, 1 temps = 1 case du rythme.`,
+  dictHelp:`Dictée : réglez le tempo, activez le métronome si vous voulez, puis jouez la mélodie note par note, lentement et clairement. Les notes sont arrondies aux notes du maqam choisi (quarts de ton compris) et les durées au demi-temps. Elles s'ajoutent à la fin du texte ; corrigez-le ensuite si besoin.`,
+  stDb:`Vos morceaux sont enregistrés dans votre compte, visibles par vous seul.`,stLocal:`Vos morceaux sont enregistrés dans ce navigateur seulement. Exportez-les pour en garder une copie ou les retrouver sur un autre appareil.`,stLoad:`Chargement de vos morceaux…`,
+  bkExp:`Exporter mes morceaux`,bkImp:`Importer des morceaux`,bkNone:`Aucun morceau à exporter.`,bkDone:`Fichier prêt : {n} morceau(x). Gardez-le en lieu sûr (Fichiers, e-mail…), puis importez-le sur un autre appareil ou une autre adresse.`,bkLost:` {n} image(s) n'ont pas pu être incluses.`,bkOk:`{n} morceau(x) importé(s).`,bkSkip:` {n} déjà présent(s), ignoré(s).`,bkImgErr:` {n} image(s) n'ont pas pu être gardées.`,bkErr:`Ce fichier n'est pas une sauvegarde de morceaux valide.`,bkBusy:`Un instant…`,bkNoDl:`L'export n'est pas possible ici.`,
+  saveErr:`L'enregistrement a échoué. Copiez le texte pour ne pas le perdre, puis réessayez.`,
+  myNote:`Vos propres morceaux, que vous avez saisis ou dictés. Les notes s'allument sur le manche pendant l'écoute et la pratique au micro fonctionne comme pour les autres morceaux.`,
+  tab_pieces:`Morceaux`,p_etude:`Exercice des ajnas`,p_mel:`Petite mélodie`,tempo:`Tempo`,playP:`▶ Écouter`,stopP:`■ Arrêter`,loop:`En boucle`,
+  pracOn:`Jouer avec le micro`,pracOff:`Arrêter la pratique`,pracHeard:`Entendu :`,pracDone:`<span class="ok">Bravo, morceau terminé !</span>`,pracGo:`Jouez la note en turquoise sur votre luth.`,str:`corde`,
+  pieceNote:`Mélodies d'étude originales, écrites pour cette application à partir des ajnas de chaque maqam. Les notes s'allument sur le manche pendant l'écoute ; touchez une note pour l'entendre seule. Avec le micro, l'application attend que vous jouiez chaque note juste (à ±30 cents près, à n'importe quelle octave) avant de passer à la suivante.`,
+  tmode:`Mode`,tm_str:`Cordes à vide`,tm_chr:`Toutes les notes`,tm_maq:`Notes du maqam`,
+  tip_chr:`Jouez n'importe quelle note, à vide ou en appuyant : l'accordeur affiche le demi-ton le plus proche et sa position sur le manche. Pratique pour vérifier où poser le doigt sur un manche sans frettes.`,
+  tip_maq:`L'accordeur compare ce que vous jouez aux notes du maqam choisi, quarts de ton compris. Exemple en Rast : il vous dit si votre Mi½♭ est bien placé.`,
+  tuneTip:`Conseil : accordez d'abord une corde de référence (souvent le Ré3 ou le La2), puis les autres. Les deux cordes d'un même chœur doivent sonner à l'unisson. En mode Auto, l'accordeur choisit la corde la plus proche de ce qu'il entend.`},
+ en:{title:`The oud and the maqams`,lead:`The neck of an Arabic oud, with no frets. Touch a note to hear it, choose a maqam or a mode to see where to play it, then train your ear.`,
+  tab_explore:`Explore`,tab_les:`Lessons`,tab_note:`Find the note`,tab_ear:`By ear`,tab_abs:`Absolute pitch`,
+  lab_maq:`Arabic maqams`,lab_mod:`Western modes`,ton:`Tonic`,tun:`Tuning`,names:`Names`,lang:`Language`,qt:`All quarter-tone positions`,
+  level:`Level`,lv1:`1 · natural notes`,lv2:`2 · the 12 semitones`,lv3:`3 · with quarter tones`,octv:`Vary the octave`,reset:`Reset`,stats:`Your results by note`,
+  absNote:`A note is played with no reference: name it. Full absolute pitch is rare in adults; this training mainly builds pitch memory, which helps with tuning and recognising tonics. Notes you miss come back more often.`,
+  leg_ton:`Tonic`,leg_gh:`Ghammaz (pivot note where the 2nd jins begins)`,leg_steps:`1 = whole tone · ½ = semitone · ¾ = three-quarter tone · 1½ = augmented second`,
+  know:`Good to know`,
+  k1h:`Quarter tones are approximate`,k1p:`The "half-flat" (½♭) is computed here on a scale of 24 equal quarter tones. In practice, Sikah or the E½♭ of Rast is played slightly higher or lower depending on the maqam and the region (Egypt, Syria, Iraq). Your ear and recordings remain the reference.`,
+  k2h:`A maqam is built from ajnas`,k2p:`A jins is a small group of 3 to 5 notes with its own colour (Rast, Bayati, Hijaz…). A maqam links a lower jins and an upper jins, which starts on the pivot note, the ghammaz. Learning the ajnas means learning all the maqams at once.`,
+  k3h:`A maqam is more than a scale`,k3p:`Each maqam also has a melodic path (sayr): notes to rest on, a way of rising and falling, usual modulations. Rast and Nahawand often descend with a B♭: try the "Descend" button.`,
+  foot:`Sound synthesised in the browser (plucked string). Tunings and note names follow the usual Arabic system, Rast octave = C3. Your scores stay in this browser.`,
+  up:`▶ Ascend`,down:`◀ Descend`,tap:`Touch a note on the neck to hear it.`,played:`Note played: `,
+  maqam:`Maqam`,jins:`Jins`,fam:f=>`${f} family`,on:`on`,deg:i=>`${['1st','2nd','3rd','4th','5th','6th','7th','8th'][i]} degree`,
+  cmp_maq:`Its closest Western equivalent`,cmp_mod:`The closest maqam`,cap:`intervals in tones`,
+  same:(a,b)=>`<b>Identical:</b> same sequence of intervals. ${a} and ${b} sound the same on the same tonic.`,
+  diff:(i,a,b,o,d)=>`${['1st','2nd','3rd','4th','5th','6th','7th','8th'][i]} degree: <b>${a}</b> here, ${b} in ${o} (${d===1?'a quarter tone':d===2?'a semitone':d/4+' tone'} apart).`,
+  inMode:o=>`the ${o.ef}`,inMaq:o=>`maqam ${o.n}`,
+  qtnote:`Boxes outlined in red show the intervals that change. A Western keyboard cannot play these quarter tones.`,
+  touch:(x)=>`Touch ${x} on the neck.`,bravo:x=>`<span class="ok">Well done!</span> That is ${x}.`,wrong:x=>`<span class="no">No:</span> you played ${x}. The right position is in turquoise.`,
+  hear:`Hear the note`,nextNote:`Next note`,earAsk:`Listen, then choose the maqam:`,listen:`▶ Listen`,
+  exact:x=>`<span class="ok">Correct:</span> it was ${x}.`,was:x=>`<span class="no">No:</span> it was <b>${x}</b>.`,nextMaq:`Next maqam`,
+  absAsk:`Which note is this?`,replay:`▶ Listen again`,compare:`Compare with your answer`,frTitle:`Compare freely`,frOne:`One note`,frMany:`Several notes`,frTog:`▶ Together`,frSeq:`▶ One after another`,frClr:`Clear`,
+  frNote:`Touch a note to hear it, in the mystery note's octave, and compare it with the mystery note, before or after you answer. In "Several notes" mode, pick several, then play them together or one after another. Comparing trains relative pitch: sometimes answer without comparing too.`,cmpStop:`■ Stop comparing`,
+  absOk:x=>`<span class="ok">Correct:</span> ${x}.`,absNo:(x,y)=>`<span class="no">No:</span> it was <b>${x}</b>, you answered ${y}.`,
+  streak:`in a row`,goal:(s,g)=>`Goal: ${g} correct answers in a row (${Math.min(s,g)} / ${g})`,won:`Lesson passed! Move on to the next one whenever you like.`,nextLes:`Next lesson`,
+  sndOff:`No sound? Touch a button again, check the volume and, on iPhone, turn off silent mode.`,sndNo:`This browser cannot produce sound.`,
+  tab_tune:`Tuner`,micOn:`Turn on the mic`,micOff:`Stop the mic`,live:`Mic on`,auto:`Auto`,aref:`Reference A`,refTone:`Reference tone`,
+  play:`Play an open string…`,lo:`Too low: tighten the string`,hi:`Too high: loosen the string`,okT:`In tune ✓`,target:`target`,
+  micNo:`The microphone is not available here (for example in some apps). Open the page in a browser, or tune by ear with the reference tone.`,
+  micDenied:`Microphone access was denied. If you have just allowed it, touch "Turn on the mic" again.`,
+  imp:`Import a score`,impBtn:`Choose photos or a PDF`,impGo:`Transcribe the score`,impOct:`Written an octave above the real sound (usual for the oud)`,
+  impHelp:`Photograph the score flat, whole and sharp, or choose a PDF (8 pages at most). Automatic transcription reads the melody line and writes it into the Notes field. Automatic transcription can be wrong, especially on quarter tones and rhythms: listen to the result while reading the score, then correct the text. The images are kept with the piece.`,
+  impPdf:`Reading the PDF…`,impWork:(i,n)=>`Transcribing page ${i} of ${n}… (a few dozen seconds per page)`,impDone:n=>`${n} notes added. Listen and correct if needed, then save.`,
+  impNone:`No notes were found in these images.`,impErr:`Transcription failed. Try again, or with a sharper photo.`,impNoAI:`Automatic transcription needs your own Anthropic API key here (field below). You can also type the notes by hand while reading the score.`,
+  keyLab:`Anthropic API key (optional)`,keySave:`Save key`,keyDel:`Delete key`,keyOn:`A key is saved on this device.`,
+  keyHelp:`Create a key at console.anthropic.com (Console account, pay as you go). It stays only in this browser and is sent only to Anthropic's API; don't use it on a shared device. A few cents per page.`,
+  keyBad:`Key rejected: check that it starts with "sk-ant-" and is active at console.anthropic.com.`,keyOk:`Key saved. You can start the transcription.`,
+  impRefuse:`The transcription service declined this image.`,
+  instAsk:`Install the app to open it like an app, even offline.`,instIos:`To install the app on iPhone: tap Share (square with an arrow), then "Add to Home Screen".`,instBtn:`Install`,instClose:`Close`,
+  impRate:`Too many requests right now: try again in a few minutes.`,impPdfErr:`This PDF could not be read. Take a screenshot of each page and import the images.`,impMax:`8 pages at most: the rest were ignored.`,
+  impWarn:`Transcription notes:`,scans:`Score`,scanDel:`Remove this page`,scanUpErr:`The piece is saved, but the score images could not be kept.`,
+  my:`My pieces`,newP:`+ New piece`,edit:`Edit`,ptitle:`Title`,rhythm:`Rhythm`,notesL:`Notes`,save:`Save`,cancel:`Cancel`,del:`Delete`,delC:`Confirm deletion`,
+  dictOn:`● Mic dictation`,dictOff:`Stop dictation`,metro:`Metronome`,snap:`Round to`,sn_maq:`Maqam notes`,sn_chr:`Semitones`,copy:`Copy the text`,copied:`Copied`,preview:`▶ Listen`,untitled:`Untitled`,
+  badTok:`Unrecognised notes:`,empty:`This piece has no notes yet: touch "Edit".`,
+  r_none:`None`,r_samai:`Samai thaqil (10 beats)`,r_maqsum:`Maqsum (8)`,r_baladi:`Baladi (8)`,r_saidi:`Sa'idi (8)`,r_malfuf:`Malfuf (8)`,r_chaabi:`Moroccan chaabi (6/8)`,r_gnawa:`Gnawa (6/8, qraqeb)`,r_filelia:`Filelia (12/8)`,r_ahidous:`Ahidous (12/8)`,r_custom:`Custom`,rcyc:`Cycle`,
+  rcHelp:`One letter per beat: D dum (low), T tak (high), K light tak, Q qraqeb, . rest. Example: D..T..T. (32 beats at most).`,
+  tab_iqa:`Rhythms (iqa')`,iqPlay:`Listen to rhythms`,iqQuiz:`Ear quiz`,rqAsk:`Listen to the cycle (played twice), then choose the rhythm:`,nextRhy:`Next rhythm`,
+  rqNote:`After you answer, the cycle is shown and each choice plays when touched. Start slowly, then raise the tempo.`,cD:`Dum`,cT:`Tak`,cK:`ka`,cQ:`qr`,
+  iqaLeg:`Dum: low, in the middle of the skin · Tak: high, at the edge · ka: light tak · qr: qraqeb · "·": rest. One cell = one beat at the chosen tempo.`,
+  iqaNote:`Play your oud over the cycle, or choose this rhythm in My pieces to hear it under a melody. "Custom" lets you enter a rhythm learnt from a teacher or taken from a recording, such as the dakka marrakchia.`,
+  rhyMa:`Moroccan rhythm: a simplified study pattern, taken from percussion methods (1 cell = 1 eighth note). Real playing varies, especially the swing of the Gnawa qraqeb: listen to recordings.`,
+  det:`Detect the maqam`,detRes:`Possible maqams from the notes:`,detIn:x=>`${x}% of the duration in the scale`,detEnd:`ends on the tonic`,detTr:x=>`transposed to ${x}`,detUse:`Choose`,
+  detNone:`Not enough notes to detect a maqam (at least 5).`,detAI:x=>`Transcription suggestion: ${x}.`,
+  detNote:`Approximate detection: it compares the notes and their durations with the 20 maqams, on every tonic, and favours the final note. A maqam is also recognised by its melodic path and modulations: check by ear.`,
+  help:`Write the notes separated by spaces: C D E F G A B (or Do Ré Mi Fa Sol La Si). Accidentals: b (flat), # (sharp), ½b (half-flat, e.g. E½b), ½# (half-sharp). Octave is optional (D3, G2): with no number, the app takes the note closest to the previous one. Duration in beats after a colon: G:2, A:0.5. Rest: - or -:2. Bar line: |. With a rhythm, 1 beat = 1 cell of the rhythm.`,
+  dictHelp:`Dictation: set the tempo, turn on the metronome if you like, then play the melody note by note, slowly and clearly. Notes are rounded to the notes of the chosen maqam (quarter tones included) and durations to the half beat. They are added at the end of the text; correct it afterwards if needed.`,
+  stDb:`Your pieces are saved in your account, visible only to you.`,stLocal:`Your pieces are saved in this browser only. Export them to keep a copy or move them to another device.`,stLoad:`Loading your pieces…`,
+  bkExp:`Export my pieces`,bkImp:`Import pieces`,bkNone:`No pieces to export.`,bkDone:`File ready: {n} piece(s). Keep it somewhere safe (Files, email…), then import it on another device or address.`,bkLost:` {n} image(s) could not be included.`,bkOk:`{n} piece(s) imported.`,bkSkip:` {n} already there, skipped.`,bkImgErr:` {n} image(s) could not be kept.`,bkErr:`This file is not a valid pieces backup.`,bkBusy:`One moment…`,bkNoDl:`Export is not available here.`,
+  saveErr:`Saving failed. Copy the text so you don't lose it, then try again.`,
+  myNote:`Your own pieces, typed or dictated. Notes light up on the neck as they play, and mic practice works as for the other pieces.`,
+  tab_pieces:`Pieces`,p_etude:`Ajnas exercise`,p_mel:`Short melody`,tempo:`Tempo`,playP:`▶ Listen`,stopP:`■ Stop`,loop:`Loop`,
+  pracOn:`Play with the mic`,pracOff:`Stop practice`,pracHeard:`Heard:`,pracDone:`<span class="ok">Well done, piece finished!</span>`,pracGo:`Play the turquoise note on your oud.`,str:`string`,
+  pieceNote:`Original study melodies, written for this app from the ajnas of each maqam. Notes light up on the neck as they play; touch a note to hear it alone. With the mic, the app waits for you to play each note in tune (within ±30 cents, at any octave) before moving on.`,
+  tmode:`Mode`,tm_str:`Open strings`,tm_chr:`All notes`,tm_maq:`Maqam notes`,
+  tip_chr:`Play any note, open or stopped: the tuner shows the nearest semitone and its position on the neck. Handy for checking where to place your finger on a fretless neck.`,
+  tip_maq:`The tuner compares what you play with the notes of the chosen maqam, quarter tones included. In Rast, for example, it tells you whether your E½♭ is well placed.`,
+  tuneTip:`Tip: first tune a reference string (often D3 or A2), then the others. The two strings of a course should sound in unison. In Auto mode, the tuner picks the string closest to what it hears.`},
+ ar:{title:`العود والمقامات`,lead:`زند عود عربي بلا دساتين. المس نغمة لتسمعها، واختر مقاماً أو سلماً لترى أين يُعزف، ثم درّب أذنك.`,
+  tab_explore:`استكشاف`,tab_les:`دروس`,tab_note:`ابحث عن النغمة`,tab_ear:`بالأذن`,tab_abs:`الأذن المطلقة`,
+  lab_maq:`المقامات العربية`,lab_mod:`السلالم الغربية`,ton:`القرار`,tun:`الدوزان`,names:`الأسماء`,lang:`اللغة`,qt:`كل مواضع أرباع الصوت`,
+  level:`المستوى`,lv1:`1 · النغمات الطبيعية`,lv2:`2 · أنصاف الأصوات الاثنا عشر`,lv3:`3 · مع أرباع الصوت`,octv:`تغيير الديوان`,reset:`إعادة التصفير`,stats:`نتائجك لكل نغمة`,
+  absNote:`تُعزف نغمة دون مرجع: اعرف اسمها. الأذن المطلقة الكاملة نادرة عند الكبار، لكن هذا التمرين ينمّي ذاكرة طبقات الصوت، المفيدة للدوزان والتعرف على قرارات المقامات. النغمات التي تخطئ فيها تتكرر أكثر.`,
+  leg_ton:`القرار`,leg_gh:`الغماز (النغمة المحورية التي يبدأ عليها الجنس الثاني)`,leg_steps:`1 = صوت كامل · ½ = نصف صوت · ¾ = ثلاثة أرباع الصوت · 1½ = مسافة زائدة`,
+  know:`معلومات مفيدة`,
+  k1h:`أرباع الصوت تقريبية`,k1p:`نصف البيمول (½♭) محسوب هنا على سلم من 24 ربع صوت متساوٍ. في الممارسة تُعزف السيكاه أو مي نصف بيمول في الراست أعلى أو أخفض قليلاً حسب المقام والمنطقة (مصر، الشام، العراق). تبقى الأذن والتسجيلات هي المرجع.`,
+  k2h:`المقام يُبنى من أجناس`,k2p:`الجنس مجموعة صغيرة من 3 إلى 5 نغمات لها لون خاص (راست، بياتي، حجاز…). يجمع المقام جنساً أساسياً وجنساً أعلى يبدأ على النغمة المحورية، الغماز. تعلّم الأجناس يعني تعلّم كل المقامات معاً.`,
+  k3h:`المقام ليس مجرد سلم`,k3p:`لكل مقام سير لحني: نغمات يُستقر عليها، وطريقة في الصعود والهبوط، وتحويلات معتادة. الراست والنهاوند يهبطان غالباً بسي بيمول: جرّب زر «هبوط».`,
+  foot:`صوت مُولَّد في المتصفح (وتر منقور). الدوزان وأسماء النغمات حسب النظام العربي المعتاد، ديوان الراست = دو3. تبقى نتائجك في هذا المتصفح.`,
+  up:`▶ صعود`,down:`◀ هبوط`,tap:`المس نغمة على الزند لتسمعها.`,played:`النغمة: `,
+  maqam:`مقام`,jins:`جنس`,fam:f=>`عائلة ${JAR[f]||f}`,on:`على`,deg:i=>`الدرجة ${i+1}`,
+  cmp_maq:`أقرب سلم غربي`,cmp_mod:`أقرب مقام`,cap:`المسافات بالأصوات`,
+  same:(a,b)=>`<b>متطابقان:</b> نفس تتابع المسافات. ${a} و${b} متطابقان على القرار نفسه.`,
+  diff:(i,a,b,o,d)=>`الدرجة ${i+1}: <b>${a}</b> هنا، و${b} في ${o} (فرق ${d===1?'ربع صوت':d===2?'نصف صوت':d/4+' صوت'}).`,
+  inMode:o=>o.a,inMaq:o=>`مقام ${o.ar}`,
+  qtnote:`الخانات المؤطرة بالأحمر تبيّن المسافات التي تتغير. لا يستطيع البيانو الغربي عزف أرباع الصوت هذه.`,
+  touch:x=>`المس ${x} على الزند.`,bravo:x=>`<span class="ok">أحسنت!</span> إنها فعلاً ${x}.`,wrong:x=>`<span class="no">لا:</span> عزفت ${x}. الموضع الصحيح باللون الفيروزي.`,
+  hear:`استمع إلى النغمة`,nextNote:`النغمة التالية`,earAsk:`استمع ثم اختر المقام:`,listen:`▶ استمع`,
+  exact:x=>`<span class="ok">صحيح:</span> إنه ${x}.`,was:x=>`<span class="no">لا:</span> إنه <b>${x}</b>.`,nextMaq:`المقام التالي`,
+  absAsk:`ما هذه النغمة؟`,replay:`▶ أعد الاستماع`,compare:`قارن مع إجابتك`,frTitle:`قارن بحرية`,frOne:`نغمة واحدة`,frMany:`عدة نغمات`,frTog:`▶ معاً`,frSeq:`▶ واحدة تلو الأخرى`,frClr:`مسح`,
+  frNote:`المس نغمة لتسمعها، في ديوان النغمة المجهولة، وتقارنها بها قبل إجابتك أو بعدها. في وضع «عدة نغمات» اختر عدة نغمات ثم اعزفها معاً أو واحدة تلو الأخرى. المقارنة تدرّب الأذن النسبية: أجب أحياناً دون مقارنة أيضاً.`,cmpStop:`■ أوقف المقارنة`,
+  absOk:x=>`<span class="ok">صحيح:</span> ${x}.`,absNo:(x,y)=>`<span class="no">لا:</span> إنها <b>${x}</b>، وأجبت ${y}.`,
+  streak:`متتالية`,goal:(s,g)=>`الهدف: ${g} إجابات صحيحة متتالية (${Math.min(s,g)} / ${g})`,won:`نجحت في الدرس! انتقل إلى التالي متى شئت.`,nextLes:`الدرس التالي`,
+  sndOff:`لا صوت؟ المس زراً مرة أخرى، وتحقق من مستوى الصوت، وعلى الآيفون أوقف الوضع الصامت.`,sndNo:`هذا المتصفح لا يسمح بإنتاج الصوت.`,
+  tab_tune:`الدوزان`,micOn:`تشغيل الميكروفون`,micOff:`إيقاف الميكروفون`,live:`الميكروفون يعمل`,auto:`تلقائي`,aref:`لا المرجعية`,refTone:`النغمة المرجعية`,
+  play:`اعزف وتراً مطلقاً…`,lo:`منخفض: شُدّ الوتر`,hi:`مرتفع: أرخِ الوتر`,okT:`مضبوط ✓`,target:`الهدف`,
+  micNo:`الميكروفون غير متاح هنا (مثلاً في بعض التطبيقات). افتح الصفحة في متصفح، أو اضبط بالأذن مع النغمة المرجعية.`,
+  micDenied:`رُفض الوصول إلى الميكروفون. إذا سمحت به للتو، المس «تشغيل الميكروفون» مرة أخرى.`,
+  imp:`استيراد مدوّنة`,impBtn:`اختر صوراً أو ملف PDF`,impGo:`انسخ المدوّنة`,impOct:`مكتوبة بديوان أعلى من الصوت الحقيقي (المعتاد للعود)`,
+  impHelp:`صوّر المدوّنة مسطّحة وكاملة وواضحة، أو اختر ملف PDF (ثماني صفحات على الأكثر). يقرأ النسخ الآلي الخط اللحني ويكتبه في خانة النغمات. قد يخطئ النسخ الآلي، خاصة في أرباع الأصوات والإيقاع: استمع إلى النتيجة وأنت تنظر إلى المدوّنة، ثم صحّح النص. تُحفظ الصور مع المقطوعة.`,
+  impPdf:`قراءة ملف PDF…`,impWork:(i,n)=>`نسخ الصفحة ${i} من ${n}… (بضع عشرات من الثواني لكل صفحة)`,impDone:n=>`أُضيفت ${n} نغمة. استمع وصحّح إن لزم، ثم احفظ.`,
+  impNone:`لم يُعثر على نغمات في هذه الصور.`,impErr:`فشل النسخ. أعد المحاولة، أو بصورة أوضح.`,impNoAI:`يتطلب النسخ الآلي هنا مفتاح API خاصاً بك من Anthropic (الخانة أدناه). يمكنك أيضاً كتابة النغمات يدوياً وأنت تنظر إلى المدوّنة.`,
+  keyLab:`مفتاح API من Anthropic (اختياري)`,keySave:`حفظ المفتاح`,keyDel:`حذف المفتاح`,keyOn:`يوجد مفتاح محفوظ على هذا الجهاز.`,
+  keyHelp:`أنشئ مفتاحاً على console.anthropic.com (حساب Console، يُدفع حسب الاستخدام). يبقى في هذا المتصفح فقط ولا يُرسل إلا إلى واجهة Anthropic؛ لا تستعمله على جهاز مشترك. بضعة سنتيمات لكل صفحة.`,
+  keyBad:`رُفض المفتاح: تأكد أنه يبدأ بـ «sk-ant-» وأنه مفعّل على console.anthropic.com.`,keyOk:`حُفظ المفتاح. يمكنك بدء النسخ.`,
+  impRefuse:`رفضت خدمة النسخ هذه الصورة.`,
+  instAsk:`ثبّت التطبيق لتفتحه كتطبيق، حتى دون اتصال.`,instIos:`لتثبيت التطبيق على iPhone: المس «مشاركة» (مربع بسهم)، ثم «إضافة إلى الشاشة الرئيسية».`,instBtn:`تثبيت`,instClose:`إغلاق`,
+  impRate:`طلبات كثيرة الآن: أعد المحاولة بعد بضع دقائق.`,impPdfErr:`تعذّرت قراءة ملف PDF هذا. التقط صورة شاشة لكل صفحة واستورد الصور.`,impMax:`ثماني صفحات على الأكثر: أُهملت الباقية.`,
+  impWarn:`ملاحظات النسخ:`,scans:`المدوّنة`,scanDel:`أزل هذه الصفحة`,scanUpErr:`حُفظت المقطوعة، لكن تعذّر حفظ صور المدوّنة.`,
+  my:`مقطوعاتي`,newP:`+ مقطوعة جديدة`,edit:`تعديل`,ptitle:`العنوان`,rhythm:`الإيقاع`,notesL:`النغمات`,save:`حفظ`,cancel:`إلغاء`,del:`حذف`,delC:`تأكيد الحذف`,
+  dictOn:`● الإملاء بالميكروفون`,dictOff:`إيقاف الإملاء`,metro:`المترونوم`,snap:`التقريب إلى`,sn_maq:`نغمات المقام`,sn_chr:`أنصاف الأصوات`,copy:`نسخ النص`,copied:`نُسخ`,preview:`▶ استمع`,untitled:`بلا عنوان`,
+  badTok:`نغمات غير معروفة:`,empty:`لا نغمات في هذه المقطوعة بعد: المس «تعديل».`,
+  r_none:`بلا إيقاع`,r_samai:`سماعي ثقيل (10 أزمنة)`,r_maqsum:`مقسوم (8)`,r_baladi:`بلدي (8)`,r_saidi:`صعيدي (8)`,r_malfuf:`ملفوف (8)`,r_chaabi:`شعبي مغربي (6/8)`,r_gnawa:`كناوة (6/8، قراقب)`,r_filelia:`فيلالي (12/8)`,r_ahidous:`أحيدوس (12/8)`,r_custom:`مخصّص`,rcyc:`الدورة`,
+  rcHelp:`حرف لكل زمن: D دُم (غليظ)، T تك (حاد)، K تك خفيف، Q قراقب، . سكتة. مثال: D..T..T. (32 زمناً على الأكثر).`,
+  tab_iqa:`الإيقاعات`,iqPlay:`استمع إلى الإيقاعات`,iqQuiz:`اختبار بالأذن`,rqAsk:`استمع إلى الدورة (تُعزف مرتين)، ثم اختر الإيقاع:`,nextRhy:`الإيقاع التالي`,
+  rqNote:`بعد الإجابة تظهر الدورة، وكل اختيار يُسمع عند لمسه. ابدأ ببطء ثم ارفع السرعة.`,cD:`دُم`,cT:`تك`,cK:`كا`,cQ:`قرقب`,
+  iqaLeg:`دُم: غليظ في وسط الجلد · تك: حاد على الحافة · كا: تك خفيف · قرقب: القراقب · «·»: سكتة. الخانة = زمن واحد حسب السرعة المختارة.`,
+  iqaNote:`اعزف على عودك فوق الدورة، أو اختر هذا الإيقاع في مقطوعاتي لتسمعه تحت لحن. «مخصّص» لإدخال إيقاع تعلّمته من أستاذ أو أخذته من تسجيل، مثل الدقة المراكشية.`,
+  rhyMa:`إيقاع مغربي: نموذج دراسي مبسّط مأخوذ من مناهج الإيقاع (الخانة = ثُمن). العزف الحقيقي يختلف، خاصة تمايل القراقب عند كناوة: استمع إلى التسجيلات.`,
+  det:`اكتشف المقام`,detRes:`المقامات المحتملة حسب النغمات:`,detIn:x=>`${x}٪ من المدة داخل السلم`,detEnd:`ينتهي على القرار`,detTr:x=>`منقول إلى ${x}`,detUse:`اختر`,
+  detNone:`النغمات غير كافية لاكتشاف المقام (خمس على الأقل).`,detAI:x=>`اقتراح النسخ: ${x}.`,
+  detNote:`اكتشاف تقريبي: يقارن النغمات ومدّتها بالمقامات العشرين على كل القرارات، ويُرجّح النغمة الأخيرة. يُعرف المقام أيضاً بسيره وتحويلاته: تحقّق بأذنك.`,
+  help:`اكتب النغمات مفصولة بمسافات: دو ري مي فا صول لا سي، أو Do Ré Mi، أو C D E. العلامات: b (بيمول)، # (دييز)، ½b (نصف بيمول، مثل Mi½b)، ½# (نصف دييز). الديوان اختياري (Ré3، Sol2): بدون رقم تُختار النغمة الأقرب إلى السابقة. المدة بالأزمنة بعد نقطتين: Sol:2، La:0.5. السكتة: - أو -:2. خط القياس: |. مع الإيقاع، الزمن الواحد = خانة واحدة من الإيقاع.`,
+  dictHelp:`الإملاء: اضبط السرعة، وشغّل المترونوم إن شئت، ثم اعزف اللحن نغمة نغمة ببطء ووضوح. تُقرَّب النغمات إلى نغمات المقام المختار (بما فيها أرباع الصوت) والمدد إلى نصف زمن. تُضاف في آخر النص؛ صحّحه بعد ذلك عند الحاجة.`,
+  stDb:`مقطوعاتك محفوظة في حسابك، ولا يراها غيرك.`,stLocal:`مقطوعاتك محفوظة في هذا المتصفح فقط. صدّرها لتحتفظ بنسخة منها أو تنقلها إلى جهاز آخر.`,stLoad:`جارٍ تحميل مقطوعاتك…`,
+  bkExp:`صدّر مقطوعاتي`,bkImp:`استورد مقطوعات`,bkNone:`لا توجد مقطوعات للتصدير.`,bkDone:`الملف جاهز: {n} مقطوعة. احفظه في مكان آمن (الملفات، البريد…)، ثم استورده على جهاز آخر أو عنوان آخر.`,bkLost:` تعذّر تضمين {n} صورة.`,bkOk:`استُوردت {n} مقطوعة.`,bkSkip:` {n} موجودة من قبل، فتُركت.`,bkImgErr:` تعذّر حفظ {n} صورة.`,bkErr:`هذا الملف ليس نسخة احتياطية صالحة للمقطوعات.`,bkBusy:`لحظة…`,bkNoDl:`التصدير غير متاح هنا.`,
+  saveErr:`فشل الحفظ. انسخ النص كي لا تفقده، ثم أعد المحاولة.`,
+  myNote:`مقطوعاتك التي كتبتها أو أمليتها. تضيء النغمات على الزند أثناء الاستماع، ويعمل التمرين بالميكروفون كما في المقطوعات الأخرى.`,
+  tab_pieces:`مقطوعات`,p_etude:`تمرين الأجناس`,p_mel:`لحن قصير`,tempo:`السرعة`,playP:`▶ استمع`,stopP:`■ إيقاف`,loop:`تكرار`,
+  pracOn:`العزف مع الميكروفون`,pracOff:`إيقاف التمرين`,pracHeard:`سمعت:`,pracDone:`<span class="ok">أحسنت، انتهت المقطوعة!</span>`,pracGo:`اعزف النغمة الفيروزية على عودك.`,str:`وتر`,
+  pieceNote:`ألحان تمرين أصلية كُتبت لهذا التطبيق انطلاقاً من أجناس كل مقام. تضيء النغمات على الزند أثناء الاستماع؛ المس نغمة لتسمعها وحدها. مع الميكروفون ينتظر التطبيق أن تعزف كل نغمة بشكل صحيح (بفارق ±30 سنت، في أي ديوان) قبل الانتقال إلى التالية.`,
+  tmode:`الوضع`,tm_str:`الأوتار المطلقة`,tm_chr:`كل النغمات`,tm_maq:`نغمات المقام`,
+  tip_chr:`اعزف أي نغمة، مطلقة أو بالضغط: يعرض المدوزن أقرب نصف صوت وموضعه على الزند. مفيد للتحقق من مكان الإصبع على زند بلا دساتين.`,
+  tip_maq:`يقارن المدوزن ما تعزفه بنغمات المقام المختار، بما فيها أرباع الصوت. مثلاً في الراست: يخبرك إن كانت مي نصف بيمول في مكانها.`,
+  tuneTip:`نصيحة: اضبط أولاً وتراً مرجعياً (غالباً ري3 أو لا2)، ثم الأوتار الأخرى. يجب أن يتطابق وترا الزوج الواحد في الصوت. في الوضع التلقائي يختار المُدوزِن أقرب وتر لما يسمعه.`}
+};
+let S;
+const t=k=>T[S.lang][k]??T.fr[k];
+
+const cumOf=st=>st.reduce((a,x)=>(a.push(a[a.length-1]+x),a),[0]);
+const nat=li=>LQ[li%7]+24*Math.floor(li/7);
+const nm=(li,a,oct)=>NM[S.nm][li%7]+(ACC[a]??'')+(oct?2+Math.floor(li/7):'');
+const spell=p=>{const pc=((p%24)+24)%24,[l,a]=DEF[pc];return{p,li:l+7*Math.floor(p/24),a}};
+const pcName=pc=>{const[l,a]=DEF[pc];return NM[S.nm][l%7]+(ACC[a]??'')};
+const arN=p=>AR[p]?(S.lang==='ar'?AR[p][1]:AR[p][0]):'';
+const full=n=>nm(n.li,n.a,true)+(AR[n.p]?' · '+arN(n.p):'');
+const mqName=m=>S.lang==='ar'?m.ar:m.n;
+const desc=x=>S.lang==='ar'?x.da:S.lang==='en'?x.de:x.d;
+const scName=x=>x.f?(S.lang==='ar'?x.a:S.lang==='en'?x.ef[0].toUpperCase()+x.ef.slice(1):x.f):t('maqam')+' '+mqName(x);
+function cur(){
+ if(S.kind==='maq'){const m=MAQ.find(x=>x.id===S.id)||MAQ[0];return{...m,kind:'maq'}}
+ const m=MOD.find(x=>x.id===S.id)||MOD[0],k=+S.ton;
+ return{...m,kind:'mod',tl:7+k,tp:24+LQ[k],j:[],gh:-1,title:scName(m)+' '+t('on')+' '+NM[S.nm][k]};
+}
+function notes(sc,desc){
+ return cumOf(sc.st).map((o,i)=>{const p=sc.tp+(desc&&sc.dn&&sc.dn[i]!=null?sc.dn[i]:o),li=sc.tl+i;return{p,li,a:p-nat(li)}});
+}
+function closest(sc){
+ const c=cumOf(sc.st),pool=sc.kind==='maq'?MOD:MAQ;let best=null;
+ for(const o of pool){const d=cumOf(o.st).reduce((s,x,i)=>s+Math.abs(x-c[i]),0);if(!best||d<best.d)best={o,d}}
+ return best.o;
+}
+
+let ac=null,out=null;const cache={};
+function actx(){
+ try{
+  if(!ac){
+   const A=window.AudioContext||window.webkitAudioContext;
+   if(!A){sndMsg(t('sndNo'));return null}
+   try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+   ac=new A();
+   out=ac.createDynamicsCompressor();out.connect(ac.destination);
+   const b=ac.createBuffer(1,1,ac.sampleRate),s=ac.createBufferSource();s.buffer=b;s.connect(ac.destination);s.start(0);
+  }
+  if(ac.state!=='running'){
+   const r=ac.resume();
+   if(r&&r.then)r.then(()=>{if(ac.state!=='running')sndMsg(t('sndOff'));else sndMsg('')}).catch(()=>sndMsg(t('sndOff')));
+  }else sndMsg('');
+  return ac;
+ }catch(e){sndMsg(t('sndOff'));return null}
+}
+function sndMsg(m){const e=$('snd');e.textContent=m;e.style.display=m?'block':'none'}
+function buf(n){
+ if(cache[n])return cache[n];
+ const sr=ac.sampleRate,len=Math.floor(sr*1.9),b=ac.createBuffer(1,len,sr),d=b.getChannelData(0);
+ for(let i=0;i<=n;i++)d[i]=Math.random()*2-1;
+ for(let i=1;i<=n;i++)d[i]=(d[i]+d[i-1])*.5;
+ for(let i=n+1;i<len;i++)d[i]=.4985*(d[i-n-1]+d[i-n]);
+ return cache[n]=b;
+}
+function pluck(p,dt){
+ const c=actx();if(!c)return;
+ try{
+  const f=fOf(p),n=Math.max(2,Math.floor(c.sampleRate/f-.5));
+  const s=c.createBufferSource();s.buffer=buf(n);s.playbackRate.value=c.sampleRate/(n+.5)/f;
+  const g=c.createGain(),lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2800;
+  const t0=c.currentTime+(dt||0)+.03;
+  g.gain.setValueAtTime(.0001,c.currentTime);g.gain.setValueAtTime(.8,t0);g.gain.exponentialRampToValueAtTime(.001,t0+1.8);
+  s.connect(lp);lp.connect(g);g.connect(out);s.start(t0);s.stop(t0+1.85);
+ }catch(e){sndMsg(t('sndOff'))}
+}
+function fOf(p){return(+S.aref||440)/2*2**((p-42)/24)}
+
+let mic=null;
+function yin(b,sr){
+ const N=b.length,W=N>>1;let e=0;for(let i=0;i<N;i++)e+=b[i]*b[i];
+ if(Math.sqrt(e/N)<.008)return -1;
+ const minT=Math.floor(sr/1100),maxT=Math.min(W-2,Math.floor(sr/50)),d=new Float32Array(maxT+2);
+ for(let k=1;k<=maxT+1;k++){let s=0;for(let i=0;i<W;i++){const x=b[i]-b[i+k];s+=x*x}d[k]=s}
+ let run=0;d[0]=1;for(let k=1;k<=maxT+1;k++){run+=d[k];d[k]=run?d[k]*k/run:1}
+ let k=-1;for(let i=minT;i<=maxT;i++){if(d[i]<.15){while(i+1<=maxT&&d[i+1]<d[i])i++;k=i;break}}
+ if(k<1)return -1;
+ const a=d[k-1],m=d[k],c=d[k+1],den=a-2*m+c,sh=den?(a-c)/(2*den):0;
+ return sr/(k+(Math.abs(sh)<1?sh:0));
+}
+async function micStart(){
+ const c=actx();if(!c)return;
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){tuneMsg(t('micNo'));return}
+ try{
+  try{if(navigator.audioSession)navigator.audioSession.type='play-and-record'}catch(e){}
+  const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+  const src=c.createMediaStreamSource(stream),an=c.createAnalyser();an.fftSize=4096;src.connect(an);
+  mic={stream,src,an,buf:new Float32Array(an.fftSize),hist:[],last:0};
+  mic.iv=setInterval(tick,70);tuneMsg('');renderPanel();
+ }catch(e){tuneMsg(e&&e.name==='NotAllowedError'?t('micDenied'):t('micNo'))}
+}
+function micStop(){
+ if(!mic)return;clearInterval(mic.iv);mic.stream.getTracks().forEach(x=>x.stop());try{mic.src.disconnect()}catch(e){}mic=null;
+ try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+}
+function tuneMsg(m){const e=$('tmic');if(e){e.textContent=m;e.style.display=m?'block':'none'}}
+function tick(){
+ if(!mic)return;mic.an.getFloatTimeDomainData(mic.buf);
+ const fr=yin(mic.buf,ac.sampleRate),now=performance.now();
+ let e2=0;for(let i=0;i<mic.buf.length;i++)e2+=mic.buf[i]*mic.buf[i];
+ if(dict&&S.tab==='pieces')dictate(fr,Math.sqrt(e2/mic.buf.length),now);
+ if(fr>0){mic.hist.push(fr);if(mic.hist.length>5)mic.hist.shift();mic.last=now}
+ else if(now-mic.last>700)mic.hist=[];
+ const h=[...mic.hist].sort((a,b)=>a-b);
+ const f=h.length>=3?h[h.length>>1]:-1;
+ if(S.tab==='pieces'){if(!dict)practice(f)}else showTune(f);
+}
+function showTune(f){
+ const nd=$('needle');if(!nd)return;
+ const strs=TUN[S.tun],NK=$('neck');let s=+S.tuneS;
+ NK.querySelectorAll('.on').forEach(g=>g.classList.remove('on'));
+ if(f<0){nd.style.transform='rotate(0deg)';nd.setAttribute('class','');$('tnote').textContent='—';$('tcents').textContent='';$('tmsg').textContent=t('play');$('tmsg').className='';$('tfreq').textContent='';return}
+ let tp,name;
+ if(S.tmode==='str'){
+  if(s<0){let best=1e9;strs.forEach((p,i)=>{const c=Math.abs(1200*Math.log2(f/fOf(p)));if(c<best){best=c;s=i}})}
+  tp=strs[s];const n=spell(tp);name=nm(n.li,n.a,true);
+  NK.querySelectorAll('[data-s]').forEach(g=>g.classList.toggle('tg',+g.dataset.s===s));
+ }else{
+  const x=24*Math.log2(f/fOf(0)),pc=v=>((v%24)+24)%24;
+  if(S.tmode==='chr'){tp=2*Math.round(x/2);const n=spell(tp);name=nm(n.li,n.a,true)}
+  else{
+   const sc=cur(),map={};[...notes(sc),...notes(sc,true)].forEach(n=>{if(!(pc(n.p) in map))map[pc(n.p)]={l:n.li%7,a:n.a}});
+   for(let c=Math.floor(x)-14;c<=Math.ceil(x)+14;c++)if(pc(c) in map&&(tp==null||Math.abs(c-x)<Math.abs(tp-x)))tp=c;
+   const k=map[pc(tp)];name=nm(k.l+7*Math.floor((tp-k.a)/24),k.a,true);
+  }
+  if(AR[tp])name+=' · '+arN(tp);
+  const ps=posFor(tp),el=NK.querySelector(`[data-p="${tp}"][data-s="${ps}"]`);if(el)el.classList.add('on');
+ }
+ const ft=fOf(tp),c=1200*Math.log2(f/ft),r=Math.round(c);
+ nd.style.transform=`rotate(${Math.max(-50,Math.min(50,c))*1.8}deg)`;
+ nd.setAttribute('class',Math.abs(c)<=4?'ok':Math.abs(c)<=15?'mid':'far');
+ $('tnote').textContent=name;
+ $('tcents').textContent=(r>0?'+':'')+r+' cents';
+ const m=$('tmsg');m.textContent=Math.abs(c)<=4?t('okT'):c<0?t('lo'):t('hi');m.className=Math.abs(c)<=4?'ok':c<0?'lo':'hi';
+ $('tfreq').textContent=`${f.toFixed(1)} Hz · ${t('target')} ${ft.toFixed(1)} Hz`;
+}
+function renderTune(P){
+ const strs=TUN[S.tun],ar=[430,432,435,438,440,442,444];
+ let g='';for(let v=-50;v<=50;v+=10){const a=(v*1.8-90)*Math.PI/180,R=120,r=v===0?96:104;g+=`<line class="tk${v===0?' m':''}" x1="${150+r*Math.cos(a)}" y1="${150+r*Math.sin(a)}" x2="${150+R*Math.cos(a)}" y2="${150+R*Math.sin(a)}"/>`}
+ P.innerHTML=`<div class="tuner">
+  <svg id="gauge" viewBox="0 0 300 172" aria-hidden="true">
+   <path d="M30 150 A120 120 0 0 1 270 150" fill="none" stroke="#3d2a1d" stroke-width="16" stroke-linecap="round"/>
+   <path d="M${150-120*Math.sin(7.2*Math.PI/180)} ${150-120*Math.cos(7.2*Math.PI/180)} A120 120 0 0 1 ${150+120*Math.sin(7.2*Math.PI/180)} ${150-120*Math.cos(7.2*Math.PI/180)}" fill="none" stroke="#17a596" stroke-width="16"/>
+   ${g}<text x="34" y="170">−50</text><text x="266" y="170">+50</text><text x="150" y="20">0</text>
+   <g id="needle" style="transform-origin:150px 150px"><line x1="150" y1="150" x2="150" y2="44"/><circle cx="150" cy="150" r="9" fill="#d8c7ae"/></g>
+  </svg>
+  <div aria-live="polite">
+   <div class="big" id="tnote">—</div><div id="tcents"></div><div id="tmsg">${mic?t('play'):''}</div><div id="tfreq"></div>
+  </div>
+ </div>
+ <div class="row" style="flex-basis:100%">
+  <button class="act" id="micb">${mic?`<span class="live"></span>${t('micOff')}`:t('micOn')}</button>
+  ${['str','chr','maq'].map(m=>`<button class="pick" data-tm="${m}" aria-pressed="${S.tmode===m}">${t('tm_'+m)}</button>`).join('')}
+  <label class="opts">${t('aref')} <select id="aref">${ar.map(v=>`<option value="${v}"${+S.aref===v?' selected':''}>${v} Hz</option>`).join('')}</select></label>
+ </div>
+ <div class="row" style="flex-basis:100%">
+  ${S.tmode==='str'?`<button class="pick" data-ts="-1" aria-pressed="${+S.tuneS<0}">${t('auto')}</button>
+  ${strs.map((p,i)=>{const n=spell(p);return`<button class="pick" data-ts="${i}" aria-pressed="${+S.tuneS===i}">${esc(nm(n.li,n.a,true))}</button>`}).join('')}
+  <button class="act alt" id="refb">${t('refTone')}</button>`:''}
+  ${S.tmode==='maq'?`<label class="opts">${t('maqam')} <select id="tmaq">${MAQ.map(m=>`<option value="${m.id}"${S.kind==='maq'&&S.id===m.id?' selected':''}>${esc(mqName(m))}</option>`).join('')}</select></label>`:''}
+ </div>
+ <div id="tmic" role="status" style="display:none;flex-basis:100%;background:#5a2a1c;color:#ffe6dc;border-radius:12px;padding:10px 16px;font-size:15px"></div>
+ <p class="note" style="flex-basis:100%">${t(S.tmode==='str'?'tuneTip':'tip_'+S.tmode)}</p>`;
+ P.querySelectorAll('[data-tm]').forEach(b=>b.onclick=()=>{S.tmode=b.dataset.tm;if(S.tmode==='maq'&&S.kind!=='maq'){S.kind='maq';S.id='rast';render()}else{renderPanel();drawNeck()}});
+ if($('tmaq'))$('tmaq').onchange=e=>{S.kind='maq';S.id=e.target.value;render()};
+ $('micb').onclick=()=>{if(mic){micStop();renderPanel()}else micStart()};
+ if($('refb'))$('refb').onclick=()=>{const s=+S.tuneS<0?0:+S.tuneS;pluck(strs[s]);flash(strs[s])};
+ $('aref').onchange=e=>{S.aref=e.target.value;save()};
+ P.querySelectorAll('[data-ts]').forEach(b=>b.onclick=()=>{S.tuneS=b.dataset.ts;if(+S.tuneS>=0)pluck(strs[+S.tuneS]);renderPanel();drawNeck()});
+}
+
+const mq=id=>({...(MAQ.find(x=>x.id===id)||MAQ[0]),kind:'maq'});
+const pSc=()=>S.edit&&S.draft?mq(S.draft.maqam):mq(S.kind==='maq'?S.id:'rast');
+function view(){
+ const k=kind();
+ if(S.tab==='explore')return cur();
+ if(S.tab==='pieces')return pSc();
+ if(S.tab==='tune')return S.tmode==='maq'?cur():null;
+ if(k==='ear')return S.q&&S.q.t==='ear'&&S.q.st==='done'?mq(S.q.target):null;
+ if(S.tab==='lessons'&&k==='note'&&lesson().m)return mq(lesson().m);
+ return null;
+}
+
+function parseMel(str,sc){
+ const c=cumOf(sc.st);
+ return str.trim().split(/\s+/).map(tok=>{
+  if(tok==='|')return{bar:1};
+  const[a,l]=tok.split(':'),dur=l?+l:1;if(a==='r')return{r:1,dur};
+  const d=parseInt(a,10),v=a.endsWith('v'),o=Math.floor(d/7),k=((d%7)+7)%7;
+  const p=sc.tp+(v&&sc.dn&&sc.dn[k]!=null?sc.dn[k]:c[k])+24*o,li=sc.tl+d;
+  return{p,li,a:p-nat(li),dur};
+ });
+}
+function etude(sc){
+ const b=sc.j[0]?sc.j[0][2]:3,tk=[];
+ for(let i=0;i<=b;i++)tk.push(String(i));tk[tk.length-1]+=':2';
+ for(let i=b-1;i>=0;i--)tk.push(String(i));tk[tk.length-1]+=':2';tk.push('|');
+ for(let i=0;i<=7;i++)tk.push(String(i));tk[tk.length-1]+=':2';tk.push('|');
+ for(let i=6;i>=0;i--)tk.push(i+'v');tk[tk.length-1]+=':3';
+ return tk.join(' ');
+}
+let MY=[];const store={mode:'loading',db:null,uid:null};
+function loadLocal(){try{const a=JSON.parse(localStorage.getItem('luth-maqams-pieces')||'[]');MY=Array.isArray(a)?a:[]}catch(e){MY=[]}}
+function saveLocal(){try{localStorage.setItem('luth-maqams-pieces',JSON.stringify(MY))}catch(e){}}
+function myChanged(){if(S.tab!=='pieces')return;if(S.edit)renderMy();else renderPanel()}
+async function initStore(){
+ const to=setTimeout(()=>{if(store.mode==='loading'){store.mode='local';loadLocal();myChanged()}},10000);
+ const fall=()=>{clearTimeout(to);if(store.mode!=='db'){store.mode='local';loadLocal();myChanged()}};
+ try{
+  const C=window.claude;if(!C||!C.use)return fall();
+  const db=await C.use('db'),user=await C.use('user'),uid=user?await user.id():null;
+  if(!db||!uid)return fall();
+  store.db=db;store.uid=uid;
+  db.collection('data/users/'+uid).onSnapshot(s=>{
+   clearTimeout(to);store.mode='db';
+   MY=s.docs.filter(d=>d.exists&&d.data()&&d.data().kind==='piece').map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.updated||0)-(a.updated||0));
+   myChanged();
+  },()=>fall());
+ }catch(e){fall()}
+}
+
+const RHY={none:'',samai:'D..T.DDT..',maqsum:'DT.TD.T.',baladi:'DD.TD.T.',saidi:'DT.DD.T.',malfuf:'D..T..T.',chaabi:'T..TD.',gnawa:'Q.DQD.',filelia:'T.T.D..T.TD.',ahidous:'KD.K..KD.K..'};
+const RHYMA=['chaabi','gnawa','filelia','ahidous'];
+const normRhy=x=>String(x||'').toUpperCase().replace(/[-_·]/g,'.').replace(/[^DTKQ.]/g,'').slice(0,32);
+const rhyOf=(id,rc)=>id==='custom'?normRhy(rc!=null?rc:S.rhyC):(RHY[id]||'');
+const LETI={do:0,'ré':1,re:1,mi:2,fa:3,sol:4,la:5,si:6,c:0,d:1,e:2,f:3,g:4,a:5,b:6,'دو':0,'ري':1,'مي':2,'فا':3,'صول':4,'لا':5,'سي':6};
+const ACCI={'b':-2,'♭':-2,'#':2,'♯':2,'½b':-1,'½♭':-1,'½#':1,'½♯':1};
+const ACCT={'-2':'b','-1':'½b','0':'','1':'½#','2':'#'};
+const TOKRE=/^(do|ré|re|mi|fa|sol|la|si|دو|ري|مي|فا|صول|لا|سي|[a-g])(½b|½♭|½#|½♯|b|♭|#|♯)?([1-6])?$/i;
+function parseTxt(str){
+ const out=[],bad=[];let prev=28;
+ String(str||'').normalize('NFC').trim().split(/\s+/).filter(Boolean).forEach(tok=>{
+  if(tok==='|'){out.push({bar:1});return}
+  const[a,l]=tok.split(':'),dur=l!=null?parseFloat(l):1;
+  if(!(dur>0)||dur>32){bad.push(tok);return}
+  if(a==='-'||/^r$/i.test(a)){out.push({r:1,dur});return}
+  const m=a.match(TOKRE);if(!m){bad.push(tok);return}
+  const L=LETI[m[1].toLowerCase()],ac=m[2]?ACCI[m[2].toLowerCase()]:0;
+  let o;
+  if(m[3])o=+m[3];else{let best=1e9;for(let k=1;k<=6;k++){const q=LQ[L]+ac+24*(k-2);if(Math.abs(q-prev)<best){best=Math.abs(q-prev);o=k}}}
+  const li=L+7*(o-2),p=LQ[L]+ac+24*(o-2);
+  if(p<-12||p>84){bad.push(tok);return}
+  prev=p;out.push({p,li,a:ac,dur});
+ });
+ return{out,bad};
+}
+const tokTxt=(li,a,dur)=>NM.fr[((li%7)+7)%7]+ACCT[a]+(2+Math.floor(li/7))+(dur!==1?':'+dur:'');
+function snapTo(x,scId,mode){
+ if(mode==='chr'){const p=2*Math.round(x/2);return spell(p)}
+ const sc=mq(scId),pc=v=>((v%24)+24)%24,map={};
+ [...notes(sc),...notes(sc,true)].forEach(n=>{if(!(pc(n.p) in map))map[pc(n.p)]={l:n.li%7,a:n.a}});
+ let tp=null;for(let c=Math.floor(x)-14;c<=Math.ceil(x)+14;c++)if(pc(c) in map&&(tp==null||Math.abs(c-x)<Math.abs(tp-x)))tp=c;
+ const k=map[pc(tp)];return{p:tp,li:k.l+7*Math.floor((tp-k.a)/24),a:k.a};
+}
+
+const userP=()=>String(S.pc).startsWith('u:')?MY.find(x=>x.id===String(S.pc).slice(2))||null:null;
+const curPiece=()=>{const up=userP();if(up)return parseTxt(up.text).out;const sc=pSc();return parseMel(+S.pc===1?PIE[sc.id]:etude(sc),sc)};
+let ptim=[],playing=false,prac=null,dict=null,metro=null,nbuf=null;
+function markTok(i,done){
+ document.querySelectorAll('.tok').forEach(e=>{const j=+e.dataset.ti;e.classList.toggle('on',j===i);e.classList.toggle('done',done!=null&&j<done)});
+}
+function setPlayBtns(){[['pplay','playP'],['ed-play','preview']].forEach(([id,k])=>{const b=$(id);if(b)b.textContent=playing?t('stopP'):t(k)})}
+function stopPiece(){ptim.forEach(clearTimeout);ptim=[];playing=false;markTok(-1);setPlayBtns();iqaStop()}
+function perc(k){
+ const c=actx();if(!c)return;const t0=c.currentTime+.02;
+ try{
+  if(k==='D'){const o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(120,t0);o.frequency.exponentialRampToValueAtTime(50,t0+.18);g.gain.setValueAtTime(.9,t0);g.gain.exponentialRampToValueAtTime(.001,t0+.35);o.connect(g);g.connect(out);o.start(t0);o.stop(t0+.4)}
+  else if(k==='T'){
+   if(!nbuf){nbuf=c.createBuffer(1,Math.floor(c.sampleRate*.1),c.sampleRate);const d=nbuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+   const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=nbuf;f.type='bandpass';f.frequency.value=3200;f.Q.value=1.2;
+   g.gain.setValueAtTime(.6,t0);g.gain.exponentialRampToValueAtTime(.001,t0+.08);s.connect(f);f.connect(g);g.connect(out);s.start(t0);s.stop(t0+.1);
+  }else if(k==='K'||k==='Q'){
+   if(!nbuf){nbuf=c.createBuffer(1,Math.floor(c.sampleRate*.1),c.sampleRate);const d=nbuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+   (k==='Q'?[0,.028]:[0]).forEach((dt,j)=>{const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=nbuf;
+    f.type=k==='Q'?'highpass':'bandpass';f.frequency.value=k==='Q'?5200:2600;f.Q.value=k==='Q'?.7:1.2;
+    g.gain.setValueAtTime(k==='Q'?(j?.45:.6):.28,t0+dt);g.gain.exponentialRampToValueAtTime(.001,t0+dt+(k==='Q'?.05:.06));
+    s.connect(f);f.connect(g);g.connect(out);s.start(t0+dt);s.stop(t0+dt+.08)});
+  }else{const o=c.createOscillator(),g=c.createGain();o.frequency.value=k==='A'?2400:1600;g.gain.setValueAtTime(.25,t0);g.gain.exponentialRampToValueAtTime(.001,t0+.04);o.connect(g);g.connect(out);o.start(t0);o.stop(t0+.05)}
+ }catch(e){}
+}
+function playTokens(ns,rhy,bpm,rc){
+ stopPiece();if(!actx())return;
+ const beat=60000/(+bpm||80);let tm=0;playing=true;setPlayBtns();
+ ns.forEach((n,i)=>{if(n.bar)return;ptim.push(setTimeout(()=>{if(!n.r){pluck(n.p);flash(n.p)}markTok(i)},tm));tm+=n.dur*beat});
+ const R=rhyOf(rhy,rc);
+ if(R){const L=R.length,slots=Math.max(1,Math.ceil(tm/beat/L))*L;for(let k=0;k<slots;k++){const ch=R[k%L];if(ch!=='.')ptim.push(setTimeout(()=>perc(ch),k*beat))}tm=Math.max(tm,slots*beat)}
+ ptim.push(setTimeout(()=>{if(S.loop&&playing)playTokens(ns,rhy,bpm,rc);else stopPiece()},tm+400));
+}
+function playPiece(){const up=userP();playTokens(curPiece(),up?up.rhythm:'none',S.bpm,up?up.rcyc:null)}
+function practice(f){
+ if(!prac)return;
+ const ns=curPiece(),hd=$('pheard'),msg=$('pmsg');
+ while(prac.i<ns.length&&(ns[prac.i].bar||ns[prac.i].r))prac.i++;
+ if(prac.i>=ns.length){markTok(-1,ns.length);if(msg)msg.innerHTML=t('pracDone');return}
+ const n=ns[prac.i];markTok(prac.i,prac.i);if(msg)msg.textContent=t('pracGo');
+ if(f<0){prac.c=0;prac.hold=false;if(hd)hd.textContent='';return}
+ const x=24*Math.log2(f/fOf(0)),dif=q=>{const d=x-q;return d-24*Math.round(d/24)},dd=dif(n.p);
+ const sp=spell(Math.round(x));if(hd)hd.textContent=`${t('pracHeard')} ${nm(sp.li,sp.a,true)} (${dd>0?'+':''}${Math.round(dd*50)} c)`;
+ if(prac.hold){if(Math.abs(dif(prac.last))>.6)prac.hold=false;else return}
+ if(Math.abs(dd)<.6){if(++prac.c>=2){flash(n.p);prac.last=n.p;prac.hold=true;prac.i++;prac.c=0}}else prac.c=0;
+}
+
+const beatMs=()=>60000/(+S.draft.bpm||80);
+function startMetro(){stopMetro();const L=rhyOf(S.draft.rhythm,S.draft.rcyc).length||4;let k=0;perc('A');metro=setInterval(()=>{k++;perc(k%L===0?'A':'C')},beatMs())}
+function stopMetro(){if(metro){clearInterval(metro);metro=null}}
+function dictText(){
+ const L=rhyOf(S.draft.rhythm,S.draft.rcyc).length||4,list=[...dict.notes];
+ if(dict.cur)list.push({...dict.cur,ms:Math.max(beatMs(),performance.now()-dict.cur.start)});
+ let acc=0;const tk=[];
+ list.forEach(n=>{const d=Math.min(8,Math.max(.5,Math.round(n.ms/beatMs()*2)/2));tk.push(tokTxt(n.li,n.a,d));acc+=d;if(acc>=L){acc-=L;tk.push('|')}});
+ if(tk[tk.length-1]==='|')tk.pop();
+ return(dict.base?dict.base+' | ':'')+tk.join(' ');
+}
+function dictUpd(){S.draft.text=dictText();const ta=$('ed-text');if(ta)ta.value=S.draft.text;updPrev()}
+function dictNote(n,at){if(dict.cur)dict.notes.push({...dict.cur,ms:at-dict.cur.start});dict.cur={...n,start:at,last:at};flash(n.p);dictUpd()}
+function dictate(fr,rms,now){
+ if(!dict)return;
+ const onset=rms>Math.max(.02,dict.prevRms*1.8);dict.prevRms=rms;
+ if(fr<=0){dict.cand=null;return}
+ const n=snapTo(24*Math.log2(fr/fOf(0)),S.draft.maqam,S.draft.snap);
+ if(dict.cur&&n.p===dict.cur.p){if(onset&&now-dict.cur.start>180)dictNote(n,now);dict.cur.last=now;dict.cand=null;return}
+ if(dict.cand&&dict.cand.p===n.p)dict.candN++;else{dict.cand=n;dict.candN=1;dict.candT=now}
+ if(dict.candN>=3){dictNote(n,dict.candT);dict.cand=null}
+}
+async function dictStart(){
+ stopPiece();if(!mic){await micStart();if(!mic)return}
+ dict={notes:[],cur:null,cand:null,candN:0,prevRms:0,base:String(S.draft.text||'').trim()};
+ if(S.draft.metro)startMetro();
+ renderPanel();
+}
+function dictStop(){
+ if(!dict)return;stopMetro();
+ if(dict.cur){dict.notes.push({...dict.cur,ms:Math.max(beatMs(),dict.cur.last-dict.cur.start+150)});dict.cur=null}
+ if(dict.notes.length)dictUpd();dict=null;micStop();
+}
+
+const strName=p=>{const s=posFor(p);if(s<0)return'';const n=spell(TUN[S.tun][s]);return t('str')+' '+nm(n.li,n.a,true)};
+const sheetHTML=ns=>ns.map((n,i)=>n.bar?'<span class="barl"></span>':n.r?`<span class="tok" data-ti="${i}" style="min-width:${Math.round(30+22*n.dur)}px">—</span>`:`<button class="tok" data-ti="${i}" style="min-width:${Math.round(44+22*n.dur)}px"><b>${esc(nm(n.li,n.a,true))}</b><small>${esc(strName(n.p))}</small></button>`).join('');
+const micBox=`<div id="tmic" role="status" style="display:none;flex-basis:100%;background:#5a2a1c;color:#ffe6dc;border-radius:12px;padding:10px 16px;font-size:15px"></div>`;
+function renderMy(){
+ const L=$('mylist');
+ if(L)L.innerHTML=MY.map(p=>`<button class="pick" data-up="${esc(p.id)}" aria-pressed="${S.pc==='u:'+p.id}">${esc(p.title||t('untitled'))}</button>`).join('')+(S.edit?'':`<button class="pick" data-up="+">${t('newP')}</button>`);
+ const st=$('mystat');if(st)st.textContent=store.mode==='db'?t('stDb'):store.mode==='local'?t('stLocal'):t('stLoad');
+}
+function openEditor(id){
+ stopPiece();prac=null;
+ const p=id==='new'?null:MY.find(x=>x.id===id);
+ S.edit=p?p.id:'new';
+ S.draft=p?{title:p.title||'',maqam:p.maqam||'rast',rhythm:p.rhythm||'none',rcyc:p.rcyc||S.rhyC,bpm:String(p.bpm||80),text:p.text||'',metro:false,snap:'maq',scans:Array.isArray(p.scans)?p.scans.slice():[]}
+  :{title:'',maqam:pSc().id,rhythm:'none',rcyc:S.rhyC,bpm:'80',text:'',metro:false,snap:'maq',scans:[]};
+ impReset();render();
+}
+function closeEditor(){dictStop();stopPiece();impReset();S.edit=null;S.draft=null;render()}
+function renderPieces(P){
+ if(S.edit&&S.draft){renderEditor(P);return}
+ const up=userP(),sc=pSc(),ns=curPiece();
+ P.innerHTML=`<div class="big">${esc(up?(up.title||t('untitled')):mqName(sc))}${up?`<span class="ar">${esc(mqName(sc))}</span>`:''}</div>
+ <div class="row">
+  <label class="opts">${t('maqam')} <select id="pmaq">${MAQ.map(m=>`<option value="${m.id}"${m.id===sc.id?' selected':''}>${esc(mqName(m))}</option>`).join('')}</select></label>
+  ${[0,1].map(i=>`<button class="pick" data-pi="${i}" aria-pressed="${!up&&+S.pc===i}">${t(i?'p_mel':'p_etude')}</button>`).join('')}
+ </div>
+ <div class="row" style="flex-basis:100%"><span class="lab">${t('my')}</span><span class="row" id="mylist"></span></div>
+ <p class="note" id="mystat" style="flex-basis:100%"></p>
+ <div class="row" style="flex-basis:100%">${MY.length?`<button class="act alt" id="bkexp">${t('bkExp')}</button>`:''}<button class="act alt" id="bkimp">${t('bkImp')}</button><input type="file" id="bkfile" hidden></div>
+ <p class="note" id="bkmsg" role="status" style="flex-basis:100%"></p>
+ <div class="row" style="flex-basis:100%">
+  <button class="act" id="pplay">${playing?t('stopP'):t('playP')}</button>
+  <label class="opts">${t('tempo')} <input type="range" id="bpm" min="30" max="200" step="5" value="${+S.bpm}" aria-label="${t('tempo')}"> <span id="bpmv">${+S.bpm}</span></label>
+  <label class="opts"><input type="checkbox" id="ploop"${S.loop?' checked':''}> ${t('loop')}</label>
+  <button class="act alt" id="pracb">${prac&&mic?`<span class="live"></span>${t('pracOff')}`:t('pracOn')}</button>
+  ${up?`<button class="act alt" id="pedit">${t('edit')}</button>`:''}
+ </div>
+ ${up&&up.rhythm&&up.rhythm!=='none'?`<p class="note" style="flex-basis:100%">${t('rhythm')} : ${esc(t('r_'+up.rhythm))}${up.rhythm==='custom'?' '+esc(normRhy(up.rcyc)):''}${RHYMA.includes(up.rhythm)?' · '+t('rhyMa'):''}</p>`:''}
+ <div class="sheet">${sheetHTML(ns)}</div>
+ ${up&&Array.isArray(up.scans)&&up.scans.length?`<div class="imp"><span class="lab">${t('scans')}</span><div class="thumbs" id="pscans">${thumbsHTML(up.scans.map(id=>({url:scanSrc(id)})),false)}</div><img id="pbig" class="bigscan" alt="${t('scans')}" hidden></div>`:''}
+ ${up&&!ns.some(n=>!n.bar&&!n.r)?`<p class="note" style="flex-basis:100%">${t('empty')}</p>`:''}
+ <div id="pmsg" class="q" style="flex-basis:100%"></div><div id="pheard"></div>${micBox}
+ <p class="note" style="flex-basis:100%">${t(up?'myNote':'pieceNote')}</p>`;
+ renderMy();
+ $('mylist').onclick=e=>{const b=e.target.closest('[data-up]');if(!b)return;if(b.dataset.up==='+'){openEditor('new');return}
+  stopPiece();S.pc='u:'+b.dataset.up;const p=userP();if(p){S.bpm=String(p.bpm||80);S.kind='maq';S.id=p.maqam||'rast'}if(prac)prac={i:0,c:0};render()};
+ $('pmaq').onchange=e=>{stopPiece();S.kind='maq';S.id=e.target.value;if(userP())S.pc='1';if(prac)prac={i:0,c:0};render()};
+ P.querySelectorAll('[data-pi]').forEach(b=>b.onclick=()=>{stopPiece();S.pc=b.dataset.pi;if(prac)prac={i:0,c:0};render()});
+ $('pplay').onclick=()=>{playing?stopPiece():playPiece()};
+ if($('bkexp'))$('bkexp').onclick=exportPieces;
+ $('bkimp').onclick=()=>$('bkfile').click();
+ $('bkfile').onchange=e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(f)importPieces(f)};
+ $('bpm').oninput=e=>{S.bpm=e.target.value;$('bpmv').textContent=S.bpm};
+ $('ploop').onchange=e=>{S.loop=e.target.checked};
+ if($('pedit'))$('pedit').onclick=()=>openEditor(up.id);
+ if($('pscans'))$('pscans').onclick=e=>{const b=e.target.closest('[data-big]');if(!b)return;const g=$('pbig'),u=scanSrc(up.scans[+b.dataset.big]);if(!g.hidden&&g.dataset.u===u){g.hidden=true;return}g.src=u;g.dataset.u=u;g.hidden=false};
+ if($('pbig'))$('pbig').onclick=e=>{e.currentTarget.hidden=true};
+ $('pracb').onclick=()=>{if(prac&&mic){prac=null;micStop();renderPanel()}else{stopPiece();prac={i:0,c:0};if(mic)renderPanel();else micStart()}};
+ P.querySelector('.sheet').addEventListener('click',e=>{const b=e.target.closest('[data-ti]');if(!b)return;const n=ns[+b.dataset.ti];if(n&&!n.r){pluck(n.p);flash(n.p)}if(prac){prac.i=+b.dataset.ti;prac.c=0;prac.hold=false}});
+ if(prac)markTok(prac.i,prac.i);
+}
+function updPrev(){
+ const r=parseTxt(S.draft.text),pv=$('ed-prev'),bd=$('ed-bad');
+ if(pv)pv.innerHTML=sheetHTML(r.out);
+ if(bd)bd.textContent=r.bad.length?t('badTok')+' '+r.bad.join('  '):'';
+ return r;
+}
+function renderEditor(P){
+ const d=S.draft,isNew=S.edit==='new';
+ P.innerHTML=`<div class="ed">
+  <label class="fld"><span>${t('ptitle')}</span><input id="ed-title" maxlength="80" autocomplete="off" value="${esc(d.title)}"></label>
+  <div class="opts">
+   <label>${t('maqam')} <select id="ed-maq">${MAQ.map(m=>`<option value="${m.id}"${m.id===d.maqam?' selected':''}>${esc(mqName(m))}</option>`).join('')}</select></label>
+   <label>${t('rhythm')} <select id="ed-rhy">${[...Object.keys(RHY),'custom'].map(k=>`<option value="${k}"${k===d.rhythm?' selected':''}>${esc(t('r_'+k))}</option>`).join('')}</select></label>
+   <label>${t('tempo')} <input type="number" id="ed-bpm" min="30" max="240" step="5" value="${+d.bpm||80}"></label>
+  </div>
+  <p class="note" id="ed-rhyma"${RHYMA.includes(d.rhythm)?'':' hidden'}>${t('rhyMa')}</p>
+  <div id="ed-rcbox"${d.rhythm==='custom'?'':' hidden'}><label class="fld"><span>${t('rcyc')}</span><input id="ed-rcyc" maxlength="40" autocomplete="off" spellcheck="false" value="${esc(d.rcyc||'')}"></label><p class="note">${t('rcHelp')}</p></div>
+  <label class="fld"><span>${t('notesL')}</span><textarea id="ed-text" rows="5" spellcheck="false" autocomplete="off">${esc(d.text)}</textarea></label>
+  <p class="note">${t('help')}</p>
+  <div class="row">
+   <button class="act" id="ed-dict">${dict?`<span class="live"></span>${t('dictOff')}`:t('dictOn')}</button>
+   <label class="opts"><input type="checkbox" id="ed-metro"${d.metro?' checked':''}> ${t('metro')}</label>
+   <label class="opts">${t('snap')} <select id="ed-snap"><option value="maq"${d.snap!=='chr'?' selected':''}>${t('sn_maq')}</option><option value="chr"${d.snap==='chr'?' selected':''}>${t('sn_chr')}</option></select></label>
+  </div>
+  <p class="note">${t('dictHelp')}</p>
+  ${micBox}
+  <div class="imp">
+   <span class="lab">${t('imp')}</span>
+   <div class="row">
+    <label class="act alt filebtn">${t('impBtn')}<input type="file" id="ed-file" accept="image/*,application/pdf,.pdf" multiple></label>
+    <button class="act" id="ed-imp">${t('impGo')}</button>
+    <label class="opts"><input type="checkbox" id="ed-oct" checked> ${t('impOct')}</label>
+   </div>
+   <div class="thumbs" id="ed-thumbs"></div>
+   <img id="ed-big" class="bigscan" alt="${t('scans')}" hidden>
+   <p class="note" id="ed-impmsg" role="status" style="white-space:pre-line"></p>
+   <p class="note">${t('impHelp')}</p>
+   ${INCLAUDE?'':keyBox()}
+  </div>
+  <div class="sheet" id="ed-prev"></div>
+  <div id="ed-bad" class="no"></div>
+  <div class="row"><button class="act alt" id="ed-det">${t('det')}</button></div>
+  <div id="ed-detres" class="imp"${imp.det?'':' hidden'}>${imp.det?detHTML():''}</div>
+  <div class="row">
+   <button class="act" id="ed-save">${t('save')}</button>
+   <button class="act alt" id="ed-play">${playing?t('stopP'):t('preview')}</button>
+   <button class="act alt" id="ed-copy">${t('copy')}</button>
+   <button class="act alt" id="ed-cancel">${t('cancel')}</button>
+   ${isNew?'':`<button class="act alt" id="ed-del">${t('del')}</button>`}
+  </div>
+  <div id="ed-msg" role="status" class="note"></div>
+  <p class="note" id="mystat"></p>
+ </div>`;
+ renderMy();updPrev();renderImp();
+ $('ed-file').onchange=e=>{const fl=[...e.target.files];e.target.value='';impAdd(fl)};
+ $('ed-imp').onclick=transcribe;
+ const bindKey=()=>{
+  if($('ed-keysave'))$('ed-keysave').onclick=()=>{const v=$('ed-key').value.trim();if(!/^sk-ant-/.test(v)){impMsg(t('keyBad'));return}
+   try{localStorage.setItem(KEYK,v)}catch(e){}const kb=document.querySelector('.keybox');kb.outerHTML=keyBox();bindKey();impMsg(t('keyOk'))};
+  if($('ed-keydel'))$('ed-keydel').onclick=()=>{try{localStorage.removeItem(KEYK)}catch(e){}const kb=document.querySelector('.keybox');kb.outerHTML=keyBox();bindKey();impMsg('')};
+ };bindKey();
+ $('ed-det').onclick=()=>{imp.det=true;const b=$('ed-detres');b.innerHTML=detHTML();b.hidden=false};
+ $('ed-detres').onclick=e=>{const b=e.target.closest('[data-det]');if(!b)return;d.maqam=b.dataset.det;render()};
+ $('ed-thumbs').onclick=e=>{const r=e.target.closest('[data-rm]'),b=e.target.closest('[data-big]');if(r){impRemove(+r.dataset.rm);return}if(b){const i=+b.dataset.big;imp.big=imp.big===i?null:i;renderImp()}};
+ $('ed-big').onclick=()=>{imp.big=null;renderImp()};
+ $('ed-title').oninput=e=>{d.title=e.target.value};
+ $('ed-maq').onchange=e=>{d.maqam=e.target.value;renderScale();renderCmp();drawNeck()};
+ $('ed-rhy').onchange=e=>{d.rhythm=e.target.value;if(metro)startMetro();const n=$('ed-rhyma');if(n)n.hidden=!RHYMA.includes(d.rhythm);$('ed-rcbox').hidden=d.rhythm!=='custom'};
+ $('ed-rcyc').oninput=e=>{d.rcyc=normRhy(e.target.value);if(metro)startMetro()};
+ $('ed-bpm').onchange=e=>{d.bpm=String(Math.min(240,Math.max(30,+e.target.value||80)));if(metro)startMetro()};
+ $('ed-text').oninput=e=>{d.text=e.target.value;updPrev();if(imp.det)$('ed-detres').innerHTML=detHTML()};
+ $('ed-metro').onchange=e=>{d.metro=e.target.checked;if(dict){d.metro?startMetro():stopMetro()}};
+ $('ed-snap').onchange=e=>{d.snap=e.target.value};
+ $('ed-dict').onclick=()=>{if(dict){dictStop();renderPanel()}else dictStart()};
+ $('ed-play').onclick=()=>{if(playing){stopPiece();return}dictStop();playTokens(updPrev().out,d.rhythm,d.bpm,d.rcyc)};
+ $('ed-copy').onclick=e=>{const b=e.currentTarget;try{navigator.clipboard.writeText(d.text).then(()=>{b.textContent=t('copied')},()=>{$('ed-text').select()})}catch(x){$('ed-text').select()}};
+ $('ed-cancel').onclick=closeEditor;
+ $('ed-save').onclick=savePiece;
+ if($('ed-del'))$('ed-del').onclick=e=>{const b=e.currentTarget;if(!b.dataset.c){b.dataset.c='1';b.textContent=t('delC');return}delPiece()};
+}
+async function savePiece(){
+ const d=S.draft,msg=$('ed-msg');
+ if(store.mode==='loading'){msg.textContent=t('stLoad');return}
+ dictStop();
+ const id=S.edit==='new'?newPid():S.edit;
+ const rec={kind:'piece',title:(d.title||'').trim().slice(0,80)||t('untitled'),maqam:d.maqam,rhythm:d.rhythm,bpm:+d.bpm||80,text:String(d.text||'').slice(0,20000),updated:Date.now()};
+ if(d.rhythm==='custom'){rec.rcyc=normRhy(d.rcyc)||'D..T';S.rhyC=rec.rcyc;save()}
+ $('ed-save').disabled=true;
+ try{
+  const old=MY.find(x=>x.id===id),prev=old&&Array.isArray(old.scans)?old.scans:[],sv=await impUpload(d.scans||[]);
+  if(sv.ids.length)rec.scans=sv.ids;
+  if(sv.ok){d.scans=sv.ids.slice();imp.pages.forEach(p=>URL.revokeObjectURL(p.url));imp.pages=[]}   // pas de double envoi si l'enregistrement échoue puis est relancé
+  if(!sv.ok)alertLater=t('scanUpErr');
+  if(store.mode==='db')await store.db.collection('data/users/'+store.uid).doc(id).set(rec);
+  const i=MY.findIndex(x=>x.id===id),r={id,...rec};if(i>=0)MY[i]=r;else MY.unshift(r);
+  if(store.mode!=='db')saveLocal();
+  impDrop(prev,sv.ids);
+  impReset();S.edit=null;S.draft=null;S.pc='u:'+id;S.bpm=String(rec.bpm);S.kind='maq';S.id=rec.maqam;render();
+  if(alertLater){const m=$('pmsg');if(m)m.textContent=alertLater;alertLater=''}
+ }catch(e){const b=$('ed-save');if(b)b.disabled=false;if(msg)msg.textContent=t('saveErr')}
+}
+let alertLater='';
+const newPid=()=>'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const BKTYPES=['image/jpeg','image/png','image/webp'];
+const bkSay=x=>{const m=$('bkmsg');if(m)m.textContent=x};
+const blobData=b=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result));r.onerror=()=>rej(r.error);r.readAsDataURL(b)});
+function dataBlob(u){
+ const m=/^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/.exec(typeof u==='string'?u:'');if(!m)return null;
+ const s=atob(m[2]),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return new Blob([a],{type:m[1]});
+}
+async function scanBlob(id){
+ if(String(id).startsWith('l:')){const db=await idb();return await new Promise((res,rej)=>{const r=db.transaction('scans').objectStore('scans').get(id);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+ const r=await fetch(scanSrc(id));if(!r.ok)throw new Error('scan');return await r.blob();
+}
+async function exportPieces(){
+ if(!MY.length){bkSay(t('bkNone'));return}
+ bkSay(t('bkBusy'));
+ const images={};let lost=0;
+ for(const p of MY)for(const id of(Array.isArray(p.scans)?p.scans:[])){
+  if(images[id])continue;
+  try{let b=await scanBlob(id);if(!(b instanceof Blob))throw 0;if(!b.type)b=new Blob([b],{type:'image/jpeg'});if(!BKTYPES.includes(b.type))throw 0;images[id]=await blobData(b)}catch(e){lost++}
+ }
+ const pieces=MY.map(p=>{const o={title:p.title||'',maqam:p.maqam,rhythm:p.rhythm||'none',bpm:p.bpm||80,text:p.text||'',updated:p.updated||0};if(p.rcyc)o.rcyc=p.rcyc;const sc=(Array.isArray(p.scans)?p.scans:[]).filter(id=>images[id]);if(sc.length)o.scans=sc;return o});
+ const name='mes-morceaux-'+new Date().toISOString().slice(0,10)+'.json';
+ const file=new File([JSON.stringify({app:'luth-maqams',v:1,pieces,images})],name,{type:'application/json'});
+ const done=t('bkDone').replace('{n}',pieces.length)+(lost?t('bkLost').replace('{n}',lost):'');
+ if(INCLAUDE){
+  const dl=await window.claude.use('downloads');if(!dl){bkSay(t('bkNoDl'));return}
+  try{await dl.save({filename:name,data:file});bkSay(done)}catch(e){bkSay(e&&e.code==='declined'?'':t('bkNoDl'))}
+  return;
+ }
+ try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});bkSay(done);return}}
+ catch(e){if(e&&e.name==='AbortError'){bkSay('');return}}
+ const u=URL.createObjectURL(file),a=document.createElement('a');
+ a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
+ bkSay(done);
+}
+async function importPieces(f){
+ if(store.mode==='loading'){bkSay(t('stLoad'));return}
+ if(f.size>80e6){bkSay(t('bkErr'));return}
+ let o;try{o=JSON.parse(await f.text())}catch(e){bkSay(t('bkErr'));return}
+ if(!o||typeof o!=='object'||o.app!=='luth-maqams'||!Array.isArray(o.pieces)){bkSay(t('bkErr'));return}
+ bkSay(t('bkBusy'));
+ const imgs=o.images&&typeof o.images==='object'?o.images:{};
+ const C=window.claude;let assets=C&&C.use?await C.use('assets'):null;
+ if(!assets&&!INCLAUDE&&window.indexedDB)assets=lscan;
+ const key=p=>(p.title||'')+'\n'+(p.text||'');const have=new Set(MY.map(key));
+ let n=0,skip=0,lost=0;
+ for(const x of o.pieces.slice(0,500)){
+  if(!x||typeof x!=='object')continue;
+  const rh=x.rhythm==='custom'||Object.prototype.hasOwnProperty.call(RHY,x.rhythm)?x.rhythm:'none';
+  const rec={kind:'piece',title:String(x.title||'').trim().slice(0,80)||t('untitled'),maqam:MAQ.some(m=>m.id===x.maqam)?x.maqam:'rast',rhythm:rh,
+   bpm:Math.min(200,Math.max(30,Math.round(+x.bpm)||80)),text:String(x.text||'').slice(0,20000),updated:Number.isFinite(+x.updated)&&+x.updated>0?+x.updated:Date.now()};
+  if(rh==='custom')rec.rcyc=normRhy(x.rcyc)||'D..T';
+  if(have.has(key(rec))){skip++;continue}
+  const ids=[];
+  for(const sid of(Array.isArray(x.scans)?x.scans:[]).slice(0,IMPMAX)){
+   const b=dataBlob(imgs[sid]);if(!b||!assets||b.size>20e6){lost++;continue}
+   try{ids.push((await assets.upload(b)).id)}catch(e){lost++}
+  }
+  if(ids.length)rec.scans=ids;
+  const id=newPid();
+  try{
+   if(store.mode==='db')await store.db.collection('data/users/'+store.uid).doc(id).set(rec);
+   else MY.push({id,...rec});
+   have.add(key(rec));n++;
+  }catch(e){if(ids.length)impDrop(ids,[])}
+ }
+ if(store.mode!=='db'){MY.sort((a,b)=>(b.updated||0)-(a.updated||0));saveLocal()}
+ render();
+ bkSay(t('bkOk').replace('{n}',n)+(skip?t('bkSkip').replace('{n}',skip):'')+(lost?t('bkImgErr').replace('{n}',lost):''));
+}
+async function delPiece(){
+ const id=S.edit,msg=$('ed-msg');
+ try{
+  const old=MY.find(x=>x.id===id);
+  if(store.mode==='db')await store.db.collection('data/users/'+store.uid).doc(id).delete();
+  MY=MY.filter(x=>x.id!==id);if(store.mode!=='db')saveLocal();
+  if(old&&Array.isArray(old.scans))impDrop(old.scans,[]);
+  dictStop();impReset();S.edit=null;S.draft=null;S.pc='1';render();
+ }catch(e){if(msg)msg.textContent=t('saveErr')}
+}
+
+function detectMaqam(ns,top=3){
+ const nn=ns.filter(n=>!n.bar&&!n.r&&isFinite(n.p));if(nn.length<5)return[];
+ const pc=p=>((p%24)+24)%24,w=new Array(24).fill(0);let tot=0;
+ nn.forEach(n=>{const d=n.dur>0?n.dur:1;w[pc(n.p)]+=d;tot+=d});
+ const last=pc(nn[nn.length-1].p),first=pc(nn[0].p),out=[];
+ for(const m of MAQ){
+  const c=cumOf(m.st),rel=new Set(c.slice(0,7).map(x=>pc(x)));
+  Object.entries(m.dn||{}).forEach(([k,v])=>rel.add(pc(c[+k]+v)));
+  const t0=pc(m.tp);
+  for(let k=0;k<12;k++){
+   const ton=pc(t0+2*k);let inW=0;rel.forEach(r=>inW+=w[pc(r+ton)]);
+   if(!w[ton])continue;
+   const inPct=inW/tot,end=last===ton,trad=k===0;
+   const score=inPct*100+(end?12:0)+(first===ton?3:0)+(trad?4:0)+w[ton]/tot*10;
+   out.push({id:m.id,ton,score,inPct,end,trad});
+  }
+ }
+ out.sort((a,b)=>b.score-a.score);
+ const seen=new Set(),res=[];
+ for(const o of out){if(seen.has(o.id))continue;seen.add(o.id);res.push(o);if(res.length>=top)break}
+ return res;
+}
+function detHTML(){
+ if(!S.draft)return'';const d=S.draft,r=detectMaqam(parseTxt(d.text).out);
+ if(!r.length)return`<p class="note">${t('detNone')}</p>`;
+ const ai=imp.aiMaq&&MAQ.find(m=>m.id===imp.aiMaq);
+ return`<span class="lab">${t('detRes')}</span><div class="row">${r.map(o=>{const m=MAQ.find(x=>x.id===o.id);
+  return`<button class="pick" data-det="${o.id}" aria-pressed="${d.maqam===o.id}">${esc(mqName(m))}<span class="sub">${esc(o.trad?'':t('detTr')(pcName(o.ton))+' · ')}${t('detIn')(Math.round(o.inPct*100))}${o.end?' · '+t('detEnd'):''}</span></button>`}).join('')}</div>
+  ${ai?`<p class="note">${esc(t('detAI')(mqName(ai)))}</p>`:''}<p class="note">${t('detNote')}</p>`;
+}
+
+const IMPMAX=8;
+let imp={pages:[],busy:false,msg:'',big:null,added:'',det:false,aiMaq:null};
+function shiftOct(txt,k){
+ return String(txt||'').split(/\s+/).filter(Boolean).map(tok=>{
+  const m=tok.match(/^([^:\d]+)([1-9])(:.*)?$/);if(!m||!TOKRE.test(m[1]+'3'))return tok;
+  return m[1]+(+m[2]+k)+(m[3]||'')}).join(' ');
+}
+function pickJSON(str){
+ const s=String(str||''),a=s.indexOf('{'),b=s.lastIndexOf('}');
+ if(a<0||b<=a)return null;try{return JSON.parse(s.slice(a,b+1))}catch(e){return null}
+}
+const normTok=s=>String(s||'').replace(/♭/g,'b').replace(/♯/g,'#').replace(/1\/2/g,'½').replace(/\s*\n\s*/g,' ').trim();
+function impPrompt(i,n){
+ return `You transcribe sheet music for an oud practice app. The attached image is page ${i} of ${n} of a score the user supplied for their personal practice.
+Transcribe the main melody line only (the top voice if there are several; ignore lyrics, chord symbols and percussion lines).
+Answer with ONLY one JSON object, no prose: {"title": string|null, "maqam": one of [${MAQ.map(m=>'"'+m.id+'"').join(',')}] or null, "bpm": number|null, "notes": string, "warnings": [string]}
+"notes" is a list of tokens separated by single spaces:
+- a note = letter C D E F G A B, then an optional accidental, then the octave number, then an optional ":duration". Examples: D4, E½b4:2, F#4:0.5, Bb3:1.5
+- accidentals: b = flat, # = sharp, ½b = half-flat (Arabic slashed flat or koron), ½# = half-sharp. Apply the key signature and the accidentals that last to the end of the bar, and write the resulting accidental on every note. A natural note has no accidental.
+- octave numbers = scientific pitch exactly AS WRITTEN on the staff (middle C = C4, treble clef bottom line = E4). Do not transpose.
+- duration in beats, quarter note = 1 (eighth 0.5, half 2, dotted quarter 1.5, sixteenth 0.25, eighth-note triplet 0.33); leave it out when it is 1. Tied notes become one note with the summed duration.
+- rest = "-" with an optional duration, e.g. -:2
+- bar line = "|" between bars. Write repeated sections out twice when the repeat is simple; otherwise transcribe once and say so in warnings.
+- if a passage is unreadable, skip it and say so in warnings. Never add notes that are not on the page.
+"maqam": your best guess from the key signature and the notes, else null. "title": the title printed on the page, else null. "bpm": the printed metronome mark, else null.
+Write the warnings briefly in ${S.lang==='ar'?'Arabic':S.lang==='en'?'English':'French'}.`;
+}
+async function toJpeg(src,w,h,maxSide){
+ const k=Math.min(1,maxSide/Math.max(w,h)),c=document.createElement('canvas');
+ c.width=Math.round(w*k);c.height=Math.round(h*k);
+ const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(src,0,0,c.width,c.height);
+ return new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error('toBlob')),'image/jpeg',.88));
+}
+async function imgPage(file){
+ const url=URL.createObjectURL(file);
+ try{const im=new Image();im.src=url;await im.decode();return await toJpeg(im,im.naturalWidth,im.naturalHeight,2000)}
+ finally{URL.revokeObjectURL(url)}
+}
+let pdfLib=null;
+function loadScript(src,sri){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;if(sri){s.integrity=sri;s.crossOrigin='anonymous'}s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+const PDFSRI={'pdf.min.js':'sha512-q+4liFwdPC/bNdhUpZx6aXDx/h77yEQtn4I1slHydcbZK34nLaR3cAeYSJshoxIOq3mjEf7xJE8YWIUHMn+oCQ==','pdf.worker.min.js':'sha512-BbrZ76UNZq5BhH7LL7pn9A4TKQpQeNCHOo65/akfelcIBbcVvYWOFQKPXIrykE3qZxYjmDX573oa4Ywsc7rpTw=='};
+async function pdfPages(file){
+ if(!pdfLib){
+  const B='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+  await loadScript(B+'pdf.min.js',PDFSRI['pdf.min.js']);await loadScript(B+'pdf.worker.min.js',PDFSRI['pdf.worker.min.js']);
+  pdfLib=window.pdfjsLib;pdfLib.GlobalWorkerOptions.workerSrc=B+'pdf.worker.min.js';
+ }
+ const doc=await pdfLib.getDocument({data:new Uint8Array(await file.arrayBuffer()),isEvalSupported:false}).promise,out=[];
+ for(let i=1;i<=Math.min(doc.numPages,IMPMAX);i++){
+  const pg=await doc.getPage(i),v1=pg.getViewport({scale:1}),v=pg.getViewport({scale:Math.min(3,2000/Math.max(v1.width,v1.height))});
+  const c=document.createElement('canvas');c.width=Math.round(v.width);c.height=Math.round(v.height);
+  const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);
+  await pg.render({canvasContext:g,viewport:v}).promise;
+  out.push(await toJpeg(c,c.width,c.height,2000));
+ }
+ return out;
+}
+const errTxt=e=>` [${String(e&&(e.code||e.name)||'?')}: ${String(e&&e.message||e).slice(0,200)}]`;
+function impMsg(x){imp.msg=x;const m=$('ed-impmsg');if(m)m.textContent=x}
+async function impAdd(files){
+ for(const f of files){
+  if(imp.pages.length+(S.draft.scans||[]).length>=IMPMAX){impMsg(t('impMax'));break}
+  try{
+   if(f.type==='application/pdf'||/\.pdf$/i.test(f.name)){
+    impMsg(t('impPdf'));
+    for(const b of await pdfPages(f)){if(imp.pages.length+(S.draft.scans||[]).length>=IMPMAX){impMsg(t('impMax'));break}imp.pages.push({blob:b,url:URL.createObjectURL(b)})}
+    if(imp.msg===t('impPdf'))impMsg('');
+   }else if(/^image\//.test(f.type)){const b=await imgPage(f);imp.pages.push({blob:b,url:URL.createObjectURL(b)})}
+  }catch(e){console.error('import',e);impMsg((f.type==='application/pdf'||/\.pdf$/i.test(f.name)?t('impPdfErr'):t('impErr'))+errTxt(e))}
+ }
+ renderImp();
+}
+const scanSrc=id=>String(id).startsWith('l:')?(LURL[id]||''):'/_blob/'+encodeURIComponent(id);
+const INCLAUDE=!!(window.claude&&window.claude.use);
+const LURL={};
+function idb(){return new Promise((res,rej)=>{const r=indexedDB.open('luth-maqams',1);r.onupgradeneeded=()=>r.result.createObjectStore('scans');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function idbDo(mode,f){const db=await idb();return new Promise((res,rej)=>{const tx=db.transaction('scans',mode);f(tx.objectStore('scans'));tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error)})}
+const lscan={
+ async upload(b){const id='l:'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);await idbDo('readwrite',st=>st.put(b,id));LURL[id]=URL.createObjectURL(b);return{id}},
+ async delete(id){await idbDo('readwrite',st=>st.delete(id));if(LURL[id]){URL.revokeObjectURL(LURL[id]);delete LURL[id]}}
+};
+async function lscanLoad(){
+ if(INCLAUDE||!window.indexedDB)return;
+ try{const db=await idb();await new Promise(res=>{const c=db.transaction('scans').objectStore('scans').openCursor();c.onsuccess=()=>{const k=c.result;if(!k)return res();LURL[k.key]=URL.createObjectURL(k.value);k.continue()};c.onerror=()=>res()})}catch(e){}
+}
+const KEYK='luth-maqams-apikey';
+const apiKey=()=>{try{return localStorage.getItem(KEYK)||''}catch(e){return''}};
+const SDKURL='https://cdn.jsdelivr.net/npm/@anthropic-ai/sdk@1.19.0/+esm';
+let sdkP=null;
+const b64Of=b=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=()=>rej(r.error);r.readAsDataURL(b)});
+async function byokSample(prompt,o){
+ const m=await(sdkP||(sdkP=import(SDKURL)));
+ const client=new m.default({apiKey:apiKey(),dangerouslyAllowBrowser:true});
+ const img=o.images[0],data=await b64Of(img);
+ const r=await client.beta.messages.create({
+  model:'claude-opus-5-5',max_tokens:16000,output_config:{effort:'high'},
+  betas:['server-side-fallback-2026-07-01'],fallbacks:'default',
+  messages:[{role:'user',content:[{type:'image',source:{type:'base64',media_type:img.type==='image/png'?'image/png':'image/jpeg',data}},{type:'text',text:prompt}]}]});
+ if(r.stop_reason==='refusal'){const e=new Error('refusal');e.code='refusal';throw e}
+ return{text:(r.content||[]).filter(b=>b.type==='text').map(b=>b.text).join('')};
+}
+function keyBox(){
+ const k=apiKey();
+ return`<div class="keybox"><span class="lab">${t('keyLab')}</span>
+  <div class="row"><input type="password" id="ed-key" autocomplete="off" spellcheck="false" placeholder="sk-ant-…" value="" aria-label="${t('keyLab')}">
+  <button class="small" id="ed-keysave">${t('keySave')}</button>${k?`<button class="small" id="ed-keydel">${t('keyDel')}</button>`:''}</div>
+  <p class="note">${k?t('keyOn')+' ':''}${t('keyHelp')}</p></div>`;
+}
+function edPages(){return[...(S.draft.scans||[]).map(id=>({id,url:scanSrc(id)})),...imp.pages]}
+function thumbsHTML(list,del){
+ return list.map((p,i)=>`<span class="thumb"><button class="tb" data-big="${i}" aria-label="${t('scans')} ${i+1}"><img src="${esc(p.url)}" alt=""></button>${del?`<button class="small" data-rm="${i}" aria-label="${t('scanDel')}">✕</button>`:''}</span>`).join('');
+}
+function renderImp(){
+ const box=$('ed-thumbs');if(!box)return;const list=edPages();
+ box.innerHTML=thumbsHTML(list,true);
+ const big=$('ed-big');if(imp.big!=null&&list[imp.big]){big.src=list[imp.big].url;big.hidden=false}else{big.hidden=true;imp.big=null}
+ const go=$('ed-imp');if(go){go.disabled=imp.busy||!list.length;go.textContent=t('impGo')}
+ impMsg(imp.msg);
+}
+async function impRemove(i){
+ const n=(S.draft.scans||[]).length;
+ if(i<n){S.draft.scans=S.draft.scans.filter((_,j)=>j!==i)}   // l'asset est supprimé à l'enregistrement
+ else{const p=imp.pages.splice(i-n,1)[0];if(p)URL.revokeObjectURL(p.url)}
+ imp.big=null;renderImp();
+}
+async function blobOf(p){if(p.blob)return p.blob;const r=await fetch(p.url);return r.blob()}
+async function transcribe(){
+ const d=S.draft,list=edPages();if(!list.length||imp.busy)return;
+ const C=window.claude;let sample=C&&C.use?await C.use('sample'):null;
+ let lim=null;try{lim=sample?await sample.limits():null}catch(e){}
+ if(!sample&&!INCLAUDE&&apiKey()){sample=byokSample;lim={images:true}}
+ if(!sample||!lim||!lim.images){impMsg(t('impNoAI'));return}
+ imp.busy=true;renderImp();
+ const parts=[],warn=[];let meta={};
+ try{
+  for(let i=0;i<list.length;i++){
+   impMsg(t('impWork')(i+1,list.length));
+   const r=await sample(impPrompt(i+1,list.length),{images:[await blobOf(list[i])],modelTier:'complex'});
+   const v=pickJSON(r&&r.text);
+   if(!v||typeof v.notes!=='string'){warn.push(`${t('scans')} ${i+1} : ${t('impErr')} [${String(r&&r.text||'').slice(0,120)}]`);continue}
+   if(i===0||!meta.title)meta={title:v.title||meta.title,maqam:v.maqam||meta.maqam,bpm:v.bpm||meta.bpm};
+   const n=normTok(v.notes);if(n)parts.push(n);
+   (Array.isArray(v.warnings)?v.warnings:[]).forEach(w=>warn.push(String(w).slice(0,300)));
+  }
+ }catch(e){console.error('transcribe',e);imp.busy=false;renderImp();impMsg((e&&(e.code==='rate_limited'||e.status===429)?t('impRate'):e&&e.code==='not_granted'?t('impNoAI'):e&&(e.status===401||e.status===403)?t('keyBad'):e&&e.code==='refusal'?t('impRefuse'):t('impErr'))+errTxt(e));return}
+ imp.busy=false;
+ let txt=parts.join(' | ');
+ if($('ed-oct')&&$('ed-oct').checked)txt=shiftOct(txt,-1);
+ const cnt=parseTxt(txt).out.filter(x=>!x.bar&&!x.r).length;
+ if(!cnt){renderImp();impMsg(t('impNone')+(warn.length?' '+warn.join(' · '):''));return}
+ if(imp.added&&d.text.includes(imp.added))d.text=d.text.replace(imp.added,txt);
+ else d.text=d.text.trim()?d.text.trim()+' |\n'+txt:txt;
+ imp.added=txt;
+ if(!d.title.trim()&&meta.title)d.title=String(meta.title).slice(0,80);
+ imp.aiMaq=meta.maqam&&MAQ.some(m=>m.id===meta.maqam)?meta.maqam:null;
+ const best=detectMaqam(parseTxt(d.text).out)[0];
+ d.maqam=imp.aiMaq||(best?best.id:d.maqam);imp.det=true;
+ if(+meta.bpm>=30&&+meta.bpm<=240)d.bpm=String(Math.round(+meta.bpm));
+ imp.msg=t('impDone')(cnt)+(warn.length?'\n'+t('impWarn')+' '+warn.join(' · '):'');
+ render();
+}
+async function impUpload(keep){
+ const C=window.claude;let assets=C&&C.use?await C.use('assets'):null;
+ if(!assets&&!INCLAUDE&&window.indexedDB)assets=lscan;
+ const ids=[...keep];let ok=true;
+ if(imp.pages.length){
+  if(!assets)ok=false;
+  else for(const p of imp.pages){try{const a=await assets.upload(p.blob);ids.push(a.id)}catch(e){ok=false}}
+ }
+ return{ids,ok};
+}
+async function impDrop(prev,keep){
+ const C=window.claude,assets=C&&C.use?await C.use('assets'):null;
+ for(const id of prev)if(!keep.includes(id))try{if(String(id).startsWith('l:'))await lscan.delete(id);else if(assets)await assets.delete(id)}catch(e){}
+}
+function impReset(){imp.pages.forEach(p=>URL.revokeObjectURL(p.url));imp={pages:[],busy:false,msg:'',big:null,added:'',det:false,aiMaq:null}}
+
+let timers=[];
+function playSeq(ps){
+ timers.forEach(clearTimeout);timers=[];
+ ps.forEach((p,i)=>{pluck(p,i*.46);timers.push(setTimeout(()=>flash(p),i*460))});
+}
+function posFor(p){const s=TUN[S.tun];let r=-1;s.forEach((o,i)=>{if(o<=p&&p-o<=14)r=i});return r}
+function flash(p){
+ const s=posFor(p),el=$('neck').querySelector(`[data-p="${p}"][data-s="${s}"]`);
+ document.querySelectorAll('.chip').forEach(c=>c.style.outline=+c.dataset.p===p?'3px solid var(--tq)':'');
+ setTimeout(()=>document.querySelectorAll('.chip').forEach(c=>c.style.outline=''),430);
+ if(!el)return;el.classList.add('on');setTimeout(()=>el.classList.remove('on'),430);
+}
+
+const lesson=()=>LES[S.les]||LES[0];
+function kind(){return S.tab==='lessons'?lesson().k:['note','ear','abs'].includes(S.tab)?S.tab:null}
+function pool(){
+ if(S.tab==='lessons'){const P=lesson().pool;return P==='open'?TUN[S.tun]:P==='all'?MAQ.map(m=>m.id):P}
+ if(S.tab==='note')return Object.keys(AR).map(Number);
+ if(S.tab==='ear')return MAQ.map(m=>m.id);
+ return +S.absLv;
+}
+const ctxKey=()=>S.tab+':'+(S.tab==='lessons'?S.les:S.tab==='abs'?S.absLv:'');
+function newQ(){
+ const k=kind(),P=pool(),key=ctxKey(),o=S.q&&S.q.key===key?S.q:{ok:0,n:0,streak:0};
+ const base={t:k,key,ok:o.ok,n:o.n,streak:o.streak,st:'ask',msg:''};
+ if(k==='note'){
+  const c=P.filter(p=>!S.q||p!==S.q.target);const x=c.length?c:P;
+  S.q={...base,target:x[Math.floor(Math.random()*x.length)],wrong:null};
+ }else if(k==='ear'){
+  const c=P.filter(i=>!S.q||i!==S.q.target),x=c.length?c:P,tg=x[Math.floor(Math.random()*x.length)];
+  const others=P.filter(i=>i!==tg).sort(()=>Math.random()-.5).slice(0,3);
+  S.q={...base,target:tg,opts:[tg,...others].sort(()=>Math.random()-.5),ans:null};
+ }else if(k==='abs'){
+  const pcs=ABS[P],w=pcs.map(pc=>{const s=S.stats[pc]||{n:0,ok:0};return(pc===(S.q&&S.q.pc)?.3:1)*(1+3*(1-(s.ok+1)/(s.n+2)))});
+  let r=Math.random()*w.reduce((a,b)=>a+b,0),i=0;while(r>w[i]&&i<pcs.length-1){r-=w[i];i++}
+  const oct=S.absOct?[24,48][Math.floor(Math.random()*2)]:24;
+  S.q={...base,pcs,pc:pcs[i],target:oct+pcs[i],ans:null};
+ }else S.q=null;
+}
+function scoreIt(ok){
+ const q=S.q;q.n++;if(ok){q.ok++;q.streak++}else q.streak=0;q.st='done';
+ if(S.tab==='lessons'&&q.streak>=lesson().g){q.won=1;S.prog[S.les]=1}
+ if(q.t==='abs'){const s=S.stats[q.pc]||(S.stats[q.pc]={n:0,ok:0});s.n++;if(ok)s.ok++}
+ save();
+}
+function save(){try{localStorage.setItem('luth-maqams-v1',JSON.stringify({stats:S.stats,prog:S.prog,lang:S.lang,nm:S.nm,tun:S.tun,absLv:S.absLv,absOct:S.absOct,absLoop:S.absLoop,absFree:S.absFree,rhyC:S.rhyC,iqa:S.iqa,iqBpm:S.iqBpm,iqMode:S.iqMode,aref:S.aref}))}catch(e){}}
+function load(){try{return JSON.parse(localStorage.getItem('luth-maqams-v1')||'{}')||{}}catch(e){return{}}}
+
+const svg=$('neck');
+function drawNeck(){
+ const W=Math.max(svg.clientWidth||0,680),H=330,cy=H/2,nut=78,end=W-170,br=W-26;
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ const X=q=>nut+(end-nut)*(1-2**(-q/24))/(1-2**(-14/24));
+ const hw=x=>84+(x-nut)/(br-nut)*30;
+ const Y=(s,x)=>cy+hw(x)*.84*(1-2*s/5);
+ const strs=TUN[S.tun],sc=view(),ns=sc?notes(sc):[],quiz=kind()==='note';
+ const pcs={};ns.forEach((n,i)=>{const pc=n.p%24;if(!(pc in pcs))pcs[pc]={l:n.li%7,a:n.a,i}});
+ const bx=X(10)-14,fe=end+30,rx=W-80;
+ let o=`<defs><linearGradient id="sb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8c891"/><stop offset="1" stop-color="#b8823f"/></linearGradient>
+ <linearGradient id="fb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e1c13"/><stop offset=".5" stop-color="#1a0f0a"/><stop offset="1" stop-color="#0f0805"/></linearGradient></defs>`;
+ o+=`<ellipse cx="${bx+(W-bx)*1.2}" cy="${cy}" rx="${(W-bx)*1.2}" ry="${H*.8}" fill="url(#sb)" stroke="#6e4220" stroke-width="7"/>`;
+ o+=`<g transform="translate(${rx} ${cy})"><circle r="54" fill="#6e4220"/><circle r="47" fill="#2a1911"/>`;
+ for(let k=0;k<8;k++)o+=`<rect x="-30" y="-30" width="60" height="60" fill="none" stroke="#d9a44c" stroke-width="1.6" transform="rotate(${k*11.25})" opacity=".75"/>`;
+ o+=`<circle r="14" fill="none" stroke="#d9a44c" stroke-width="1.6"/></g>`;
+ o+=`<path d="M0 ${cy-74} L${nut-8} ${cy-hw(nut)-8} L${nut-8} ${cy+hw(nut)+8} L0 ${cy+74}Z" fill="#3d2618"/>`;
+ o+=`<path d="M${nut} ${cy-hw(nut)-6} L${fe} ${cy-hw(fe)-6} Q${fe+16} ${cy} ${fe} ${cy+hw(fe)+6} L${nut} ${cy+hw(nut)+6}Z" fill="url(#fb)"/>`;
+ o+=`<rect x="${nut-9}" y="${cy-hw(nut)-8}" width="9" height="${2*hw(nut)+16}" fill="#efe4cf"/>`;
+ o+=`<rect x="${br-6}" y="${cy-hw(br)-10}" width="11" height="${2*hw(br)+20}" rx="3" fill="#2a1911"/>`;
+ strs.forEach((sp,s)=>{
+  o+=`<line x1="${nut-9}" y1="${Y(s,nut)}" x2="${br}" y2="${Y(s,br)}" stroke="#efe2c6" stroke-width="${(2.8-s*.3).toFixed(2)}" stroke-opacity=".85"/>`;
+  const n=spell(sp);o+=`<text class="sl" x="8" y="${Y(s,nut)+5}">${esc(nm(n.li,n.a,true))}</text>`;
+ });
+ const tgt=quiz&&S.q&&S.q.st==='done'?S.q:null;
+ strs.forEach((sp,s)=>{
+  for(let q=0;q<=14;q++){
+   const p=sp+q,x=X(q),y=Y(s,x),pc=p%24,semi=p%2===0;
+   let cls='d',inner='',lab;
+   if(S.tab==='tune'&&S.tmode==='str'){
+    if(q)continue;
+    inner=`<circle r="11" class="qz"/>`;lab=full(spell(p));if(+S.tuneS===s)cls+=' tg';
+   }else if(quiz){
+    if(tgt&&p===tgt.target)cls+=' tg';
+    if(tgt&&tgt.wrong&&tgt.wrong.p===p&&tgt.wrong.s===s)cls+=' bad';
+    inner=`<circle r="${semi?8:6}" class="qz"/>`;lab=String(s+1)+'·'+q;
+   }else if(pc in pcs){
+    const k=pcs[pc],li=k.l+7*Math.floor((p-k.a)/24),tx=nm(li,k.a,false),w=Math.max(30,tx.length*8+14);
+    cls+=' pl'+(k.i===0||k.i===7?' t':k.i===sc.gh?' g':'');
+    inner=`<rect x="${-w/2}" y="-12" width="${w}" height="24" rx="12"/><text y="4.5">${esc(tx)}</text>`;lab=full(spell(p));
+   }else if(semi){inner=`<circle r="5" class="sm"/>`;lab=full(spell(p))}
+   else if(S.qt){inner=`<circle r="3.5" class="qd"/>`;lab=full(spell(p))}
+   else continue;
+   o+=`<g class="${cls}" data-p="${p}" data-s="${s}" tabindex="0" role="button" aria-label="${esc(lab)}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><circle r="15" class="hit"/>${inner}</g>`;
+  }
+ });
+ svg.innerHTML=o;
+}
+const ro=new ResizeObserver(()=>{if(S)drawNeck()});ro.observe(svg);
+
+function noteInfo(p){
+ const sc=view(),n=(sc&&(notes(sc).find(x=>x.p===p)||notes(sc,true).find(x=>x.p===p)))||spell(p);
+ return`<b>${esc(nm(n.li,n.a,true))}</b>`+(AR[p]?` · ${esc(arN(p))}`:'');
+}
+function hitNeck(el){
+ const p=+el.dataset.p,s=+el.dataset.s;pluck(p);el.classList.add('on');setTimeout(()=>el.classList.remove('on'),300);
+ if(S.tab==='tune'){if(S.tmode==='str'){S.tuneS=String(s);renderPanel();drawNeck()}return}
+ if(kind()==='note'&&S.q){
+  if(S.q.st==='ask'){
+   const ok=p===S.q.target;if(!ok)S.q.wrong={p,s};
+   S.q.msg=ok?t('bravo')(noteInfo(p)):t('wrong')(noteInfo(p));scoreIt(ok);render();
+  }
+  return;
+ }
+ const st=$('st');if(st)st.innerHTML=t('played')+noteInfo(p);
+}
+svg.addEventListener('click',e=>{const g=e.target.closest('[data-p]');if(g)hitNeck(g)});
+svg.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const g=e.target.closest('[data-p]');if(g){e.preventDefault();hitNeck(g)}});
+
+const pickBtn=(k,x)=>{const ar=S.lang==='ar';const main=k==='maq'?(ar?x.ar:x.n):(ar?x.a:S.lang==='en'?x.e:x.n),sub='';   // un seul nom, dans la langue de l'interface (pas de traduction)
+ return`<button class="pick" data-k="${k}" data-id="${x.id}" aria-pressed="${S.kind===k&&S.id===x.id}">${esc(main)}${sub?`<span class="${ar?'lat':'ar'}">${esc(sub)}</span>`:''}</button>`};
+let iqT=null,iqK=0;
+function iqaStop(){if(iqT){clearInterval(iqT);iqT=null}const b=$('iq-play');if(b)b.textContent=t('playP');document.querySelectorAll('#iq-cells .on').forEach(e=>e.classList.remove('on'))}
+function iqaStart(){
+ iqaStop();if(!actx())return;iqK=0;
+ const step=()=>{const R=rhyOf(S.iqa,S.rhyC);if(!R)return;const i=iqK%R.length,c=R[i];if(c!=='.')perc(c);
+  document.querySelectorAll('#iq-cells .cell').forEach((e,j)=>e.classList.toggle('on',j===i));iqK++};
+ step();iqT=setInterval(step,60000/(+S.iqBpm||100));
+ const b=$('iq-play');if(b)b.textContent=t('stopP');
+}
+const cellLab=c=>c==='.'?'·':t('c'+c);
+const cellsHTML=R=>[...R].map(c=>`<span class="cell c${c==='.'?'0':c}">${cellLab(c)}</span>`).join('');
+let rq=null;
+function rqNew(){
+ const ids=Object.keys(RHY).filter(k=>k!=='none'),prev=rq&&rq.target,c=ids.filter(i=>i!==prev),tg=c[Math.floor(Math.random()*c.length)];
+ const others=ids.filter(i=>i!==tg).sort(()=>Math.random()-.5).slice(0,3);
+ rq={target:tg,opts:[tg,...others].sort(()=>Math.random()-.5),st:'ask',ans:null,msg:'',ok:rq?rq.ok:0,n:rq?rq.n:0,streak:rq?rq.streak:0};
+}
+function rqPlay(){
+ if(!rq)return;stopPiece();if(!actx())return;
+ const R=RHY[rq.target],beat=60000/(+S.iqBpm||100);
+ for(let k=0;k<2*R.length;k++){const c=R[k%R.length];if(c!=='.')ptim.push(setTimeout(()=>perc(c),k*beat))}
+}
+function renderIqa(P){
+ const quiz=S.iqMode==='quiz',modes=`<div class="row" style="flex-basis:100%">${['play','quiz'].map(m=>`<button class="pick" data-iqm="${m}" aria-pressed="${(S.iqMode||'play')===m}">${t(m==='play'?'iqPlay':'iqQuiz')}</button>`).join('')}</div>`;
+ const tempo=`<label class="opts">${t('tempo')} <input type="range" id="iq-bpm" min="40" max="240" step="5" value="${+S.iqBpm||100}" aria-label="${t('tempo')}"> <span id="iq-bpmv">${+S.iqBpm||100}</span></label>`;
+ const bindModes=()=>{P.querySelectorAll('[data-iqm]').forEach(b=>b.onclick=()=>{S.iqMode=b.dataset.iqm;save();stopPiece();if(S.iqMode==='quiz'&&!rq){rqNew();renderIqa(P);rqPlay()}else renderIqa(P)});
+  $('iq-bpm').oninput=e=>{S.iqBpm=e.target.value;$('iq-bpmv').textContent=S.iqBpm;if(iqT)iqaStart()};$('iq-bpm').onchange=()=>save()};
+ if(quiz){
+  if(!rq)rqNew();const q=rq,nm2=id=>t('r_'+id);
+  P.innerHTML=`<div class="big">${t('tab_iqa')}</div>${modes}
+  <div class="score">${q.ok} / ${q.n}<small>${q.streak} ${t('streak')}</small></div>
+  <div class="q">${q.st==='ask'?t('rqAsk'):q.msg}</div>
+  <div class="row" style="flex-basis:100%"><button class="act" id="rq-hear">${t('listen')}</button>${tempo}</div>
+  <div class="ans">${q.opts.map(id=>{const c=q.st==='done'?(id===q.target?' good':id===q.ans?' bad':''):'';return`<button class="pick${c}" data-rq="${id}">${esc(nm2(id))}</button>`}).join('')}</div>
+  ${q.st==='done'?`<div class="cells">${cellsHTML(RHY[q.target])}</div><button class="act" id="rq-next">${t('nextRhy')}</button>`:''}
+  <p class="note" style="flex-basis:100%">${t('rqNote')}</p>`;
+  bindModes();
+  $('rq-hear').onclick=rqPlay;
+  P.querySelectorAll('[data-rq]').forEach(b=>b.onclick=()=>{
+   if(q.st!=='ask'){const R=RHY[b.dataset.rq];stopPiece();const beat=60000/(+S.iqBpm||100);[...R].forEach((c,k)=>{if(c!=='.')ptim.push(setTimeout(()=>perc(c),k*beat))});return}
+   const ok=b.dataset.rq===q.target;q.ans=b.dataset.rq;q.st='done';q.n++;if(ok){q.ok++;q.streak++}else q.streak=0;
+   q.msg=ok?t('exact')(esc(nm2(q.target))):t('was')(esc(nm2(q.target)));renderIqa(P)});
+  if($('rq-next'))$('rq-next').onclick=()=>{rqNew();renderIqa(P);rqPlay()};
+  return;
+ }
+ const ids=[...Object.keys(RHY).filter(k=>k!=='none'),'custom'],id=ids.includes(S.iqa)?S.iqa:'maqsum',R=rhyOf(id,S.rhyC);
+ P.innerHTML=`<div class="big">${t('tab_iqa')}</div>${modes}
+ <div class="row" style="flex-basis:100%">${ids.map(k=>`<button class="pick" data-iq="${k}" aria-pressed="${k===id}">${esc(t('r_'+k))}</button>`).join('')}</div>
+ ${id==='custom'?`<label class="fld" style="flex-basis:100%"><span>${t('rcyc')}</span><input id="iq-rc" value="${esc(S.rhyC)}" maxlength="40" autocomplete="off" spellcheck="false"></label><p class="note" style="flex-basis:100%">${t('rcHelp')}</p>`:''}
+ <div class="cells" id="iq-cells">${cellsHTML(R)}</div>
+ <div class="row" style="flex-basis:100%"><button class="act" id="iq-play">${iqT?t('stopP'):t('playP')}</button>${tempo}</div>
+ <p class="note" style="flex-basis:100%">${t('iqaLeg')}</p>
+ ${RHYMA.includes(id)?`<p class="note" style="flex-basis:100%">${t('rhyMa')}</p>`:''}
+ <p class="note" style="flex-basis:100%">${t('iqaNote')}</p>`;
+ P.querySelectorAll('[data-iq]').forEach(b=>b.onclick=()=>{S.iqa=b.dataset.iq;save();iqK=0;renderIqa(P)});
+ bindModes();
+ $('iq-play').onclick=()=>{iqT?iqaStop():iqaStart()};
+ if($('iq-rc'))$('iq-rc').oninput=e=>{S.rhyC=normRhy(e.target.value);save();
+  $('iq-cells').innerHTML=cellsHTML(rhyOf('custom'))};
+}
+
+function renderPanel(){
+ const P=$('panel'),k=kind();
+ if(S.tab==='tune'){renderTune(P);return}
+ if(S.tab==='pieces'){renderPieces(P);return}
+ if(S.tab==='iqa'){renderIqa(P);return}
+ if(!k){
+  const sc=cur();
+  P.innerHTML=`<div class="big">${esc(sc.kind==='maq'?mqName(sc):sc.title)}</div>
+  <button class="act" id="up">${t('up')}</button><button class="act alt" id="down">${t('down')}</button>
+  <div id="st">${t('tap')}</div>`;
+  $('up').onclick=()=>playSeq(notes(sc).map(n=>n.p));
+  $('down').onclick=()=>playSeq(notes(sc,true).map(n=>n.p).reverse());
+  return;
+ }
+ if(!S.q||S.q.key!==ctxKey()||S.q.t!==k)newQ();
+ const q=S.q,L=S.tab==='lessons'?lesson():null;
+ let h=`<div class="score">${q.ok} / ${q.n}<small>${q.streak} ${t('streak')}</small></div>`;
+ if(k==='note'){
+  const n=spell(q.target),lbl=AR[q.target]?`<b>${esc(arN(q.target))}</b> (${esc(nm(n.li,n.a,true))})`:`<b>${esc(nm(n.li,n.a,true))}</b>`;
+  h+=`<div class="q">${q.st==='ask'?t('touch')(lbl):q.msg}</div><button class="act alt" id="hear">${t('hear')}</button><button class="act" id="next">${t('nextNote')}</button>`;
+ }else if(k==='ear'){
+  const m=MAQ.find(x=>x.id===q.target);
+  h+=`<div class="q">${q.st==='ask'?t('earAsk'):q.msg}</div><button class="act" id="hear">${t('listen')}</button>`;
+  h+=`<div class="ans">${q.opts.map(id=>{const x=MAQ.find(y=>y.id===id);const c=q.st==='done'?(id===q.target?' good':id===q.ans?' bad':''):'';return`<button class="pick${c}" data-ans="${id}">${esc(mqName(x))}</button>`}).join('')}</div>`;
+  if(q.st==='done')h+=`<button class="act" id="next">${t('nextMaq')}</button>`;
+ }else{
+  h+=`<div class="q">${q.st==='ask'?t('absAsk'):q.msg}</div><button class="act" id="hear">${t('replay')}</button><label class="opts"><input type="checkbox" id="absLoop"${S.absLoop?' checked':''}> ${t('loop')}</label>`;
+  if(q.st==='done'&&q.ans!==q.pc)h+=`<button class="act alt" id="cmpb" aria-pressed="${!!q.cmp}">${q.cmp?t('cmpStop'):t('compare')}</button>`;
+  h+=`<div class="ans">${q.pcs.map(pc=>{const c=q.st==='done'?(pc===q.pc?' good':pc===q.ans?' bad':''):'';return`<button class="pick${c}" data-pc="${pc}">${esc(pcName(pc))}</button>`}).join('')}</div>`;
+  if(q.st==='done')h+=`<button class="act" id="next">${t('nextNote')}</button>`;
+  if(!L)h+=freeHTML(q);
+ }
+ if(L)h+=`<div class="q" style="flex-basis:100%;font-size:16px;color:#d8c7ae">${t('goal')(q.streak,L.g)}</div>`;
+ if(L&&q.won)h+=`<div class="won">${t('won')} ${S.les<LES.length-1?`<button class="act" id="nles" style="margin-inline-start:12px">${t('nextLes')}</button>`:''}</div>`;
+ P.innerHTML=h;
+ const hear=$('hear');
+ if(hear)hear.onclick=()=>{if(k==='ear'){const m=MAQ.find(x=>x.id===q.target);playSeq(notes({...m,kind:'maq'}).map(n=>n.p))}else pluck(q.target)};
+ if($('next'))$('next').onclick=()=>{newQ();render();if(kind()==='abs')pluck(S.q.target)};
+ if($('nles'))$('nles').onclick=()=>{S.les++;S.q=null;render()};
+ if($('absLoop'))$('absLoop').onchange=e=>{S.absLoop=e.target.checked;save();if(S.absLoop&&q.st==='ask')pluck(q.target);if(!S.absLoop&&q.cmp){q.cmp=false;render();return}absLoopSync()};
+ absLoopSync();
+ bindFree(P,q);
+ if($('cmpb'))$('cmpb').onclick=()=>{
+  if(q.cmp){q.cmp=false;render();return}
+  absPair(q);if(S.absLoop){q.cmp=true;render()}
+ };
+ P.querySelectorAll('[data-ans]').forEach(b=>b.onclick=()=>{
+  if(q.st!=='ask')return;const m=MAQ.find(x=>x.id===q.target),ok=b.dataset.ans===q.target;q.ans=b.dataset.ans;
+  q.msg=ok?t('exact')(esc(mqName(m))):t('was')(esc(mqName(m)));scoreIt(ok);render();
+ });
+ P.querySelectorAll('[data-pc]').forEach(b=>b.onclick=()=>{
+  if(q.st!=='ask'){if(q.cmp){q.cmp=false;render()}pluck(q.target-q.pc+(+b.dataset.pc));return}
+  const a=+b.dataset.pc,ok=a===q.pc;q.ans=a;const n=spell(q.target),tn=esc(nm(n.li,n.a,true));
+  q.msg=ok?t('absOk')(tn):t('absNo')(tn,esc(pcName(a)));scoreIt(ok);render();flash(q.target);
+ });
+}
+let absSel=[];
+const freeBase=q=>q.target-q.pc;
+function freeHTML(q){
+ const many=S.absFree==='many',sel=absSel.filter(pc=>q.pcs.includes(pc));
+ return`<div class="free"><span class="lab">${t('frTitle')}</span>
+  <div class="row">${['one','many'].map(m=>`<button class="pick" data-frm="${m}" aria-pressed="${(S.absFree||'one')===m}">${t(m==='one'?'frOne':'frMany')}</button>`).join('')}</div>
+  <div class="ans">${q.pcs.map(pc=>`<button class="pick" data-fr="${pc}"${many?` aria-pressed="${sel.includes(pc)}"`:''}>${esc(pcName(pc))}</button>`).join('')}</div>
+  ${many?`<div class="row"><button class="act" id="fr-tog"${sel.length?'':' disabled'}>${t('frTog')}</button><button class="act alt" id="fr-seq"${sel.length?'':' disabled'}>${t('frSeq')}</button><button class="small" id="fr-clr"${sel.length?'':' disabled'}>${t('frClr')}</button></div>`:''}
+  <p class="note">${t('frNote')}</p></div>`;
+}
+function freePlay(q,pcs,seq){const b=freeBase(q);[...pcs].sort((x,y)=>x-y).forEach((pc,i)=>pluck(b+pc,seq?i*.6:0))}
+function bindFree(P,q){
+ P.querySelectorAll('[data-frm]').forEach(b=>b.onclick=()=>{S.absFree=b.dataset.frm;save();render()});
+ P.querySelectorAll('[data-fr]').forEach(b=>b.onclick=()=>{
+  const pc=+b.dataset.fr;
+  if(S.absFree!=='many'){freePlay(q,[pc]);return}
+  absSel=absSel.includes(pc)?absSel.filter(x=>x!==pc):[...absSel,pc];pluck(freeBase(q)+pc);render();
+ });
+ const sel=()=>absSel.filter(pc=>q.pcs.includes(pc));
+ if($('fr-tog'))$('fr-tog').onclick=()=>freePlay(q,sel(),false);
+ if($('fr-seq'))$('fr-seq').onclick=()=>freePlay(q,sel(),true);
+ if($('fr-clr'))$('fr-clr').onclick=()=>{absSel=[];render()};
+}
+let absTimer=null;
+const absPair=q=>{pluck(q.target);pluck(q.target-q.pc+q.ans,1)};
+function absLoopSync(){
+ clearInterval(absTimer);absTimer=null;
+ const ok=()=>S.absLoop&&kind()==='abs'&&S.q&&S.q.t==='abs';
+ const ask=()=>ok()&&S.q.st==='ask',cmp=()=>ok()&&S.q.st==='done'&&S.q.cmp&&S.q.ans!==S.q.pc;
+ if(ask())absTimer=setInterval(()=>{if(ask())pluck(S.q.target);else{clearInterval(absTimer);absTimer=null}},2500);
+ else if(cmp())absTimer=setInterval(()=>{if(cmp())absPair(S.q);else{clearInterval(absTimer);absTimer=null}},3200);
+}
+function renderStats(){
+ const box=$('absstats'),show=kind()==='abs';box.style.display=show?'block':'none';if(!show)return;
+ const pcs=S.q?S.q.pcs:ABS[S.absLv];
+ $('statgrid').innerHTML=pcs.filter(pc=>S.stats[pc]&&S.stats[pc].n).map(pc=>{const s=S.stats[pc],r=Math.round(100*s.ok/s.n);
+  return`<div class="stat"><b>${esc(pcName(pc))}</b> · ${r} % (${s.ok}/${s.n})<div class="tr"><i style="width:${r}%"></i></div></div>`}).join('')||`<div class="stat">—</div>`;
+}
+function barHTML(st,mark){return st.map((x,i)=>`<div class="seg q${x}${mark&&mark.includes(i)?' x':''}" style="flex:${x}">${({2:'½',3:'¾',4:'1',6:'1½'})[x]||x/4}</div>`).join('')}
+function renderScale(){
+ const sc=view();$('secScale').style.display=sc?'':'none';$('secCmp').style.display=sc?'':'none';if(!sc)return;
+ const ns=notes(sc),c=cumOf(sc.st);
+ $('sn').textContent=sc.kind==='maq'?scName(sc):sc.title;
+ $('sf').textContent=sc.fam?t('fam')(sc.fam):'';
+ $('sd').textContent=desc(sc);
+ $('chips').innerHTML=ns.map((n,i)=>{const ar=AR[n.p];return`<button class="chip${i===0||i===7?' t0':''}${i===sc.gh?' gh':''}" data-p="${n.p}"><span class="n">${t('deg')(i)}</span><div class="w">${esc(nm(n.li,n.a,false))}</div>${S.lang==='ar'?`<span class="ar">${ar?ar[1]:'&nbsp;'}</span>`:`<span class="t">${ar?esc(ar[0]):'&nbsp;'}</span>`}</button>`}).join('');
+ $('bar').innerHTML=barHTML(sc.st);
+ const J=$('jins');
+ J.innerHTML=sc.j.map(([n,a,b],r)=>`<div class="jn" style="inset-inline-start:${c[a]/24*100}%;width:${(c[b]-c[a])/24*100}%;top:${r*36}px">${t('jins')} ${esc(S.lang==='ar'?JAR[n]:n)}</div>`).join('');
+ J.style.height=(sc.j.length?sc.j.length*36+4:0)+'px';
+}
+function renderCmp(){
+ const sc=view();if(!sc)return;const o=closest(sc),c1=cumOf(sc.st),c2=cumOf(o.st);
+ const diffs=c1.map((x,i)=>x!==c2[i]?i:-1).filter(i=>i>=0);
+ const seg=sc.st.map((x,i)=>x!==o.st[i]?i:-1).filter(i=>i>=0);
+ const A=sc.kind==='maq'?scName(sc):scName(sc),B=scName(o);
+ $('cn').textContent=sc.kind==='maq'?t('cmp_maq'):t('cmp_mod');
+ $('pair').innerHTML=`<div><div class="cap">${esc(A)}<span>${t('cap')}</span></div><div class="bar">${barHTML(sc.st,seg)}</div></div>
+ <div><div class="cap">${esc(B)}</div><div class="bar">${barHTML(o.st,seg)}</div></div>`;
+ const D=$('diff');
+ if(!diffs.length){D.innerHTML=`<li>${t('same')(esc(A),esc(B))}</li>`;return}
+ const a=notes(sc),b=notes({...sc,st:o.st}),oLab=o.f?t('inMode')(o):t('inMaq')(o);
+ D.innerHTML=diffs.map(i=>`<li>${t('diff')(i,esc(nm(a[i].li,a[i].a,false)),esc(nm(b[i].li,b[i].a,false)),esc(oLab),Math.abs(c1[i]-c2[i]))}</li>`).join('')+
+  (diffs.some(i=>Math.abs(c1[i]-c2[i])===1)?`<li>${t('qtnote')}</li>`:'');
+}
+function render(){
+ const H=document.documentElement;H.lang=S.lang;H.dir=S.lang==='ar'?'rtl':'ltr';
+ instBar();
+ document.querySelectorAll('[data-t]').forEach(e=>{const v=t(e.dataset.t);if(typeof v==='string')e.textContent=v});
+ ['explore','lessons','note','ear','abs','pieces','tune','iqa'].forEach(x=>$('tab-'+x).setAttribute('aria-pressed',S.tab===x));
+ $('ctl').style.display=S.tab==='explore'?'':'none';
+ $('les').style.display=S.tab==='lessons'?'':'none';
+ $('absopt').style.display=S.tab==='abs'?'':'none';
+ const fams=[...new Set(MAQ.map(m=>m.fam))];
+ $('pm').innerHTML=fams.map(f=>`<span class="fgrp"><span class="flab">${esc(t('fam')(f))}</span>${MAQ.filter(m=>m.fam===f).map(m=>pickBtn('maq',m)).join('')}</span>`).join('');
+ $('pw').innerHTML=MOD.map(m=>pickBtn('mod',m)).join('');
+ $('ton').innerHTML=NM[S.nm].map((x,i)=>`<option value="${i}">${x}</option>`).join('');
+ $('tun').innerHTML=Object.entries(TUN).map(([k,v])=>`<option value="${k}">${v.map(p=>{const n=spell(p);return NM[S.nm][n.li%7]}).join(' ')}</option>`).join('');
+ $('absLv').innerHTML=[1,2,3].map(i=>`<option value="${i}">${t('lv'+i)}</option>`).join('');
+ $('tonbox').style.display=S.kind==='mod'?'':'none';
+ $('ton').value=S.ton;$('tun').value=S.tun;$('nm').value=S.nm;document.querySelectorAll('#langs [data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===S.lang)));$('qt').checked=!!S.qt;$('absLv').value=S.absLv;$('absOct').checked=!!S.absOct;
+ const L=lesson();
+ $('leslist').innerHTML=LES.map((l,i)=>`<button class="pick${S.prog[i]?' done':''}" data-les="${i}" aria-pressed="${S.les===i}">${i+1}${S.prog[i]?' ✓':''} · ${esc(l[S.lang][0])}</button>`).join('');
+ $('lest').textContent=(S.les+1)+'. '+L[S.lang][0];$('lesp').textContent=L[S.lang][1];
+ drawNeck();renderPanel();renderStats();renderScale();renderCmp();
+}
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;S.tab=b.dataset.tab;stopPiece();if(S.tab!=='pieces'){prac=null;dictStop()}if(S.tab!=='tune'&&S.tab!=='pieces')micStop();render()});
+$('ctl').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;S.kind=b.dataset.k;S.id=b.dataset.id;render();playSeq(notes(cur()).map(n=>n.p))});
+$('leslist').addEventListener('click',e=>{const b=e.target.closest('[data-les]');if(!b)return;S.les=+b.dataset.les;S.q=null;render()});
+$('ton').onchange=e=>{S.ton=e.target.value;render()};
+$('tun').onchange=e=>{S.tun=e.target.value;S.q=null;S.tuneS='-1';save();render()};
+$('nm').onchange=e=>{S.nm=e.target.value;save();render()};
+$('langs').onclick=e=>{const b=e.target.closest('[data-lang]');if(!b||b.dataset.lang===S.lang)return;S.lang=b.dataset.lang;if(S.lang==='en'&&S.nm==='fr')S.nm='en';else if(S.lang==='fr'&&S.nm==='en')S.nm='fr';save();render()};
+$('qt').onchange=e=>{S.qt=e.target.checked;render()};
+$('absLv').onchange=e=>{S.absLv=e.target.value;S.q=null;save();render()};
+$('absOct').onchange=e=>{S.absOct=e.target.checked;save()};
+$('absReset').onclick=()=>{S.stats={};S.q=null;save();render()};
+$('chips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(c){const p=+c.dataset.p;pluck(p);flash(p)}});
+addEventListener('pointerdown',()=>actx(),{once:true,capture:true});
+
+function start(d){
+ const ls=load();
+ if(!ls.lang){const nl=String(navigator.language||'').slice(0,2).toLowerCase();if(nl==='ar'||nl==='en'){ls.lang=nl;if(nl==='en')ls.nm='en'}}   // première visite : langue de l'appareil
+ S=Object.assign({tab:'explore',kind:'maq',id:'rast',ton:'0',tun:'csol',nm:'fr',lang:'fr',qt:false,q:null,absLv:'1',absOct:true,absLoop:false,absFree:'one',rhyC:'D..T..T.',iqa:'maqsum',iqBpm:'100',iqMode:'play',stats:{},prog:{},les:0,tuneS:'-1',aref:'440',tmode:'str',pc:'1',bpm:'80',loop:false,edit:null,draft:null},ls,d||{});
+ if(S.edit&&!S.draft)S.edit=null;
+ if(!d||d.les==null){const i=LES.findIndex((_,i)=>!S.prog[i]);S.les=i<0?0:i}
+ window.claude?.hot?.snapshot?.(()=>S);
+ render();
+ initStore();
+ lscanLoad().then(()=>{if(Object.keys(LURL).length&&S.tab==='pieces')render()});
+ instInit();
+}
+let instEv=null;
+function instBar(){
+ const b=$('inst');if(!b)return;
+ let dis=false;try{dis=localStorage.getItem('luth-maqams-inst')==='1'}catch(e){}
+ const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ const solo=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+ if(INCLAUDE||solo||dis||!(instEv||ios)){b.hidden=true;return}
+ b.innerHTML=`<p>${instEv?t('instAsk'):t('instIos')}</p>${instEv?`<button class="act" id="inst-go">${t('instBtn')}</button>`:''}<button class="small" id="inst-x" aria-label="${t('instClose')}">✕</button>`;
+ b.hidden=false;
+ if($('inst-go'))$('inst-go').onclick=async()=>{const e=instEv;instEv=null;b.hidden=true;try{e.prompt();await e.userChoice}catch(x){}};
+ $('inst-x').onclick=()=>{b.hidden=true;try{localStorage.setItem('luth-maqams-inst','1')}catch(e){}};
+}
+function instInit(){
+ if(INCLAUDE)return;
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;instBar()});
+ addEventListener('appinstalled',()=>{instEv=null;instBar()});
+ instBar();
+ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+const hot=window.claude?.hot;
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script>
+</body>
+</html>
