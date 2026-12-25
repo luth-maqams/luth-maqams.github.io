@@ -116,7 +116,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-v
 .free .lab{color:#d8c7ae;font-weight:600}
 .ans .pick{min-width:64px;font-size:17px;font-weight:600}
 #snd{display:none;margin-top:14px;background:#5a2a1c;color:#ffe6dc;border-radius:12px;padding:10px 16px;font-size:15px}
-footer .ver{font-size:12px;opacity:.55;margin-top:6px}
+footer .inhelp{margin:0 0 18px;max-width:none}footer .inhelp details{border-top-color:color-mix(in srgb,var(--mute) 40%,transparent)}footer .inhelp summary,footer .inhelp b{color:var(--ink)}footer .inhelp p,footer .inhelp li{color:var(--mute)}footer .ver{font-size:12px;opacity:.55;margin-top:6px}
 #absstats{display:none;margin-top:20px}
 #absstats h3{color:var(--ivory);font-size:17px;margin-bottom:10px}
 .stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px 18px}
@@ -310,7 +310,7 @@ footer{font-size:14px;color:var(--mute);padding-bottom:40px}
   </div>
  </div>
 </section>
-<footer class="band"><div class="wrap" data-t="foot"></div><div class="wrap ver">v1.3.1</div></footer>
+<footer class="band"><div class="wrap"><div class="guide inhelp" id="instHelp"></div></div><div class="wrap" data-t="foot"></div><div class="wrap ver">v1.4.0</div></footer>
 
 <script>
 {
@@ -493,7 +493,7 @@ const T={
   keyHelp:`Créez une clé sur console.anthropic.com (compte Console, facturé à l'usage). Elle reste uniquement dans ce navigateur et n'est envoyée qu'à l'API d'Anthropic ; ne l'utilisez pas sur un appareil partagé. Quelques centimes par page.`,
   keyBad:`Clé refusée : vérifiez qu'elle commence par « sk-ant- » et qu'elle est active sur console.anthropic.com.`,keyOk:`Clé enregistrée. Vous pouvez lancer la transcription.`,
   impRefuse:`Le service de transcription a refusé cette image.`,
-  instAsk:`Installez l'application pour l'ouvrir comme une app, même hors connexion.`,instIos:`Pour installer l'application sur l'iPhone : touchez Partager (carré avec une flèche), puis « Sur l'écran d'accueil ».`,instBtn:`Installer`,instClose:`Fermer`,
+  instHT:`Installer l'application (iPhone, Android)`,instHb:`<p>L'application s'installe gratuitement depuis le navigateur, sans passer par une boutique, à partir de la page <b>luth-maqams.github.io</b>. Une fois installée, elle s'ouvre en plein écran avec son icône et fonctionne hors connexion.</p><p><b>iPhone et iPad (Safari)</b></p><ol><li>Ouvrez la page dans Safari.</li><li>Touchez <b>Partager</b> (le carré avec une flèche vers le haut), en bas de l'écran sur iPhone, en haut sur iPad.</li><li>Faites défiler et touchez <b>« Sur l'écran d'accueil »</b>, puis <b>« Ajouter »</b>.</li></ol><p><b>Android (Chrome)</b></p><ol><li>Ouvrez la page dans Chrome.</li><li>Touchez <b>« Installer »</b> si Chrome le propose ; sinon, touchez le menu <b>⋮</b> en haut à droite, puis <b>« Installer l'application »</b> (ou « Ajouter à l'écran d'accueil »).</li><li>Confirmez : l'icône « Luth » apparaît sur l'écran d'accueil.</li></ol><p><b>Bon à savoir</b></p><ul><li>Micro : acceptez l'autorisation la première fois que vous l'allumez. Si vous l'avez refusée : sur iPhone, Réglages, puis Safari, puis Micro ; sur Android, menu ⋮ de Chrome, puis Paramètres, Paramètres des sites, Micro.</li><li>Mise à jour : fermez l'application et rouvrez-la. Le numéro de version est affiché en bas de page.</li><li>Vos réglages et vos scores restent sur chaque appareil : ils ne passent pas d'un téléphone à l'autre.</li></ul>`,instAsk:`Installez l'application pour l'ouvrir comme une app, même hors connexion.`,instIos:`Pour installer l'application sur l'iPhone : touchez Partager (carré avec une flèche), puis « Sur l'écran d'accueil ».`,instBtn:`Installer`,instClose:`Fermer`,
   impRate:`Trop de demandes pour le moment : réessayez dans quelques minutes.`,impPdfErr:`Ce PDF n'a pas pu être lu. Faites une capture d'écran de chaque page et importez les images.`,impMax:`8 pages au plus : les suivantes ont été ignorées.`,
   impWarn:`Remarques de la transcription :`,scans:`Partition`,scanDel:`Retirer cette page`,scanUpErr:`Le morceau est enregistré, mais les images de la partition n'ont pas pu être gardées.`,
   my:`Mes morceaux`,newP:`+ Nouveau morceau`,edit:`Modifier`,ptitle:`Titre`,rhythm:`Rythme`,notesL:`Notes`,save:`Enregistrer`,cancel:`Annuler`,del:`Supprimer`,delC:`Confirmer la suppression`,
@@ -566,7 +566,7 @@ const T={
   keyHelp:`Create a key at console.anthropic.com (Console account, pay as you go). It stays only in this browser and is sent only to Anthropic's API; don't use it on a shared device. A few cents per page.`,
   keyBad:`Key rejected: check that it starts with "sk-ant-" and is active at console.anthropic.com.`,keyOk:`Key saved. You can start the transcription.`,
   impRefuse:`The transcription service declined this image.`,
-  instAsk:`Install the app to open it like an app, even offline.`,instIos:`To install the app on iPhone: tap Share (square with an arrow), then "Add to Home Screen".`,instBtn:`Install`,instClose:`Close`,
+  instHT:`Install the app (iPhone, Android)`,instHb:`<p>The app installs for free from the browser, without an app store, from the page <b>luth-maqams.github.io</b>. Once installed, it opens full screen with its icon and works offline.</p><p><b>iPhone and iPad (Safari)</b></p><ol><li>Open the page in Safari.</li><li>Tap <b>Share</b> (the square with an upward arrow), at the bottom of the screen on iPhone, at the top on iPad.</li><li>Scroll and tap <b>"Add to Home Screen"</b>, then <b>"Add"</b>.</li></ol><p><b>Android (Chrome)</b></p><ol><li>Open the page in Chrome.</li><li>Tap <b>"Install"</b> if Chrome offers it; otherwise tap the <b>⋮</b> menu at the top right, then <b>"Install app"</b> (or "Add to Home screen").</li><li>Confirm: the "Luth" icon appears on the home screen.</li></ol><p><b>Good to know</b></p><ul><li>Microphone: accept the permission the first time you turn it on. If you refused it: on iPhone, Settings, then Safari, then Microphone; on Android, Chrome's ⋮ menu, then Settings, Site settings, Microphone.</li><li>Updates: close the app and open it again. The version number is shown at the bottom of the page.</li><li>Your settings and scores stay on each device: they do not move from one phone to another.</li></ul>`,instAsk:`Install the app to open it like an app, even offline.`,instIos:`To install the app on iPhone: tap Share (square with an arrow), then "Add to Home Screen".`,instBtn:`Install`,instClose:`Close`,
   impRate:`Too many requests right now: try again in a few minutes.`,impPdfErr:`This PDF could not be read. Take a screenshot of each page and import the images.`,impMax:`8 pages at most: the rest were ignored.`,
   impWarn:`Transcription notes:`,scans:`Score`,scanDel:`Remove this page`,scanUpErr:`The piece is saved, but the score images could not be kept.`,
   my:`My pieces`,newP:`+ New piece`,edit:`Edit`,ptitle:`Title`,rhythm:`Rhythm`,notesL:`Notes`,save:`Save`,cancel:`Cancel`,del:`Delete`,delC:`Confirm deletion`,
@@ -639,7 +639,7 @@ const T={
   keyHelp:`أنشئ مفتاحاً على console.anthropic.com (حساب Console، يُدفع حسب الاستخدام). يبقى في هذا المتصفح فقط ولا يُرسل إلا إلى واجهة Anthropic؛ لا تستعمله على جهاز مشترك. بضعة سنتيمات لكل صفحة.`,
   keyBad:`رُفض المفتاح: تأكد أنه يبدأ بـ «sk-ant-» وأنه مفعّل على console.anthropic.com.`,keyOk:`حُفظ المفتاح. يمكنك بدء النسخ.`,
   impRefuse:`رفضت خدمة النسخ هذه الصورة.`,
-  instAsk:`ثبّت التطبيق لتفتحه كتطبيق، حتى دون اتصال.`,instIos:`لتثبيت التطبيق على iPhone: المس «مشاركة» (مربع بسهم)، ثم «إضافة إلى الشاشة الرئيسية».`,instBtn:`تثبيت`,instClose:`إغلاق`,
+  instHT:`تثبيت التطبيق (iPhone، Android)`,instHb:`<p>يُثبَّت التطبيق مجانًا من المتصفح، دون متجر تطبيقات، انطلاقًا من الصفحة <b>luth-maqams.github.io</b>. بعد التثبيت يُفتح بملء الشاشة بأيقونته ويعمل دون اتصال.</p><p><b>iPhone وiPad (Safari)</b></p><ol><li>افتح الصفحة في Safari.</li><li>المس <b>«مشاركة»</b> (المربع ذو السهم المتجه إلى الأعلى)، أسفل الشاشة على iPhone وأعلاها على iPad.</li><li>مرّر والمس <b>«إضافة إلى الشاشة الرئيسية»</b>، ثم <b>«إضافة»</b>.</li></ol><p><b>Android (Chrome)</b></p><ol><li>افتح الصفحة في Chrome.</li><li>المس <b>«تثبيت»</b> إن اقترحه Chrome؛ وإلا فالمس القائمة <b>⋮</b> أعلى الشاشة، ثم <b>«تثبيت التطبيق»</b> (أو «إضافة إلى الشاشة الرئيسية»).</li><li>أكّد: تظهر أيقونة «Luth» على الشاشة الرئيسية.</li></ol><p><b>معلومات مفيدة</b></p><ul><li>الميكروفون: اقبل الإذن عند تشغيله أول مرة. إن رفضته: على iPhone، الإعدادات ثم Safari ثم الميكروفون؛ على Android، قائمة ⋮ في Chrome ثم الإعدادات ثم إعدادات المواقع ثم الميكروفون.</li><li>التحديث: أغلق التطبيق وافتحه من جديد. رقم الإصدار ظاهر أسفل الصفحة.</li><li>إعداداتك ونتائجك تبقى على كل جهاز: لا تنتقل من هاتف إلى آخر.</li></ul>`,instAsk:`ثبّت التطبيق لتفتحه كتطبيق، حتى دون اتصال.`,instIos:`لتثبيت التطبيق على iPhone: المس «مشاركة» (مربع بسهم)، ثم «إضافة إلى الشاشة الرئيسية».`,instBtn:`تثبيت`,instClose:`إغلاق`,
   impRate:`طلبات كثيرة الآن: أعد المحاولة بعد بضع دقائق.`,impPdfErr:`تعذّرت قراءة ملف PDF هذا. التقط صورة شاشة لكل صفحة واستورد الصور.`,impMax:`ثماني صفحات على الأكثر: أُهملت الباقية.`,
   impWarn:`ملاحظات النسخ:`,scans:`المدوّنة`,scanDel:`أزل هذه الصفحة`,scanUpErr:`حُفظت المقطوعة، لكن تعذّر حفظ صور المدوّنة.`,
   my:`مقطوعاتي`,newP:`+ مقطوعة جديدة`,edit:`تعديل`,ptitle:`العنوان`,rhythm:`الإيقاع`,notesL:`النغمات`,save:`حفظ`,cancel:`إلغاء`,del:`حذف`,delC:`تأكيد الحذف`,
@@ -1975,6 +1975,7 @@ function renderCmp(){
 function render(){
  const H=document.documentElement;H.lang=S.lang;H.dir=S.lang==='ar'?'rtl':'ltr';
  instBar();
+ const IH=$('instHelp');if(IH&&IH.dataset.l!==S.lang){IH.dataset.l=S.lang;IH.innerHTML=`<details><summary>${t('instHT')}</summary>${t('instHb')}</details>`}
  document.querySelectorAll('[data-t]').forEach(e=>{const v=t(e.dataset.t);if(typeof v==='string')e.textContent=v});
  ['explore','abs','tune','iqa','lessons','note','ear','pieces'].forEach(x=>$('tab-'+x).setAttribute('aria-pressed',S.tab===x));
  $('ctl').style.display=S.tab==='explore'?'':'none';
