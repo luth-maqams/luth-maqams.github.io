@@ -232,7 +232,7 @@ footer{font-size:14px;color:var(--mute);padding-bottom:40px}
    <div class="tabs" role="group" aria-label="Mode">
     <button id="tab-explore" data-tab="explore" data-t="tab_explore">Explorer</button>
     <button id="tab-abs" data-tab="abs" data-t="tab_abs">Oreille absolue</button>
-    <button id="tab-tune" data-tab="tune" data-t="tab_tune">Accordeur</button>
+    <button id="tab-tune" data-tab="tune" data-t="tab_tune">Justesse (cordes et voix)</button>
     <button id="tab-iqa" data-tab="iqa" data-t="tab_iqa">Rythmes</button>
     <button id="tab-lessons" data-tab="lessons" data-t="tab_les">Leçons</button>
     <button id="tab-note" data-tab="note" data-t="tab_note">Trouver la note</button>
@@ -260,7 +260,8 @@ footer{font-size:14px;color:var(--mute);padding-bottom:40px}
    <div class="opts">
     <label><span data-t="level">Niveau</span>
      <select id="absLv"></select></label>
-    <label><input type="checkbox" id="absOct"> <span data-t="octv">Varier l'octave</span></label>
+    <label><span data-t="octv">Octave</span>
+     <select id="absOct"></select></label>
     <button class="small" id="absReset" data-t="reset">Remettre à zéro</button>
    </div>
    <p class="note" data-t="absNote"></p>
@@ -309,7 +310,7 @@ footer{font-size:14px;color:var(--mute);padding-bottom:40px}
   </div>
  </div>
 </section>
-<footer class="band"><div class="wrap" data-t="foot"></div><div class="wrap ver">v1.2.1</div></footer>
+<footer class="band"><div class="wrap" data-t="foot"></div><div class="wrap ver">v1.3.1</div></footer>
 
 <script>
 {
@@ -457,8 +458,8 @@ const T={
  fr:{title:`Le luth et les maqams`,lead:`Le manche d'un oud arabe, sans frettes. Touchez une note pour l'entendre, choisissez un maqam ou un mode pour voir où le jouer, puis entraînez votre oreille.`,
   tab_explore:`Explorer`,tab_les:`Leçons`,tab_note:`Trouver la note`,tab_ear:`À l'oreille`,tab_abs:`Oreille absolue`,
   lab_maq:`Maqams arabes`,lab_mod:`Modes occidentaux`,ton:`Tonique`,tun:`Accordage`,names:`Noms`,lang:`Langue`,qt:`Toutes les positions en quarts de ton`,
-  level:`Niveau`,lv1:`1 · notes naturelles`,lv2:`2 · les 12 demi-tons`,lv3:`3 · avec les quarts de ton`,octv:`Varier l'octave`,reset:`Remettre à zéro`,stats:`Vos résultats par note`,
-  absNote:`Une note est jouée sans référence : retrouvez son nom. L'oreille absolue complète est rare chez l'adulte ; cet entraînement développe surtout la mémoire des hauteurs, utile pour s'accorder et reconnaître les toniques. Les notes que vous ratez reviennent plus souvent.`,
+  level:`Niveau`,lv1:`1 · notes naturelles`,lv2:`2 · les 12 demi-tons`,lv3:`3 · avec les quarts de ton`,octv:`Octave`,octVar:`Variée (3 et 4)`,reset:`Remettre à zéro`,stats:`Vos résultats par note`,
+  absNote:`Une note est jouée sans référence : retrouvez son nom. L'oreille absolue complète est rare chez l'adulte ; cet entraînement développe surtout la mémoire des hauteurs, utile pour s'accorder et reconnaître les toniques. Les notes que vous ratez reviennent plus souvent. Octave fixe : toutes les notes restent dans la même octave (par exemple Do4 à Si4), pour se concentrer sur la couleur propre à chaque note ; « Variée » alterne les octaves 3 et 4, pour apprendre à la reconnaître quel que soit le registre.`,
   leg_ton:`Tonique`,leg_gh:`Ghammaz (note pivot où commence le 2e jins)`,leg_steps:`1 = un ton · ½ = demi-ton · ¾ = trois quarts de ton · 1½ = seconde augmentée`,
   know:`Bon à savoir`,
   k1h:`Les quarts de ton sont approximatifs`,k1p:`Le « demi-bémol » (½♭) est ici calculé sur une échelle de 24 quarts de ton égaux. En pratique, le Sikah ou le Mi½♭ du Rast se jouent un peu plus haut ou plus bas selon le maqam et selon la région (Égypte, Syrie, Irak). L'oreille et les enregistrements restent la référence.`,
@@ -480,7 +481,7 @@ const T={
   absOk:x=>`<span class="ok">Exact :</span> ${x}.`,absNo:(x,y)=>`<span class="no">Non :</span> c'était <b>${x}</b>, vous avez répondu ${y}.`,
   streak:`d'affilée`,goal:(s,g)=>`Objectif : ${g} bonnes réponses d'affilée (${Math.min(s,g)} / ${g})`,won:`Leçon réussie ! Passez à la suivante quand vous voulez.`,nextLes:`Leçon suivante`,
   sndOff:`Pas de son ? Touchez à nouveau un bouton, vérifiez le volume et, sur iPhone, désactivez le mode silencieux.`,sndNo:`Ce navigateur ne permet pas de produire du son.`,
-  tab_tune:`Accordeur`,micOn:`Activer le micro`,micOff:`Arrêter le micro`,live:`Micro actif`,auto:`Auto`,aref:`La de référence`,refTone:`Son de référence`,
+  tab_tune:`Justesse (cordes et voix)`,micOn:`Activer le micro`,micOff:`Arrêter le micro`,live:`Micro actif`,auto:`Auto`,aref:`La de référence`,refTone:`Son de référence`,
   play:`Jouez une corde à vide…`,lo:`Trop bas : tendez la corde`,hi:`Trop haut : détendez la corde`,okT:`Juste ✓`,target:`cible`,
   micNo:`Le micro n'est pas disponible ici (par exemple dans certaines applications). Ouvrez la page dans un navigateur, ou accordez à l'oreille avec le son de référence.`,
   micDenied:`L'accès au micro a été refusé. Si vous venez de l'autoriser, touchez à nouveau « Activer le micro ».`,
@@ -530,8 +531,8 @@ const T={
  en:{title:`The oud and the maqams`,lead:`The neck of an Arabic oud, with no frets. Touch a note to hear it, choose a maqam or a mode to see where to play it, then train your ear.`,
   tab_explore:`Explore`,tab_les:`Lessons`,tab_note:`Find the note`,tab_ear:`By ear`,tab_abs:`Absolute pitch`,
   lab_maq:`Arabic maqams`,lab_mod:`Western modes`,ton:`Tonic`,tun:`Tuning`,names:`Names`,lang:`Language`,qt:`All quarter-tone positions`,
-  level:`Level`,lv1:`1 · natural notes`,lv2:`2 · the 12 semitones`,lv3:`3 · with quarter tones`,octv:`Vary the octave`,reset:`Reset`,stats:`Your results by note`,
-  absNote:`A note is played with no reference: name it. Full absolute pitch is rare in adults; this training mainly builds pitch memory, which helps with tuning and recognising tonics. Notes you miss come back more often.`,
+  level:`Level`,lv1:`1 · natural notes`,lv2:`2 · the 12 semitones`,lv3:`3 · with quarter tones`,octv:`Octave`,octVar:`Varied (3 and 4)`,reset:`Reset`,stats:`Your results by note`,
+  absNote:`A note is played with no reference: name it. Full absolute pitch is rare in adults; this training mainly builds pitch memory, which helps with tuning and recognising tonics. Notes you miss come back more often. Fixed octave: all notes stay in the same octave (for example C4 to B4), to focus on each note's own colour; "Varied" alternates octaves 3 and 4, to learn to recognise it in any register.`,
   leg_ton:`Tonic`,leg_gh:`Ghammaz (pivot note where the 2nd jins begins)`,leg_steps:`1 = whole tone · ½ = semitone · ¾ = three-quarter tone · 1½ = augmented second`,
   know:`Good to know`,
   k1h:`Quarter tones are approximate`,k1p:`The "half-flat" (½♭) is computed here on a scale of 24 equal quarter tones. In practice, Sikah or the E½♭ of Rast is played slightly higher or lower depending on the maqam and the region (Egypt, Syria, Iraq). Your ear and recordings remain the reference.`,
@@ -553,7 +554,7 @@ const T={
   absOk:x=>`<span class="ok">Correct:</span> ${x}.`,absNo:(x,y)=>`<span class="no">No:</span> it was <b>${x}</b>, you answered ${y}.`,
   streak:`in a row`,goal:(s,g)=>`Goal: ${g} correct answers in a row (${Math.min(s,g)} / ${g})`,won:`Lesson passed! Move on to the next one whenever you like.`,nextLes:`Next lesson`,
   sndOff:`No sound? Touch a button again, check the volume and, on iPhone, turn off silent mode.`,sndNo:`This browser cannot produce sound.`,
-  tab_tune:`Tuner`,micOn:`Turn on the mic`,micOff:`Stop the mic`,live:`Mic on`,auto:`Auto`,aref:`Reference A`,refTone:`Reference tone`,
+  tab_tune:`Pitch (strings & voice)`,micOn:`Turn on the mic`,micOff:`Stop the mic`,live:`Mic on`,auto:`Auto`,aref:`Reference A`,refTone:`Reference tone`,
   play:`Play an open string…`,lo:`Too low: tighten the string`,hi:`Too high: loosen the string`,okT:`In tune ✓`,target:`target`,
   micNo:`The microphone is not available here (for example in some apps). Open the page in a browser, or tune by ear with the reference tone.`,
   micDenied:`Microphone access was denied. If you have just allowed it, touch "Turn on the mic" again.`,
@@ -603,8 +604,8 @@ const T={
  ar:{title:`العود والمقامات`,lead:`زند عود عربي بلا دساتين. المس نغمة لتسمعها، واختر مقاماً أو سلماً لترى أين يُعزف، ثم درّب أذنك.`,
   tab_explore:`استكشاف`,tab_les:`دروس`,tab_note:`ابحث عن النغمة`,tab_ear:`بالأذن`,tab_abs:`الأذن المطلقة`,
   lab_maq:`المقامات العربية`,lab_mod:`السلالم الغربية`,ton:`القرار`,tun:`الدوزان`,names:`الأسماء`,lang:`اللغة`,qt:`كل مواضع أرباع الصوت`,
-  level:`المستوى`,lv1:`1 · النغمات الطبيعية`,lv2:`2 · أنصاف الأصوات الاثنا عشر`,lv3:`3 · مع أرباع الصوت`,octv:`تغيير الديوان`,reset:`إعادة التصفير`,stats:`نتائجك لكل نغمة`,
-  absNote:`تُعزف نغمة دون مرجع: اعرف اسمها. الأذن المطلقة الكاملة نادرة عند الكبار، لكن هذا التمرين ينمّي ذاكرة طبقات الصوت، المفيدة للدوزان والتعرف على قرارات المقامات. النغمات التي تخطئ فيها تتكرر أكثر.`,
+  level:`المستوى`,lv1:`1 · النغمات الطبيعية`,lv2:`2 · أنصاف الأصوات الاثنا عشر`,lv3:`3 · مع أرباع الصوت`,octv:`الديوان`,octVar:`متغيّر (3 و4)`,reset:`إعادة التصفير`,stats:`نتائجك لكل نغمة`,
+  absNote:`تُعزف نغمة دون مرجع: اعرف اسمها. الأذن المطلقة الكاملة نادرة عند الكبار، لكن هذا التمرين ينمّي ذاكرة طبقات الصوت، المفيدة للدوزان والتعرف على قرارات المقامات. النغمات التي تخطئ فيها تتكرر أكثر. الديوان الثابت: تبقى كل النغمات في الديوان نفسه (مثلاً دو4 إلى سي4)، للتركيز على لون كل نغمة؛ و«متغيّر» يناوب بين الديوانين 3 و4، لتتعلّم التعرف عليها في أي طبقة.`,
   leg_ton:`القرار`,leg_gh:`الغماز (النغمة المحورية التي يبدأ عليها الجنس الثاني)`,leg_steps:`1 = صوت كامل · ½ = نصف صوت · ¾ = ثلاثة أرباع الصوت · 1½ = مسافة زائدة`,
   know:`معلومات مفيدة`,
   k1h:`أرباع الصوت تقريبية`,k1p:`نصف البيمول (½♭) محسوب هنا على سلم من 24 ربع صوت متساوٍ. في الممارسة تُعزف السيكاه أو مي نصف بيمول في الراست أعلى أو أخفض قليلاً حسب المقام والمنطقة (مصر، الشام، العراق). تبقى الأذن والتسجيلات هي المرجع.`,
@@ -626,7 +627,7 @@ const T={
   absOk:x=>`<span class="ok">صحيح:</span> ${x}.`,absNo:(x,y)=>`<span class="no">لا:</span> إنها <b>${x}</b>، وأجبت ${y}.`,
   streak:`متتالية`,goal:(s,g)=>`الهدف: ${g} إجابات صحيحة متتالية (${Math.min(s,g)} / ${g})`,won:`نجحت في الدرس! انتقل إلى التالي متى شئت.`,nextLes:`الدرس التالي`,
   sndOff:`لا صوت؟ المس زراً مرة أخرى، وتحقق من مستوى الصوت، وعلى الآيفون أوقف الوضع الصامت.`,sndNo:`هذا المتصفح لا يسمح بإنتاج الصوت.`,
-  tab_tune:`الدوزان`,micOn:`تشغيل الميكروفون`,micOff:`إيقاف الميكروفون`,live:`الميكروفون يعمل`,auto:`تلقائي`,aref:`لا المرجعية`,refTone:`النغمة المرجعية`,
+  tab_tune:`ضبط النغمة (الأوتار والصوت)`,micOn:`تشغيل الميكروفون`,micOff:`إيقاف الميكروفون`,live:`الميكروفون يعمل`,auto:`تلقائي`,aref:`لا المرجعية`,refTone:`النغمة المرجعية`,
   play:`اعزف وتراً مطلقاً…`,lo:`منخفض: شُدّ الوتر`,hi:`مرتفع: أرخِ الوتر`,okT:`مضبوط ✓`,target:`الهدف`,
   micNo:`الميكروفون غير متاح هنا (مثلاً في بعض التطبيقات). افتح الصفحة في متصفح، أو اضبط بالأذن مع النغمة المرجعية.`,
   micDenied:`رُفض الوصول إلى الميكروفون. إذا سمحت به للتو، المس «تشغيل الميكروفون» مرة أخرى.`,
@@ -1655,6 +1656,8 @@ function pool(){
  if(S.tab==='ear')return MAQ.map(m=>m.id);
  return +S.absLv;
 }
+const ABSOCT=['var','2','3','4','5'];
+const absOctV=()=>S.absOct===true?'var':S.absOct===false?'3':ABSOCT.includes(String(S.absOct))?String(S.absOct):'var';
 const ctxKey=()=>S.tab+':'+(S.tab==='lessons'?S.les:S.tab==='abs'?S.absLv:'');
 function newQ(){
  const k=kind(),P=pool(),key=ctxKey(),o=S.q&&S.q.key===key?S.q:{ok:0,n:0,streak:0};
@@ -1669,7 +1672,7 @@ function newQ(){
  }else if(k==='abs'){
   const pcs=ABS[P],w=pcs.map(pc=>{const s=S.stats[pc]||{n:0,ok:0};return(pc===(S.q&&S.q.pc)?.3:1)*(1+3*(1-(s.ok+1)/(s.n+2)))});
   let r=Math.random()*w.reduce((a,b)=>a+b,0),i=0;while(r>w[i]&&i<pcs.length-1){r-=w[i];i++}
-  const oct=S.absOct?[24,48][Math.floor(Math.random()*2)]:24;
+  const o=absOctV(),oct=o==='var'?[24,48][Math.floor(Math.random()*2)]:24*(+o-2);
   S.q={...base,pcs,pc:pcs[i],target:oct+pcs[i],ans:null};
  }else S.q=null;
 }
@@ -1983,8 +1986,9 @@ function render(){
  $('ton').innerHTML=NM[S.nm].map((x,i)=>`<option value="${i}">${x}</option>`).join('');
  $('tun').innerHTML=Object.entries(TUN).map(([k,v])=>`<option value="${k}">${v.map(p=>{const n=spell(p);return NM[S.nm][n.li%7]}).join(' ')}</option>`).join('');
  $('absLv').innerHTML=[1,2,3].map(i=>`<option value="${i}">${t('lv'+i)}</option>`).join('');
+ $('absOct').innerHTML=ABSOCT.map(v=>`<option value="${v}">${v==='var'?t('octVar'):`${v} (${esc(nm(7*(v-2),0,true))} – ${esc(nm(7*(v-2)+6,0,true))})`}</option>`).join('');
  $('tonbox').style.display=S.kind==='mod'?'':'none';
- $('ton').value=S.ton;$('tun').value=S.tun;$('nm').value=S.nm;document.querySelectorAll('#langs [data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===S.lang)));$('qt').checked=!!S.qt;$('absLv').value=S.absLv;$('absOct').checked=!!S.absOct;
+ $('ton').value=S.ton;$('tun').value=S.tun;$('nm').value=S.nm;document.querySelectorAll('#langs [data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===S.lang)));$('qt').checked=!!S.qt;$('absLv').value=S.absLv;$('absOct').value=absOctV();
  const L=lesson();
  $('leslist').innerHTML=LES.map((l,i)=>`<button class="pick${S.prog[i]?' done':''}" data-les="${i}" aria-pressed="${S.les===i}">${i+1}${S.prog[i]?' ✓':''} · ${esc(l[S.lang][0])}</button>`).join('');
  $('lest').textContent=(S.les+1)+'. '+L[S.lang][0];$('lesp').textContent=L[S.lang][1];
@@ -1999,7 +2003,7 @@ $('nm').onchange=e=>{S.nm=e.target.value;save();render()};
 $('langs').onclick=e=>{const b=e.target.closest('[data-lang]');if(!b||b.dataset.lang===S.lang)return;S.lang=b.dataset.lang;if(S.lang==='en'&&S.nm==='fr')S.nm='en';else if(S.lang==='fr'&&S.nm==='en')S.nm='fr';save();render()};
 $('qt').onchange=e=>{S.qt=e.target.checked;render()};
 $('absLv').onchange=e=>{S.absLv=e.target.value;S.q=null;save();render()};
-$('absOct').onchange=e=>{S.absOct=e.target.checked;save()};
+$('absOct').onchange=e=>{S.absOct=e.target.value;S.q=null;save();render()};
 $('absReset').onclick=()=>{S.stats={};S.q=null;save();render()};
 $('chips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(c){const p=+c.dataset.p;pluck(p);flash(p)}});
 addEventListener('pointerdown',()=>actx(),{once:true,capture:true});
@@ -2007,7 +2011,7 @@ addEventListener('pointerdown',()=>actx(),{once:true,capture:true});
 function start(d){
  const ls=load();
  if(!ls.lang){const nl=String(navigator.language||'').slice(0,2).toLowerCase();if(nl==='ar'||nl==='en'){ls.lang=nl;if(nl==='en')ls.nm='en'}}
- S=Object.assign({tab:'explore',kind:'maq',id:'rast',ton:'0',tun:'csol',nm:'fr',lang:'fr',qt:false,q:null,absLv:'1',absOct:true,absLoop:false,absFree:'one',frLoop:false,frWith:true,rhyC:'D..T..T.',iqa:'maqsum',iqBpm:'100',iqMode:'play',stats:{},prog:{},les:0,tuneS:'-1',aref:'440',tmode:'str',vl:12,va:0,vany:true,vcont:false,vmode:'man',vmaq:'rast',vsnap:'chr',vseq:'up',vloop:false,vding:true,pc:'1',bpm:'80',loop:false,edit:null,draft:null},ls,d||{});
+ S=Object.assign({tab:'explore',kind:'maq',id:'rast',ton:'0',tun:'csol',nm:'fr',lang:'fr',qt:false,q:null,absLv:'1',absOct:'var',absLoop:false,absFree:'one',frLoop:false,frWith:true,rhyC:'D..T..T.',iqa:'maqsum',iqBpm:'100',iqMode:'play',stats:{},prog:{},les:0,tuneS:'-1',aref:'440',tmode:'str',vl:12,va:0,vany:true,vcont:false,vmode:'man',vmaq:'rast',vsnap:'chr',vseq:'up',vloop:false,vding:true,pc:'1',bpm:'80',loop:false,edit:null,draft:null},ls,d||{});
  if(S.edit&&!S.draft)S.edit=null;
  if(!d||d.les==null){const i=LES.findIndex((_,i)=>!S.prog[i]);S.les=i<0?0:i}
  window.claude?.hot?.snapshot?.(()=>S);
