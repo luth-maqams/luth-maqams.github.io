@@ -309,7 +309,7 @@ footer{font-size:14px;color:var(--mute);padding-bottom:40px}
   </div>
  </div>
 </section>
-<footer class="band"><div class="wrap" data-t="foot"></div><div class="wrap ver">v1.1.0</div></footer>
+<footer class="band"><div class="wrap" data-t="foot"></div><div class="wrap ver">v1.2.1</div></footer>
 
 <script>
 {
@@ -465,7 +465,7 @@ const T={
   k2h:`Un maqam se construit avec des ajnas`,k2p:`Un jins est un petit groupe de 3 à 5 notes avec une couleur propre (Rast, Bayati, Hijaz…). Un maqam enchaîne un jins de base et un jins supérieur, qui commence sur la note pivot, le ghammaz. Apprendre les ajnas, c'est apprendre tous les maqams à la fois.`,
   k3h:`Un maqam n'est pas qu'une gamme`,k3p:`Chaque maqam a aussi un parcours mélodique (sayr) : des notes sur lesquelles on s'arrête, une manière de monter et de descendre, des modulations habituelles. Le Rast et le Nahawand descendent souvent avec un Si♭ : essayez le bouton « Descente ».`,
   foot:`Son synthétisé dans le navigateur (corde pincée). Accordages et noms de notes : système arabe usuel, octave de Rast = Do3. Vos scores restent dans ce navigateur.`,
-  up:`▶ Montée`,down:`◀ Descente`,tap:`Touchez une note du manche pour l'entendre.`,played:`Note jouée : `,
+  up:`▶ Montée`,down:`◀ Descente`,tap:`Touchez une note du manche pour l'entendre.`,seqWait:`La gamme choisie sera jouée à la fin de celle en cours…`,played:`Note jouée : `,
   maqam:`Maqam`,jins:`Jins`,fam:f=>`Famille ${f}`,on:`sur`,deg:i=>`${['1er','2e','3e','4e','5e','6e','7e','8e'][i]} degré`,
   cmp_maq:`Son équivalent occidental le plus proche`,cmp_mod:`Le maqam le plus proche`,cap:`intervalles en tons`,
   same:(a,b)=>`<b>Identiques :</b> même succession d'intervalles. ${a} et ${b} sonnent pareil sur la même tonique.`,
@@ -475,8 +475,8 @@ const T={
   touch:(x)=>`Touchez ${x} sur le manche.`,bravo:x=>`<span class="ok">Bravo !</span> C'est bien ${x}.`,wrong:x=>`<span class="no">Non :</span> vous avez joué ${x}. La bonne position est en turquoise.`,
   hear:`Écouter la note`,nextNote:`Note suivante`,earAsk:`Écoutez, puis choisissez le maqam :`,listen:`▶ Écouter`,
   exact:x=>`<span class="ok">Exact :</span> c'était ${x}.`,was:x=>`<span class="no">Non :</span> c'était <b>${x}</b>.`,nextMaq:`Maqam suivant`,
-  absAsk:`Quelle est cette note ?`,replay:`▶ Réécouter`,compare:`Comparer avec votre réponse`,frTitle:`Comparer librement`,frOne:`Une note`,frMany:`Plusieurs notes`,frTog:`▶ Ensemble`,frSeq:`▶ L'une après l'autre`,frClr:`Effacer`,
-  frNote:`Touchez une note pour l'entendre, dans l'octave de la note mystère, et la comparer à elle, avant ou après votre réponse. En mode « Plusieurs notes », choisissez-en plusieurs, puis jouez-les ensemble ou l'une après l'autre. Comparer entraîne l'oreille relative : répondez aussi parfois sans comparer.`,cmpStop:`■ Arrêter la comparaison`,
+  absAsk:`Quelle est cette note ?`,replay:`▶ Réécouter`,compare:`Comparer avec votre réponse`,frTitle:`Comparer librement`,frOne:`Une note`,frMany:`Plusieurs notes`,frTog:`▶ Ensemble`,frSeq:`▶ L'une après l'autre`,frClr:`Effacer`,frWith:`Avec la note mystère`,frStop:`■ Arrêter la boucle`,
+  frNote:`Touchez une note pour l'entendre, dans l'octave de la note mystère, et la comparer à elle, avant ou après votre réponse. En mode « Plusieurs notes », choisissez-en plusieurs, puis jouez-les ensemble ou l'une après l'autre. Avec « En boucle », la note (ou les notes choisies) se répète jusqu'à ce que vous l'arrêtiez, précédée de la note mystère si « Avec la note mystère » est coché : on entend ainsi la différence autant de fois que nécessaire. Comparer entraîne l'oreille relative : répondez aussi parfois sans comparer.`,cmpStop:`■ Arrêter la comparaison`,
   absOk:x=>`<span class="ok">Exact :</span> ${x}.`,absNo:(x,y)=>`<span class="no">Non :</span> c'était <b>${x}</b>, vous avez répondu ${y}.`,
   streak:`d'affilée`,goal:(s,g)=>`Objectif : ${g} bonnes réponses d'affilée (${Math.min(s,g)} / ${g})`,won:`Leçon réussie ! Passez à la suivante quand vous voulez.`,nextLes:`Leçon suivante`,
   sndOff:`Pas de son ? Touchez à nouveau un bouton, vérifiez le volume et, sur iPhone, désactivez le mode silencieux.`,sndNo:`Ce navigateur ne permet pas de produire du son.`,
@@ -538,7 +538,7 @@ const T={
   k2h:`A maqam is built from ajnas`,k2p:`A jins is a small group of 3 to 5 notes with its own colour (Rast, Bayati, Hijaz…). A maqam links a lower jins and an upper jins, which starts on the pivot note, the ghammaz. Learning the ajnas means learning all the maqams at once.`,
   k3h:`A maqam is more than a scale`,k3p:`Each maqam also has a melodic path (sayr): notes to rest on, a way of rising and falling, usual modulations. Rast and Nahawand often descend with a B♭: try the "Descend" button.`,
   foot:`Sound synthesised in the browser (plucked string). Tunings and note names follow the usual Arabic system, Rast octave = C3. Your scores stay in this browser.`,
-  up:`▶ Ascend`,down:`◀ Descend`,tap:`Touch a note on the neck to hear it.`,played:`Note played: `,
+  up:`▶ Ascend`,down:`◀ Descend`,tap:`Touch a note on the neck to hear it.`,seqWait:`The chosen scale will play when the current one ends…`,played:`Note played: `,
   maqam:`Maqam`,jins:`Jins`,fam:f=>`${f} family`,on:`on`,deg:i=>`${['1st','2nd','3rd','4th','5th','6th','7th','8th'][i]} degree`,
   cmp_maq:`Its closest Western equivalent`,cmp_mod:`The closest maqam`,cap:`intervals in tones`,
   same:(a,b)=>`<b>Identical:</b> same sequence of intervals. ${a} and ${b} sound the same on the same tonic.`,
@@ -548,8 +548,8 @@ const T={
   touch:(x)=>`Touch ${x} on the neck.`,bravo:x=>`<span class="ok">Well done!</span> That is ${x}.`,wrong:x=>`<span class="no">No:</span> you played ${x}. The right position is in turquoise.`,
   hear:`Hear the note`,nextNote:`Next note`,earAsk:`Listen, then choose the maqam:`,listen:`▶ Listen`,
   exact:x=>`<span class="ok">Correct:</span> it was ${x}.`,was:x=>`<span class="no">No:</span> it was <b>${x}</b>.`,nextMaq:`Next maqam`,
-  absAsk:`Which note is this?`,replay:`▶ Listen again`,compare:`Compare with your answer`,frTitle:`Compare freely`,frOne:`One note`,frMany:`Several notes`,frTog:`▶ Together`,frSeq:`▶ One after another`,frClr:`Clear`,
-  frNote:`Touch a note to hear it, in the mystery note's octave, and compare it with the mystery note, before or after you answer. In "Several notes" mode, pick several, then play them together or one after another. Comparing trains relative pitch: sometimes answer without comparing too.`,cmpStop:`■ Stop comparing`,
+  absAsk:`Which note is this?`,replay:`▶ Listen again`,compare:`Compare with your answer`,frTitle:`Compare freely`,frOne:`One note`,frMany:`Several notes`,frTog:`▶ Together`,frSeq:`▶ One after another`,frClr:`Clear`,frWith:`With the mystery note`,frStop:`■ Stop the loop`,
+  frNote:`Touch a note to hear it, in the mystery note's octave, and compare it with the mystery note, before or after you answer. In "Several notes" mode, pick several, then play them together or one after another. With "Loop", the note (or the chosen notes) repeats until you stop it, preceded by the mystery note if "With the mystery note" is ticked: you hear the difference as many times as you need. Comparing trains relative pitch: sometimes answer without comparing too.`,cmpStop:`■ Stop comparing`,
   absOk:x=>`<span class="ok">Correct:</span> ${x}.`,absNo:(x,y)=>`<span class="no">No:</span> it was <b>${x}</b>, you answered ${y}.`,
   streak:`in a row`,goal:(s,g)=>`Goal: ${g} correct answers in a row (${Math.min(s,g)} / ${g})`,won:`Lesson passed! Move on to the next one whenever you like.`,nextLes:`Next lesson`,
   sndOff:`No sound? Touch a button again, check the volume and, on iPhone, turn off silent mode.`,sndNo:`This browser cannot produce sound.`,
@@ -611,7 +611,7 @@ const T={
   k2h:`المقام يُبنى من أجناس`,k2p:`الجنس مجموعة صغيرة من 3 إلى 5 نغمات لها لون خاص (راست، بياتي، حجاز…). يجمع المقام جنساً أساسياً وجنساً أعلى يبدأ على النغمة المحورية، الغماز. تعلّم الأجناس يعني تعلّم كل المقامات معاً.`,
   k3h:`المقام ليس مجرد سلم`,k3p:`لكل مقام سير لحني: نغمات يُستقر عليها، وطريقة في الصعود والهبوط، وتحويلات معتادة. الراست والنهاوند يهبطان غالباً بسي بيمول: جرّب زر «هبوط».`,
   foot:`صوت مُولَّد في المتصفح (وتر منقور). الدوزان وأسماء النغمات حسب النظام العربي المعتاد، ديوان الراست = دو3. تبقى نتائجك في هذا المتصفح.`,
-  up:`▶ صعود`,down:`◀ هبوط`,tap:`المس نغمة على الزند لتسمعها.`,played:`النغمة: `,
+  up:`▶ صعود`,down:`◀ هبوط`,tap:`المس نغمة على الزند لتسمعها.`,seqWait:`سيُعزف السلّم المختار بعد انتهاء السلّم الحالي…`,played:`النغمة: `,
   maqam:`مقام`,jins:`جنس`,fam:f=>`عائلة ${JAR[f]||f}`,on:`على`,deg:i=>`الدرجة ${i+1}`,
   cmp_maq:`أقرب سلم غربي`,cmp_mod:`أقرب مقام`,cap:`المسافات بالأصوات`,
   same:(a,b)=>`<b>متطابقان:</b> نفس تتابع المسافات. ${a} و${b} متطابقان على القرار نفسه.`,
@@ -621,8 +621,8 @@ const T={
   touch:x=>`المس ${x} على الزند.`,bravo:x=>`<span class="ok">أحسنت!</span> إنها فعلاً ${x}.`,wrong:x=>`<span class="no">لا:</span> عزفت ${x}. الموضع الصحيح باللون الفيروزي.`,
   hear:`استمع إلى النغمة`,nextNote:`النغمة التالية`,earAsk:`استمع ثم اختر المقام:`,listen:`▶ استمع`,
   exact:x=>`<span class="ok">صحيح:</span> إنه ${x}.`,was:x=>`<span class="no">لا:</span> إنه <b>${x}</b>.`,nextMaq:`المقام التالي`,
-  absAsk:`ما هذه النغمة؟`,replay:`▶ أعد الاستماع`,compare:`قارن مع إجابتك`,frTitle:`قارن بحرية`,frOne:`نغمة واحدة`,frMany:`عدة نغمات`,frTog:`▶ معاً`,frSeq:`▶ واحدة تلو الأخرى`,frClr:`مسح`,
-  frNote:`المس نغمة لتسمعها، في ديوان النغمة المجهولة، وتقارنها بها قبل إجابتك أو بعدها. في وضع «عدة نغمات» اختر عدة نغمات ثم اعزفها معاً أو واحدة تلو الأخرى. المقارنة تدرّب الأذن النسبية: أجب أحياناً دون مقارنة أيضاً.`,cmpStop:`■ أوقف المقارنة`,
+  absAsk:`ما هذه النغمة؟`,replay:`▶ أعد الاستماع`,compare:`قارن مع إجابتك`,frTitle:`قارن بحرية`,frOne:`نغمة واحدة`,frMany:`عدة نغمات`,frTog:`▶ معاً`,frSeq:`▶ واحدة تلو الأخرى`,frClr:`مسح`,frWith:`مع النغمة المجهولة`,frStop:`■ أوقف التكرار`,
+  frNote:`المس نغمة لتسمعها، في ديوان النغمة المجهولة، وتقارنها بها قبل إجابتك أو بعدها. في وضع «عدة نغمات» اختر عدة نغمات ثم اعزفها معاً أو واحدة تلو الأخرى. مع «تكرار» تتكرر النغمة (أو النغمات المختارة) حتى توقفها، وتسبقها النغمة المجهولة إذا اخترت «مع النغمة المجهولة»: فتسمع الفرق كلما احتجت. المقارنة تدرّب الأذن النسبية: أجب أحياناً دون مقارنة أيضاً.`,cmpStop:`■ أوقف المقارنة`,
   absOk:x=>`<span class="ok">صحيح:</span> ${x}.`,absNo:(x,y)=>`<span class="no">لا:</span> إنها <b>${x}</b>، وأجبت ${y}.`,
   streak:`متتالية`,goal:(s,g)=>`الهدف: ${g} إجابات صحيحة متتالية (${Math.min(s,g)} / ${g})`,won:`نجحت في الدرس! انتقل إلى التالي متى شئت.`,nextLes:`الدرس التالي`,
   sndOff:`لا صوت؟ المس زراً مرة أخرى، وتحقق من مستوى الصوت، وعلى الآيفون أوقف الوضع الصامت.`,sndNo:`هذا المتصفح لا يسمح بإنتاج الصوت.`,
@@ -1628,11 +1628,17 @@ async function impDrop(prev,keep){
 }
 function impReset(){imp.pages.forEach(p=>URL.revokeObjectURL(p.url));imp={pages:[],busy:false,msg:'',big:null,added:'',det:false,aiMaq:null}}
 
-let timers=[];
+let timers=[],seqEnd=0,seqPend=null;
 function playSeq(ps){
+ const now=performance.now(),st=$('st');
+ clearTimeout(seqPend);seqPend=null;
+ if(now<seqEnd){seqPend=setTimeout(()=>{seqPend=null;playSeq(ps)},seqEnd-now);if(st){st.textContent=t('seqWait');st.dataset.w='1'}return}
  timers.forEach(clearTimeout);timers=[];
  ps.forEach((p,i)=>{pluck(p,i*.46);timers.push(setTimeout(()=>flash(p),i*460))});
+ seqEnd=now+ps.length*460;
+ if(st&&st.dataset.w){st.textContent=t('tap');delete st.dataset.w}
 }
+function seqCancel(){clearTimeout(seqPend);seqPend=null}
 function posFor(p){const s=TUN[S.tun];let r=-1;s.forEach((o,i)=>{if(o<=p&&p-o<=14)r=i});return r}
 function flash(p){
  const s=posFor(p),el=$('neck').querySelector(`[data-p="${p}"][data-s="${s}"]`);
@@ -1673,7 +1679,7 @@ function scoreIt(ok){
  if(q.t==='abs'){const s=S.stats[q.pc]||(S.stats[q.pc]={n:0,ok:0});s.n++;if(ok)s.ok++}
  save();
 }
-function save(){try{localStorage.setItem('luth-maqams-v1',JSON.stringify({stats:S.stats,prog:S.prog,lang:S.lang,nm:S.nm,tun:S.tun,absLv:S.absLv,absOct:S.absOct,absLoop:S.absLoop,absFree:S.absFree,rhyC:S.rhyC,iqa:S.iqa,iqBpm:S.iqBpm,iqMode:S.iqMode,aref:S.aref,tmode:S.tmode,vl:S.vl,va:S.va,vany:S.vany,vmode:S.vmode,vmaq:S.vmaq,vsnap:S.vsnap,vseq:S.vseq,vloop:S.vloop,vding:S.vding}))}catch(e){}}
+function save(){try{localStorage.setItem('luth-maqams-v1',JSON.stringify({stats:S.stats,prog:S.prog,lang:S.lang,nm:S.nm,tun:S.tun,absLv:S.absLv,absOct:S.absOct,absLoop:S.absLoop,absFree:S.absFree,frLoop:S.frLoop,frWith:S.frWith,rhyC:S.rhyC,iqa:S.iqa,iqBpm:S.iqBpm,iqMode:S.iqMode,aref:S.aref,tmode:S.tmode,vl:S.vl,va:S.va,vany:S.vany,vmode:S.vmode,vmaq:S.vmaq,vsnap:S.vsnap,vseq:S.vseq,vloop:S.vloop,vding:S.vding}))}catch(e){}}
 function load(){try{return JSON.parse(localStorage.getItem('luth-maqams-v1')||'{}')||{}}catch(e){return{}}}
 
 const svg=$('neck');
@@ -1741,7 +1747,7 @@ function hitNeck(el){
   }
   return;
  }
- const st=$('st');if(st)st.innerHTML=t('played')+noteInfo(p);
+ const st=$('st');if(st){st.innerHTML=t('played')+noteInfo(p);delete st.dataset.w}
 }
 svg.addEventListener('click',e=>{const g=e.target.closest('[data-p]');if(g)hitNeck(g)});
 svg.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const g=e.target.closest('[data-p]');if(g){e.preventDefault();hitNeck(g)}});
@@ -1868,7 +1874,7 @@ function renderPanel(){
  bindFree(P,q);
  if($('cmpb'))$('cmpb').onclick=()=>{
   if(q.cmp){q.cmp=false;render();return}
-  absPair(q);if(S.absLoop){q.cmp=true;render()}
+  frStop();absPair(q);if(S.absLoop){q.cmp=true;render()}
  };
  P.querySelectorAll('[data-ans]').forEach(b=>b.onclick=()=>{
   if(q.st!=='ask')return;const m=MAQ.find(x=>x.id===q.target),ok=b.dataset.ans===q.target;q.ans=b.dataset.ans;
@@ -1880,35 +1886,53 @@ function renderPanel(){
   q.msg=ok?t('absOk')(tn):t('absNo')(tn,esc(pcName(a)));scoreIt(ok);render();flash(q.target);
  });
 }
-let absSel=[];
+let absSel=[],frL=null,frT=null;
+function frStop(){clearTimeout(frT);frT=null;const was=!!frL;frL=null;return was}
+function frStart(q,mode,pc){
+ frStop();if(q.cmp)q.cmp=false;frL={q,mode,pc};
+ const tick=()=>{
+  if(!frL||S.q!==frL.q||kind()!=='abs'){frStop();return}
+  const pcs=frL.mode==='one'?[frL.pc]:absSel.filter(x=>q.pcs.includes(x));if(!pcs.length){frStop();render();return}
+  const w=S.frWith!==false,d=w?1:0,seq=frL.mode==='seq';
+  if(w)pluck(q.target);
+  [...pcs].sort((x,y)=>x-y).forEach((x,i)=>pluck(freeBase(q)+x,d+(seq?i*.6:0)));
+  frT=setTimeout(tick,(d+(seq?.6*(pcs.length-1):0)+1.6)*1000);
+ };
+ tick();
+}
 const freeBase=q=>q.target-q.pc;
 function freeHTML(q){
  const many=S.absFree==='many',sel=absSel.filter(pc=>q.pcs.includes(pc));
  return`<div class="free"><span class="lab">${t('frTitle')}</span>
   <div class="row">${['one','many'].map(m=>`<button class="pick" data-frm="${m}" aria-pressed="${(S.absFree||'one')===m}">${t(m==='one'?'frOne':'frMany')}</button>`).join('')}</div>
-  <div class="ans">${q.pcs.map(pc=>`<button class="pick" data-fr="${pc}"${many?` aria-pressed="${sel.includes(pc)}"`:''}>${esc(pcName(pc))}</button>`).join('')}</div>
-  ${many?`<div class="row"><button class="act" id="fr-tog"${sel.length?'':' disabled'}>${t('frTog')}</button><button class="act alt" id="fr-seq"${sel.length?'':' disabled'}>${t('frSeq')}</button><button class="small" id="fr-clr"${sel.length?'':' disabled'}>${t('frClr')}</button></div>`:''}
+  <div class="ans">${q.pcs.map(pc=>`<button class="pick" data-fr="${pc}"${many?` aria-pressed="${sel.includes(pc)}"`:frL&&frL.mode==='one'&&frL.pc===pc?' aria-pressed="true"':''}>${esc(pcName(pc))}</button>`).join('')}</div>
+  ${many?`<div class="row"><button class="act" id="fr-tog"${sel.length?'':' disabled'}${frL&&frL.mode==='tog'?' aria-pressed="true"':''}>${t('frTog')}</button><button class="act alt" id="fr-seq"${sel.length?'':' disabled'}${frL&&frL.mode==='seq'?' aria-pressed="true"':''}>${t('frSeq')}</button><button class="small" id="fr-clr"${sel.length?'':' disabled'}>${t('frClr')}</button></div>`:''}
+  <div class="row"><label class="opts"><input type="checkbox" id="fr-loop"${S.frLoop?' checked':''}> ${t('loop')}</label><label class="opts"><input type="checkbox" id="fr-with"${S.frWith!==false?' checked':''}${S.frLoop?'':' disabled'}> ${t('frWith')}</label>${frL?`<button class="act alt" id="fr-stop">${t('frStop')}</button>`:''}</div>
   <p class="note">${t('frNote')}</p></div>`;
 }
 function freePlay(q,pcs,seq){const b=freeBase(q);[...pcs].sort((x,y)=>x-y).forEach((pc,i)=>pluck(b+pc,seq?i*.6:0))}
 function bindFree(P,q){
- P.querySelectorAll('[data-frm]').forEach(b=>b.onclick=()=>{S.absFree=b.dataset.frm;save();render()});
+ P.querySelectorAll('[data-frm]').forEach(b=>b.onclick=()=>{S.absFree=b.dataset.frm;save();if(frStop())absLoopSync();render()});
  P.querySelectorAll('[data-fr]').forEach(b=>b.onclick=()=>{
   const pc=+b.dataset.fr;
-  if(S.absFree!=='many'){freePlay(q,[pc]);return}
-  absSel=absSel.includes(pc)?absSel.filter(x=>x!==pc):[...absSel,pc];pluck(freeBase(q)+pc);render();
+  if(S.absFree!=='many'){if(S.frLoop){if(frL&&frL.mode==='one'&&frL.pc===pc){frStop();absLoopSync()}else frStart(q,'one',pc);render();return}freePlay(q,[pc]);return}
+  absSel=absSel.includes(pc)?absSel.filter(x=>x!==pc):[...absSel,pc];if(!frL)pluck(freeBase(q)+pc);render();
  });
  const sel=()=>absSel.filter(pc=>q.pcs.includes(pc));
- if($('fr-tog'))$('fr-tog').onclick=()=>freePlay(q,sel(),false);
- if($('fr-seq'))$('fr-seq').onclick=()=>freePlay(q,sel(),true);
- if($('fr-clr'))$('fr-clr').onclick=()=>{absSel=[];render()};
+ const go=mode=>{if(!S.frLoop){freePlay(q,sel(),mode==='seq');return}if(frL&&frL.mode===mode){frStop();absLoopSync()}else frStart(q,mode);render()};
+ if($('fr-tog'))$('fr-tog').onclick=()=>go('tog');
+ if($('fr-seq'))$('fr-seq').onclick=()=>go('seq');
+ if($('fr-clr'))$('fr-clr').onclick=()=>{absSel=[];if(frStop())absLoopSync();render()};
+ if($('fr-loop'))$('fr-loop').onchange=e=>{S.frLoop=e.target.checked;save();if(!S.frLoop&&frStop())absLoopSync();render()};
+ if($('fr-with'))$('fr-with').onchange=e=>{S.frWith=e.target.checked;save()};
+ if($('fr-stop'))$('fr-stop').onclick=()=>{frStop();absLoopSync();render()};
 }
 let absTimer=null;
 const absPair=q=>{pluck(q.target);pluck(q.target-q.pc+q.ans,1)};
 function absLoopSync(){
  clearInterval(absTimer);absTimer=null;
  const ok=()=>S.absLoop&&kind()==='abs'&&S.q&&S.q.t==='abs';
- const ask=()=>ok()&&S.q.st==='ask',cmp=()=>ok()&&S.q.st==='done'&&S.q.cmp&&S.q.ans!==S.q.pc;
+ const ask=()=>ok()&&!frL&&S.q.st==='ask',cmp=()=>ok()&&!frL&&S.q.st==='done'&&S.q.cmp&&S.q.ans!==S.q.pc;
  if(ask())absTimer=setInterval(()=>{if(ask())pluck(S.q.target);else{clearInterval(absTimer);absTimer=null}},2500);
  else if(cmp())absTimer=setInterval(()=>{if(cmp())absPair(S.q);else{clearInterval(absTimer);absTimer=null}},3200);
 }
@@ -1966,7 +1990,7 @@ function render(){
  $('lest').textContent=(S.les+1)+'. '+L[S.lang][0];$('lesp').textContent=L[S.lang][1];
  drawNeck();renderPanel();renderStats();renderScale();renderCmp();
 }
-document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;S.tab=b.dataset.tab;stopPiece();if(S.tab!=='pieces'){prac=null;dictStop()}if(S.tab!=='tune'&&S.tab!=='pieces')micStop();if(S.tab!=='tune'){exStop();vtStop();S.vcont=false}render()});
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;S.tab=b.dataset.tab;seqCancel();stopPiece();if(S.tab!=='pieces'){prac=null;dictStop()}if(S.tab!=='tune'&&S.tab!=='pieces')micStop();if(S.tab!=='tune'){exStop();vtStop();S.vcont=false}render()});
 $('ctl').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;S.kind=b.dataset.k;S.id=b.dataset.id;render();playSeq(notes(cur()).map(n=>n.p))});
 $('leslist').addEventListener('click',e=>{const b=e.target.closest('[data-les]');if(!b)return;S.les=+b.dataset.les;S.q=null;render()});
 $('ton').onchange=e=>{S.ton=e.target.value;render()};
@@ -1983,7 +2007,7 @@ addEventListener('pointerdown',()=>actx(),{once:true,capture:true});
 function start(d){
  const ls=load();
  if(!ls.lang){const nl=String(navigator.language||'').slice(0,2).toLowerCase();if(nl==='ar'||nl==='en'){ls.lang=nl;if(nl==='en')ls.nm='en'}}
- S=Object.assign({tab:'explore',kind:'maq',id:'rast',ton:'0',tun:'csol',nm:'fr',lang:'fr',qt:false,q:null,absLv:'1',absOct:true,absLoop:false,absFree:'one',rhyC:'D..T..T.',iqa:'maqsum',iqBpm:'100',iqMode:'play',stats:{},prog:{},les:0,tuneS:'-1',aref:'440',tmode:'str',vl:12,va:0,vany:true,vcont:false,vmode:'man',vmaq:'rast',vsnap:'chr',vseq:'up',vloop:false,vding:true,pc:'1',bpm:'80',loop:false,edit:null,draft:null},ls,d||{});
+ S=Object.assign({tab:'explore',kind:'maq',id:'rast',ton:'0',tun:'csol',nm:'fr',lang:'fr',qt:false,q:null,absLv:'1',absOct:true,absLoop:false,absFree:'one',frLoop:false,frWith:true,rhyC:'D..T..T.',iqa:'maqsum',iqBpm:'100',iqMode:'play',stats:{},prog:{},les:0,tuneS:'-1',aref:'440',tmode:'str',vl:12,va:0,vany:true,vcont:false,vmode:'man',vmaq:'rast',vsnap:'chr',vseq:'up',vloop:false,vding:true,pc:'1',bpm:'80',loop:false,edit:null,draft:null},ls,d||{});
  if(S.edit&&!S.draft)S.edit=null;
  if(!d||d.les==null){const i=LES.findIndex((_,i)=>!S.prog[i]);S.les=i<0?0:i}
  window.claude?.hot?.snapshot?.(()=>S);
