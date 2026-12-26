@@ -116,7 +116,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-v
 .free .lab{color:#d8c7ae;font-weight:600}
 .ans .pick{min-width:64px;font-size:17px;font-weight:600}
 #snd{display:none;margin-top:14px;background:#5a2a1c;color:#ffe6dc;border-radius:12px;padding:10px 16px;font-size:15px}
-footer .inhelp{margin:0 0 18px;max-width:none}footer .inhelp details{border-top-color:color-mix(in srgb,var(--mute) 40%,transparent)}footer .inhelp summary,footer .inhelp b{color:var(--ink)}footer .inhelp p,footer .inhelp li{color:var(--mute)}.guide.mqg{max-width:80ch;margin-top:26px}.guide.mqg h3,.guide.mqg summary,.guide.mqg b{color:var(--ink)}.guide.mqg p,.guide.mqg li{color:var(--mute)}.guide.mqg details{border-top-color:color-mix(in srgb,var(--mute) 40%,transparent)}footer .ver{font-size:12px;opacity:.55;margin-top:6px}
+footer .inhelp{margin:0 0 18px;max-width:none}footer .inhelp details{border-top-color:color-mix(in srgb,var(--mute) 40%,transparent)}footer .inhelp summary,footer .inhelp b{color:var(--ink)}footer .inhelp p,footer .inhelp li{color:var(--mute)}.guide.mqg{max-width:80ch;margin-top:26px}.guide.mqg h3,.guide.mqg summary,.guide.mqg b{color:var(--ink)}.guide.mqg p,.guide.mqg li{color:var(--mute)}.guide.mqg details{border-top-color:color-mix(in srgb,var(--mute) 40%,transparent)}.mlev{position:relative;height:8px;max-width:260px;margin-top:10px;border-radius:4px;background:color-mix(in srgb,var(--mute) 30%,transparent);overflow:hidden}.mlev i{position:absolute;inset:0 auto 0 0;width:0;background:var(--mute);transition:width .07s}.mlev i.on{background:var(--tq)}.mlev b{position:absolute;top:0;bottom:0;width:2px;background:var(--brass)}footer .ver{font-size:12px;opacity:.55;margin-top:6px}
 #absstats{display:none;margin-top:20px}
 #absstats h3{color:var(--ivory);font-size:17px;margin-bottom:10px}
 .stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px 18px}
@@ -319,7 +319,7 @@ footer{font-size:14px;color:var(--mute);padding-bottom:40px}
   <div class="guide mqg" id="mqGuide"></div>
  </div>
 </section>
-<footer class="band"><div class="wrap"><div class="guide inhelp" id="instHelp"></div></div><div class="wrap" data-t="foot"></div><div class="wrap ver">v1.10.0</div></footer>
+<footer class="band"><div class="wrap"><div class="guide inhelp" id="instHelp"></div></div><div class="wrap" data-t="foot"></div><div class="wrap ver">v1.11.0</div></footer>
 
 <script>
 {
@@ -526,6 +526,7 @@ mqGt8:`8. S'entraîner avec l'application`,mqGb8:`<ul><li><b>Explorer :</b> rep�
 scl:`Longueur de corde`,cmAt:c=>`(${c} cm du sillet)`,cmWr:(a,b)=>`Sur cette corde, la bonne note est à <b>${a} cm</b> du sillet ; vous étiez à ${b} cm.`,cmWr2:(a,b)=>`La bonne note est à <b>${a} cm</b> du sillet, sur la corde en turquoise ; vous étiez à ${b} cm.`,
 ivAsk:`Écoutez les deux notes : quel est l'écart ?`,iv2:`Demi-ton (½)`,iv3:`Trois quarts (¾)`,iv4:`Ton (1)`,ivN2:`un demi-ton`,ivN3:`trois quarts de ton`,ivN4:`un ton`,ivNext:`Paire suivante`,ivOk:(a,b,n)=>`<span class="ok">Exact :</span> ${a} → ${b}, ${n}.`,ivNo:(a,b,n)=>`<span class="no">Non :</span> c'était ${n} (${a} → ${b}). Touchez une réponse pour l'écouter et comparer.`,
 absGap:`Écart entre les notes`,
+micSens:`Sensibilité du micro`,micS_n:`Normale`,micS_h:`Haute`,micS_t:`Très haute`,micLev:`Niveau reçu par le micro : la barre doit dépasser le trait pour que la note soit détectée (turquoise quand elle l'est). Si vous devez forcer la voix, choisissez une sensibilité plus haute.`,
 instLink:`↓ Installer l'application (iPhone, Android)`,instHT:`Installer l'application (iPhone, Android)`,instHb:`<p>L'application s'installe gratuitement depuis le navigateur, sans passer par une boutique, à partir de la page <b>luth-maqams.github.io</b>. Une fois installée, elle s'ouvre en plein écran avec son icône et fonctionne hors connexion.</p><p><b>iPhone et iPad (Safari)</b></p><ol><li>Ouvrez la page dans Safari.</li><li>Touchez <b>Partager</b> (le carré avec une flèche vers le haut), en bas de l'écran sur iPhone, en haut sur iPad.</li><li>Faites défiler et touchez <b>« Sur l'écran d'accueil »</b>, puis <b>« Ajouter »</b>.</li></ol><p><b>Android (Chrome)</b></p><ol><li>Ouvrez la page dans Chrome.</li><li>Touchez <b>« Installer »</b> si Chrome le propose ; sinon, touchez le menu <b>⋮</b> en haut à droite, puis <b>« Installer l'application »</b> (ou « Ajouter à l'écran d'accueil »).</li><li>Confirmez : l'icône « Luth » apparaît sur l'écran d'accueil.</li></ol><p><b>Bon à savoir</b></p><ul><li>Micro : acceptez l'autorisation la première fois que vous l'allumez. Si vous l'avez refusée : sur iPhone, Réglages, puis Safari, puis Micro ; sur Android, menu ⋮ de Chrome, puis Paramètres, Paramètres des sites, Micro.</li><li>Mise à jour : fermez l'application et rouvrez-la. Le numéro de version est affiché en bas de page.</li><li>Vos réglages et vos scores restent sur chaque appareil : ils ne passent pas d'un téléphone à l'autre.</li></ul>`,instAsk:`Installez l'application pour l'ouvrir comme une app, même hors connexion.`,instIos:`Pour installer l'application sur l'iPhone : touchez Partager (carré avec une flèche), puis « Sur l'écran d'accueil ».`,instBtn:`Installer`,instClose:`Fermer`,
   impRate:`Trop de demandes pour le moment : réessayez dans quelques minutes.`,impPdfErr:`Ce PDF n'a pas pu être lu. Faites une capture d'écran de chaque page et importez les images.`,impMax:`8 pages au plus : les suivantes ont été ignorées.`,
   impWarn:`Remarques de la transcription :`,scans:`Partition`,scanDel:`Retirer cette page`,scanUpErr:`Le morceau est enregistré, mais les images de la partition n'ont pas pu être gardées.`,
@@ -620,6 +621,7 @@ mqGt8:`8. Practising with the app`,mqGb8:`<ul><li><b>Explore:</b> find the tonic
 scl:`String length`,cmAt:c=>`(${c} cm from the nut)`,cmWr:(a,b)=>`On this string the right note is <b>${a} cm</b> from the nut; you were at ${b} cm.`,cmWr2:(a,b)=>`The right note is <b>${a} cm</b> from the nut, on the turquoise string; you were at ${b} cm.`,
 ivAsk:`Listen to the two notes: what is the step?`,iv2:`Semitone (½)`,iv3:`Three quarters (¾)`,iv4:`Tone (1)`,ivN2:`a semitone`,ivN3:`three quarters of a tone`,ivN4:`a whole tone`,ivNext:`Next pair`,ivOk:(a,b,n)=>`<span class="ok">Right:</span> ${a} → ${b}, ${n}.`,ivNo:(a,b,n)=>`<span class="no">No:</span> it was ${n} (${a} → ${b}). Touch an answer to hear it and compare.`,
 absGap:`Gap between notes`,
+micSens:`Mic sensitivity`,micS_n:`Normal`,micS_h:`High`,micS_t:`Very high`,micLev:`Level received by the mic: the bar must pass the mark for the note to be detected (turquoise when it is). If you have to force your voice, choose a higher sensitivity.`,
 instLink:`↓ Install the app (iPhone, Android)`,instHT:`Install the app (iPhone, Android)`,instHb:`<p>The app installs for free from the browser, without an app store, from the page <b>luth-maqams.github.io</b>. Once installed, it opens full screen with its icon and works offline.</p><p><b>iPhone and iPad (Safari)</b></p><ol><li>Open the page in Safari.</li><li>Tap <b>Share</b> (the square with an upward arrow), at the bottom of the screen on iPhone, at the top on iPad.</li><li>Scroll and tap <b>"Add to Home Screen"</b>, then <b>"Add"</b>.</li></ol><p><b>Android (Chrome)</b></p><ol><li>Open the page in Chrome.</li><li>Tap <b>"Install"</b> if Chrome offers it; otherwise tap the <b>⋮</b> menu at the top right, then <b>"Install app"</b> (or "Add to Home screen").</li><li>Confirm: the "Luth" icon appears on the home screen.</li></ol><p><b>Good to know</b></p><ul><li>Microphone: accept the permission the first time you turn it on. If you refused it: on iPhone, Settings, then Safari, then Microphone; on Android, Chrome's ⋮ menu, then Settings, Site settings, Microphone.</li><li>Updates: close the app and open it again. The version number is shown at the bottom of the page.</li><li>Your settings and scores stay on each device: they do not move from one phone to another.</li></ul>`,instAsk:`Install the app to open it like an app, even offline.`,instIos:`To install the app on iPhone: tap Share (square with an arrow), then "Add to Home Screen".`,instBtn:`Install`,instClose:`Close`,
   impRate:`Too many requests right now: try again in a few minutes.`,impPdfErr:`This PDF could not be read. Take a screenshot of each page and import the images.`,impMax:`8 pages at most: the rest were ignored.`,
   impWarn:`Transcription notes:`,scans:`Score`,scanDel:`Remove this page`,scanUpErr:`The piece is saved, but the score images could not be kept.`,
@@ -714,6 +716,7 @@ mqGt8:`8. التدرّب بالتطبيق`,mqGb8:`<ul><li><b>استكشاف:</b>
 scl:`طول الوتر`,cmAt:c=>`(${c} سم من الأنف)`,cmWr:(a,b)=>`على هذا الوتر النغمة الصحيحة على بعد <b>${a} سم</b> من الأنف؛ كنتَ على ${b} سم.`,cmWr2:(a,b)=>`النغمة الصحيحة على بعد <b>${a} سم</b> من الأنف، على الوتر الفيروزي؛ كنتَ على ${b} سم.`,
 ivAsk:`استمع إلى النغمتين: ما المسافة بينهما؟`,iv2:`نصف بُعد (½)`,iv3:`ثلاثة أرباع (¾)`,iv4:`بُعد (1)`,ivN2:`نصف بُعد`,ivN3:`ثلاثة أرباع البُعد`,ivN4:`بُعداً كاملاً`,ivNext:`الزوج التالي`,ivOk:(a,b,n)=>`<span class="ok">صحيح:</span> ${a} ← ${b}، ${n}.`,ivNo:(a,b,n)=>`<span class="no">لا:</span> كانت المسافة ${n} (${a} ← ${b}). المس إجابة لتسمعها وتقارن.`,
 absGap:`المهلة بين النغمات`,
+micSens:`حساسية الميكروفون`,micS_n:`عادية`,micS_h:`عالية`,micS_t:`عالية جداً`,micLev:`المستوى الذي يستقبله الميكروفون: يجب أن يتجاوز الشريط العلامة لتُكتشف النغمة (فيروزي عند اكتشافها). إن اضطررت إلى رفع صوتك فاختر حساسية أعلى.`,
 instLink:`↓ تثبيت التطبيق (iPhone، Android)`,instHT:`تثبيت التطبيق (iPhone، Android)`,instHb:`<p>يُثبَّت التطبيق مجانًا من المتصفح، دون متجر تطبيقات، انطلاقًا من الصفحة <b>luth-maqams.github.io</b>. بعد التثبيت يُفتح بملء الشاشة بأيقونته ويعمل دون اتصال.</p><p><b>iPhone وiPad (Safari)</b></p><ol><li>افتح الصفحة في Safari.</li><li>المس <b>«مشاركة»</b> (المربع ذو السهم المتجه إلى الأعلى)، أسفل الشاشة على iPhone وأعلاها على iPad.</li><li>مرّر والمس <b>«إضافة إلى الشاشة الرئيسية»</b>، ثم <b>«إضافة»</b>.</li></ol><p><b>Android (Chrome)</b></p><ol><li>افتح الصفحة في Chrome.</li><li>المس <b>«تثبيت»</b> إن اقترحه Chrome؛ وإلا فالمس القائمة <b>⋮</b> أعلى الشاشة، ثم <b>«تثبيت التطبيق»</b> (أو «إضافة إلى الشاشة الرئيسية»).</li><li>أكّد: تظهر أيقونة «Luth» على الشاشة الرئيسية.</li></ol><p><b>معلومات مفيدة</b></p><ul><li>الميكروفون: اقبل الإذن عند تشغيله أول مرة. إن رفضته: على iPhone، الإعدادات ثم Safari ثم الميكروفون؛ على Android، قائمة ⋮ في Chrome ثم الإعدادات ثم إعدادات المواقع ثم الميكروفون.</li><li>التحديث: أغلق التطبيق وافتحه من جديد. رقم الإصدار ظاهر أسفل الصفحة.</li><li>إعداداتك ونتائجك تبقى على كل جهاز: لا تنتقل من هاتف إلى آخر.</li></ul>`,instAsk:`ثبّت التطبيق لتفتحه كتطبيق، حتى دون اتصال.`,instIos:`لتثبيت التطبيق على iPhone: المس «مشاركة» (مربع بسهم)، ثم «إضافة إلى الشاشة الرئيسية».`,instBtn:`تثبيت`,instClose:`إغلاق`,
   impRate:`طلبات كثيرة الآن: أعد المحاولة بعد بضع دقائق.`,impPdfErr:`تعذّرت قراءة ملف PDF هذا. التقط صورة شاشة لكل صفحة واستورد الصور.`,impMax:`ثماني صفحات على الأكثر: أُهملت الباقية.`,
   impWarn:`ملاحظات النسخ:`,scans:`المدوّنة`,scanDel:`أزل هذه الصفحة`,scanUpErr:`حُفظت المقطوعة، لكن تعذّر حفظ صور المدوّنة.`,
@@ -817,9 +820,10 @@ function pluck(p,dt){
 function fOf(p){return(+S.aref||440)/2*2**((p-42)/24)}
 
 let mic=null;
-function yin(b,sr){
+const MICS={n:.008,h:.003,t:.0012},micGate=()=>MICS[S.micSens]||MICS.h;
+function yin(b,sr,g=.008){
  const N=b.length,W=N>>1;let e=0;for(let i=0;i<N;i++)e+=b[i]*b[i];
- if(Math.sqrt(e/N)<.008)return -1;
+ if(Math.sqrt(e/N)<g)return -1;
  const minT=Math.floor(sr/1100),maxT=Math.min(W-2,Math.floor(sr/50)),d=new Float32Array(maxT+2);
  for(let k=1;k<=maxT+1;k++){let s=0;for(let i=0;i<W;i++){const x=b[i]-b[i+k];s+=x*x}d[k]=s}
  let run=0;d[0]=1;for(let k=1;k<=maxT+1;k++){run+=d[k];d[k]=run?d[k]*k/run:1}
@@ -846,8 +850,9 @@ function micStop(){
 function tuneMsg(m){const e=$('tmic');if(e){e.textContent=m;e.style.display=m?'block':'none'}}
 function tick(){
  if(!mic)return;mic.an.getFloatTimeDomainData(mic.buf);
- const fr=yin(mic.buf,ac.sampleRate),now=performance.now();
+ const fr=yin(mic.buf,ac.sampleRate,micGate()),now=performance.now();
  let e2=0;for(let i=0;i<mic.buf.length;i++)e2+=mic.buf[i]*mic.buf[i];
+ const ML=$('mlev');if(ML){const db=20*Math.log10(Math.max(Math.sqrt(e2/mic.buf.length),1e-6));ML.style.width=Math.max(0,Math.min(100,(db+60)*5/3)).toFixed(1)+'%';ML.className=fr>0?'on':''}
  if(dict&&S.tab==='pieces')dictate(fr,Math.sqrt(e2/mic.buf.length),now);
  if(fr>0&&now>=vMute){mic.hist.push(fr);if(mic.hist.length>5)mic.hist.shift();mic.last=now}
  else if(now-mic.last>700)mic.hist=[];
@@ -1025,12 +1030,13 @@ function renderTune(P){
    <g id="needle" style="transform-origin:150px 150px"><line x1="150" y1="150" x2="150" y2="44"/><circle cx="150" cy="150" r="9" fill="#d8c7ae"/></g>
   </svg>${ringSVG(vQs(),vMem())}
   <div aria-live="polite">
-   <div class="big" id="tnote">${S.tmode==='voice'&&S.vmode!=='auto'?esc(vName(spell(vP()))):'—'}</div><div id="tcents"></div><div id="tmsg">${mic?t(S.tmode==='voice'?'vSing':'play'):''}</div><div id="tfreq"></div>${S.tmode==='voice'?'<div id="thold" class="note"></div>':''}
+   <div class="big" id="tnote">${S.tmode==='voice'&&S.vmode!=='auto'?esc(vName(spell(vP()))):'—'}</div><div id="tcents"></div><div id="tmsg">${mic?t(S.tmode==='voice'?'vSing':'play'):''}</div><div id="tfreq"></div>${mic?`<div class="mlev" title="${esc(t('micLev'))}"><i id="mlev"></i><b style="left:${((20*Math.log10(micGate())+60)*5/3).toFixed(1)}%"></b></div>`:''}${S.tmode==='voice'?'<div id="thold" class="note"></div>':''}
   </div>
  </div>
  <div class="row" style="flex-basis:100%">
   <button class="act" id="micb">${mic?`<span class="live"></span>${t('micOff')}`:t('micOn')}</button>
   ${['str','maq','voice'].map(m=>`<button class="pick" data-tm="${m}" aria-pressed="${S.tmode===m}">${t('tm_'+m)}</button>`).join('')}
+  <label class="opts">${t('micSens')} <select id="micsens">${['n','h','t'].map(k=>`<option value="${k}"${(MICS[S.micSens]?S.micSens:'h')===k?' selected':''}>${t('micS_'+k)}</option>`).join('')}</select></label>
   <label class="opts">${t('aref')} <select id="aref">${ar.map(v=>`<option value="${v}"${+S.aref===v?' selected':''}>${v} Hz</option>`).join('')}</select></label>
  </div>
  <div class="row" style="flex-basis:100%">
@@ -1064,6 +1070,7 @@ function renderTune(P){
  $('micb').onclick=()=>{if(mic){micStop();exStop();renderPanel()}else micStart()};
  if($('refb'))$('refb').onclick=()=>{const s=+S.tuneS<0?0:+S.tuneS;pluck(strs[s]);flash(strs[s])};
  $('aref').onchange=e=>{S.aref=e.target.value;save();vtRetune()};
+ $('micsens').onchange=e=>{S.micSens=e.target.value;save();renderPanel()};
  if(S.tmode==='voice'){
   const re=()=>{vHold={t0:0,best:0,p:null};vSmooth(vS,null);renderPanel();drawNeck()};
   P.querySelectorAll('[data-vm]').forEach(b=>b.onclick=()=>{exStop();vtStop();S.vcont=false;S.vmode=b.dataset.vm;vA={p:null};save();re()});
@@ -1235,7 +1242,7 @@ function dictUpd(){S.draft.text=dictText();const ta=$('ed-text');if(ta)ta.value=
 function dictNote(n,at){if(dict.cur)dict.notes.push({...dict.cur,ms:at-dict.cur.start});dict.cur={...n,start:at,last:at};flash(n.p);dictUpd()}
 function dictate(fr,rms,now){
  if(!dict)return;
- const onset=rms>Math.max(.02,dict.prevRms*1.8);dict.prevRms=rms;
+ const onset=rms>Math.max(2.5*micGate(),dict.prevRms*1.8);dict.prevRms=rms;
  if(fr<=0){dict.cand=null;return}
  const n=snapTo(24*Math.log2(fr/fOf(0)),S.draft.maqam,S.draft.snap);
  if(dict.cur&&n.p===dict.cur.p){if(onset&&now-dict.cur.start>180)dictNote(n,now);dict.cur.last=now;dict.cand=null;return}
@@ -1762,7 +1769,7 @@ function scoreIt(ok){
  if(q.t==='abs'){const s=S.stats[q.pc]||(S.stats[q.pc]={n:0,ok:0});s.n++;if(ok)s.ok++}
  save();
 }
-function save(){try{localStorage.setItem('luth-maqams-v1',JSON.stringify({stats:S.stats,prog:S.prog,lang:S.lang,nm:S.nm,tun:S.tun,scl:S.scl,absLv:S.absLv,absOct:S.absOct,absLoop:S.absLoop,absGap:S.absGap,absFree:S.absFree,frLoop:S.frLoop,frWith:S.frWith,rhyC:S.rhyC,iqa:S.iqa,iqBpm:S.iqBpm,iqMode:S.iqMode,aref:S.aref,tmode:S.tmode,vl:S.vl,va:S.va,vany:S.vany,vmode:S.vmode,vmaq:S.vmaq,vsnap:S.vsnap,vseq:S.vseq,vloop:S.vloop,tchr:S.tchr,vding:S.vding,sgTxt:S.sgTxt,sgMode:S.sgMode,sgNotes:S.sgNotes,sgBpm:S.sgBpm,sgAmp:S.sgAmp,sgOct:S.sgOct,sgTol:S.sgTol,sgAny:S.sgAny,sgGuide:S.sgGuide}))}catch(e){}}
+function save(){try{localStorage.setItem('luth-maqams-v1',JSON.stringify({stats:S.stats,prog:S.prog,lang:S.lang,nm:S.nm,tun:S.tun,scl:S.scl,absLv:S.absLv,absOct:S.absOct,absLoop:S.absLoop,absGap:S.absGap,absFree:S.absFree,frLoop:S.frLoop,frWith:S.frWith,rhyC:S.rhyC,iqa:S.iqa,iqBpm:S.iqBpm,iqMode:S.iqMode,aref:S.aref,micSens:S.micSens,tmode:S.tmode,vl:S.vl,va:S.va,vany:S.vany,vmode:S.vmode,vmaq:S.vmaq,vsnap:S.vsnap,vseq:S.vseq,vloop:S.vloop,tchr:S.tchr,vding:S.vding,sgTxt:S.sgTxt,sgMode:S.sgMode,sgNotes:S.sgNotes,sgBpm:S.sgBpm,sgAmp:S.sgAmp,sgOct:S.sgOct,sgTol:S.sgTol,sgAny:S.sgAny,sgGuide:S.sgGuide}))}catch(e){}}
 function load(){try{return JSON.parse(localStorage.getItem('luth-maqams-v1')||'{}')||{}}catch(e){return{}}}
 
 const svg=$('neck');
@@ -2405,7 +2412,7 @@ addEventListener('pointerdown',()=>actx(),{once:true,capture:true});
 function start(d){
  const ls=load();
  if(!ls.lang){const nl=String(navigator.language||'').slice(0,2).toLowerCase();if(nl==='ar'||nl==='en'){ls.lang=nl;if(nl==='en')ls.nm='en'}}
- S=Object.assign({tab:'explore',kind:'maq',id:'rast',ton:'0',tun:'csol',scl:'60',nm:'fr',lang:'fr',qt:false,q:null,absLv:'1',absOct:'var',absLoop:false,absGap:'1',absFree:'one',frLoop:false,frWith:true,rhyC:'D..T..T.',iqa:'maqsum',iqBpm:'100',iqMode:'play',stats:{},prog:{},les:0,tuneS:'-1',aref:'440',tmode:'str',tchr:false,vl:12,va:0,vany:true,vcont:false,vmode:'man',vmaq:'rast',vsnap:'chr',vseq:'up',vloop:false,vding:true,sgTxt:'Le so-leil se lè-ve sur la *mer. Où vas-tu ce *soir ?',sgMode:'rule',sgNotes:[],sgBpm:'150',sgAmp:'2',sgOct:'0',sgTol:'30',sgAny:true,sgGuide:true,pc:'1',bpm:'80',loop:false,edit:null,draft:null},ls,d||{});
+ S=Object.assign({tab:'explore',kind:'maq',id:'rast',ton:'0',tun:'csol',scl:'60',nm:'fr',lang:'fr',qt:false,q:null,absLv:'1',absOct:'var',absLoop:false,absGap:'1',absFree:'one',frLoop:false,frWith:true,rhyC:'D..T..T.',iqa:'maqsum',iqBpm:'100',iqMode:'play',stats:{},prog:{},les:0,tuneS:'-1',aref:'440',micSens:'h',tmode:'str',tchr:false,vl:12,va:0,vany:true,vcont:false,vmode:'man',vmaq:'rast',vsnap:'chr',vseq:'up',vloop:false,vding:true,sgTxt:'Le so-leil se lè-ve sur la *mer. Où vas-tu ce *soir ?',sgMode:'rule',sgNotes:[],sgBpm:'150',sgAmp:'2',sgOct:'0',sgTol:'30',sgAny:true,sgGuide:true,pc:'1',bpm:'80',loop:false,edit:null,draft:null},ls,d||{});
  if(S.tmode==='chr'){S.tmode='maq';S.tchr=true}
  if(S.edit&&!S.draft)S.edit=null;
  if(!d||d.les==null){const i=LES.findIndex((_,i)=>!S.prog[i]);S.les=i<0?0:i}
