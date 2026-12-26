@@ -322,7 +322,7 @@ footer{font-size:14px;color:var(--mute);padding-bottom:40px}
   <div class="guide mqg" id="mqGuide"></div>
  </div>
 </section>
-<footer class="band"><div class="wrap"><div class="guide inhelp" id="instHelp"></div></div><div class="wrap" data-t="foot"></div><div class="wrap ver">v1.13.0</div></footer>
+<footer class="band"><div class="wrap"><div class="guide inhelp" id="instHelp"></div></div><div class="wrap" data-t="foot"></div><div class="wrap ver">v1.14.0</div></footer>
 <div class="fz b" aria-hidden="true"></div>
 
 <script>
@@ -775,6 +775,8 @@ function trMaq(m,k,top){
  return{...m,kind:'maq',tl,tp,tr:+k,k0};
 }
 const trOk=(m,k)=>{const top=Math.max(...TUN[S.tun])+14;return notes(trMaq(m,k,top)).every(n=>ACC[n.a]!==undefined&&posFor(n.p)>=0)};
+const tonOpts=(m,v)=>NM[S.nm].map((x,i)=>m&&!trOk(m,i)?'':`<option value="${i}"${+v===i?' selected':''}>${x}${m&&i===m.tl%7?' '+t('tonTrad'):''}</option>`).join('');
+function vSnapSc(){const m=MAQ.find(x=>x.id===S.vsnap)||MAQ[0];return trMaq(m,S.vtonId===m.id&&S.vton!=null&&S.vton!==''&&trOk(m,S.vton)?S.vton:null,Math.max(...TUN[S.tun])+14)}
 function cur(){
  if(S.kind==='maq'){const m=MAQ.find(x=>x.id===S.id)||MAQ[0],r=trMaq(m,S.mtonId===m.id&&S.mton!=null&&S.mton!==''&&trOk(m,S.mton)?S.mton:null,Math.max(...TUN[S.tun])+14);if(r.tr!=null)r.title=scName(m)+' '+t('on')+' '+NM[S.nm][r.tr];return r}
  const m=MOD.find(x=>x.id===S.id)||MOD[0],k=+S.ton;
@@ -937,7 +939,7 @@ const vNeckP=()=>ex&&ex.seq[ex.i]?ex.seq[ex.i].p:S.vmode==='auto'?vA.p:vP();
 function vAuto(x){
  const q=x/50,cand=[];
  if((S.vsnap||'chr')==='chr'){for(let p=2*Math.floor(q/2)-2;p<=2*Math.ceil(q/2)+2;p+=2)if(p>=0)cand.push(spell(p))}
- else{const sc=mq(S.vsnap),pcs={};[...notes(sc),...notes(sc,true)].forEach(n=>{const pc=((n.p%24)+24)%24;if(!(pc in pcs))pcs[pc]={l:n.li%7,a:n.a}});
+ else{const sc=vSnapSc(),pcs={};[...notes(sc),...notes(sc,true)].forEach(n=>{const pc=((n.p%24)+24)%24;if(!(pc in pcs))pcs[pc]={l:n.li%7,a:n.a}});
   for(let p=Math.floor(q)-14;p<=Math.ceil(q)+14;p++){const pc=((p%24)+24)%24;if(p>=0&&pc in pcs){const k=pcs[pc];cand.push({p,li:k.l+7*Math.floor((p-k.a)/24),a:k.a})}}}
  let b=null;for(const c of cand)if(!b||Math.abs(c.p*50-x)<Math.abs(b.p*50-x))b=c;
  if(!b)return vA.p!=null?vA:null;
@@ -951,7 +953,7 @@ function exNotes(){
 }
 function vMaq(){
  if(S.tmode!=='voice'){if(S.tmode==='maq'&&S.tchr)return null;const sc=cur();return{sc,up:notes(sc),all:[...notes(sc),...notes(sc,true)]}}
- if(S.vmode==='auto'){if((S.vsnap||'chr')==='chr')return null;const sc=mq(S.vsnap);return{sc,up:notes(sc),all:[...notes(sc),...notes(sc,true)]}}
+ if(S.vmode==='auto'){if((S.vsnap||'chr')==='chr')return null;const sc=vSnapSc();return{sc,up:notes(sc),all:[...notes(sc),...notes(sc,true)]}}
  if(S.vmode==='ex'){const e=exNotes();return{sc:vSc(),up:e.up,all:[...e.up,...e.dn]}}
  return null;
 }
@@ -1054,7 +1056,7 @@ function renderTune(P){
   ${strs.map((p,i)=>{const n=spell(p);return`<button class="pick" data-ts="${i}" aria-pressed="${+S.tuneS===i}">${esc(nm(n.li,n.a,true))}</button>`}).join('')}
   <button class="act alt" id="refb">${t('refTone')}</button>`:''}
   ${S.tmode==='voice'?`<div class="row" style="flex-basis:100%">${['man','auto','ex'].map(m=>`<button class="pick" data-vm="${m}" aria-pressed="${S.vmode===m}">${t('vm_'+m)}</button>`).join('')}<label class="opts"><input type="checkbox" id="vding"${S.vding!==false?' checked':''}> ${t('vDing')}</label></div>`:''}
-  ${S.tmode==='voice'&&S.vmode==='auto'?`<label class="opts">${t('vSnap')} <select id="vsnap"><option value="chr"${S.vsnap==='chr'?' selected':''}>${t('vChr')}</option>${MAQ.map(m=>`<option value="${m.id}"${S.vsnap===m.id?' selected':''}>${mqOpt(m)}</option>`).join('')}</select></label>`:''}
+  ${S.tmode==='voice'&&S.vmode==='auto'?`<label class="opts">${t('vSnap')} <select id="vsnap"><option value="chr"${S.vsnap==='chr'?' selected':''}>${t('vChr')}</option>${MAQ.map(m=>`<option value="${m.id}"${S.vsnap===m.id?' selected':''}>${S.vsnap===m.id&&vSnapSc().tr!=null?esc(mqName(m)+' '+t('on')+' '+NM[S.nm][vSnapSc().tr]):mqOpt(m)}</option>`).join('')}</select></label>${(S.vsnap||'chr')!=='chr'?`<label class="opts">${t('ton')} <select id="vton">${tonOpts(MAQ.find(x=>x.id===S.vsnap)||MAQ[0],vSnapSc().tr??(MAQ.find(x=>x.id===S.vsnap)||MAQ[0]).tl%7)}</select></label>`:''}`:''}
   ${S.tmode==='voice'&&S.vmode!=='auto'?`<span class="lab">${t(S.vmode==='ex'?'vFrom':'vNote')}</span>
   <button class="pick" id="vprev" aria-label="${t('vPrev')}">◀</button>
   <select id="vlet" aria-label="${t('vNote')}">${[0,1,2,3,4,5,6].map(l=>`<option value="${l}"${(+S.vl%7+7)%7===l?' selected':''}>${esc(nm(l,0,false))}</option>`).join('')}</select>
@@ -1070,12 +1072,13 @@ function renderTune(P){
   <label class="opts"><input type="checkbox" id="vcont"${S.vcont?' checked':''}> ${t('vCont')}</label>
   <label class="opts"><input type="checkbox" id="vany"${S.vany?' checked':''}> ${t('vAny')}</label>
   <button class="act alt" id="vrand">${t('vRand')}</button>`}`:''}
-  ${S.tmode!=='voice'?`<label class="opts">${t(S.tmode==='maq'?'tAim':'tRing')} <select id="tmaq">${S.tmode==='maq'?`<option value="chr"${S.tchr?' selected':''}>${t('tChr')}</option>`:''}<optgroup label="${esc(t('lab_maq'))}">${MAQ.map(m=>`<option value="maq:${m.id}"${S.kind==='maq'&&S.id===m.id&&!(S.tmode==='maq'&&S.tchr)?' selected':''}>${mqOpt(m)}${S.kind==='maq'&&S.id===m.id&&cur().tr!=null?' '+t('on')+' '+NM[S.nm][cur().tr]:''}</option>`).join('')}</optgroup><optgroup label="${esc(t('lab_mod'))}">${MOD.map(m=>`<option value="mod:${m.id}"${S.kind==='mod'&&S.id===m.id&&!(S.tmode==='maq'&&S.tchr)?' selected':''}>${esc(scName(m))}</option>`).join('')}</optgroup></select></label>`:''}
+  ${S.tmode!=='voice'?`<label class="opts">${t(S.tmode==='maq'?'tAim':'tRing')} <select id="tmaq">${S.tmode==='maq'?`<option value="chr"${S.tchr?' selected':''}>${t('tChr')}</option>`:''}<optgroup label="${esc(t('lab_maq'))}">${MAQ.map(m=>`<option value="maq:${m.id}"${S.kind==='maq'&&S.id===m.id&&!(S.tmode==='maq'&&S.tchr)?' selected':''}>${S.kind==='maq'&&S.id===m.id&&cur().tr!=null?esc(mqName(m)+' '+t('on')+' '+NM[S.nm][cur().tr]):mqOpt(m)}</option>`).join('')}</optgroup><optgroup label="${esc(t('lab_mod'))}">${MOD.map(m=>`<option value="mod:${m.id}"${S.kind==='mod'&&S.id===m.id&&!(S.tmode==='maq'&&S.tchr)?' selected':''}>${esc(scName(m))}</option>`).join('')}</optgroup></select></label>${S.tmode==='maq'&&!S.tchr&&S.kind==='maq'?`<label class="opts">${t('ton')} <select id="tton">${tonOpts(MAQ.find(x=>x.id===S.id)||MAQ[0],cur().tr??(MAQ.find(x=>x.id===S.id)||MAQ[0]).tl%7)}</select></label>`:''}`:''}
  </div>
  <div id="tmic" role="status" style="display:none;flex-basis:100%;background:#5a2a1c;color:#ffe6dc;border-radius:12px;padding:10px 16px;font-size:15px"></div>
  <p class="note" style="flex-basis:100%">${t(S.tmode==='str'?'tuneTip':S.tmode==='voice'&&S.vmode!=='man'?'tip_v'+S.vmode:'tip_'+S.tmode)}</p>`;
  P.querySelectorAll('[data-tm]').forEach(b=>b.onclick=()=>{S.tmode=b.dataset.tm;if(S.tmode!=='voice'){exStop();vtStop();S.vcont=false}save();renderPanel();drawNeck()});
  if($('tmaq'))$('tmaq').onchange=e=>{const v=e.target.value;S.tchr=v==='chr';if(!S.tchr){const[k,id]=v.split(':');S.kind=k;S.id=id}render()};
+ if($('tton'))$('tton').onchange=e=>{S.mton=e.target.value;S.mtonId=S.id;render()};
  if(S.tmode!=='voice')ringUpd(null,S.tmode==='str'&&+S.tuneS>=0?strs[+S.tuneS]:null);
  $('micb').onclick=()=>{if(mic){micStop();exStop();renderPanel()}else micStart()};
  if($('refb'))$('refb').onclick=()=>{const s=+S.tuneS<0?0:+S.tuneS;pluck(strs[s]);flash(strs[s])};
@@ -1086,6 +1089,7 @@ function renderTune(P){
   P.querySelectorAll('[data-vm]').forEach(b=>b.onclick=()=>{exStop();vtStop();S.vcont=false;S.vmode=b.dataset.vm;vA={p:null};save();re()});
   $('vding').onchange=e=>{S.vding=e.target.checked;save();if(S.vding)vDing(vP())};
   if($('vsnap'))$('vsnap').onchange=e=>{S.vsnap=e.target.value;vA={p:null};save();re()};
+  if($('vton'))$('vton').onchange=e=>{S.vton=e.target.value;S.vtonId=S.vsnap;vA={p:null};re()};
   if(S.vmode==='auto'){ringUpd(null,null);return}
   const fromSel=()=>{S.vl=+$('vlet').value+7*(+$('voct').value-2);S.va=+$('vacc').value;if(vP()!==LQ[(+S.vl%7)]+24*Math.floor(+S.vl/7)+S.va)vSet(vP());save();vtRetune();re()};
   ['vlet','vacc','voct'].forEach(id=>$(id).onchange=()=>{exStop();fromSel()});
@@ -1790,7 +1794,7 @@ function drawNeck(){
  const hw=x=>84+(x-nut)/(br-nut)*30;
  const Y=(s,x)=>cy-hw(x)*.84*(1-2*s/5);
  const strs=TUN[S.tun],vm=S.tab==='tune'&&S.tmode==='voice'?vMaq():null,sc=vm?vm.sc:view(),ns=vm?vm.up:sc?notes(sc):[],quiz=kind()==='note';
- const one=S.tab==='explore'&&!vm,EX=new Set(ns.map(n=>n.p)),pcs={};ns.forEach((n,i)=>{const pc=n.p%24;if(!(pc in pcs))pcs[pc]={l:n.li%7,a:n.a,i}});
+ const one=!quiz&&(S.tab==='explore'||S.tab==='tune'&&(S.tmode==='maq'||S.tmode==='voice'&&S.vmode==='auto')),EX=new Set(ns.map(n=>n.p)),pcs={};ns.forEach((n,i)=>{const pc=n.p%24;if(!(pc in pcs))pcs[pc]={l:n.li%7,a:n.a,i}});
  const bx=X(10)-14,fe=end+30,rx=W-80;
  let o=`<defs><linearGradient id="sb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8c891"/><stop offset="1" stop-color="#b8823f"/></linearGradient>
  <linearGradient id="fb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e1c13"/><stop offset=".5" stop-color="#1a0f0a"/><stop offset="1" stop-color="#0f0805"/></linearGradient></defs>`;
@@ -2400,7 +2404,7 @@ function render(){
  $('tun').innerHTML=Object.entries(TUN).map(([k,v])=>`<option value="${k}">${v.map(p=>{const n=spell(p);return NM[S.nm][n.li%7]}).join(' ')}</option>`).join('');
  $('absLv').innerHTML=[1,2,3].map(i=>`<option value="${i}">${t('lv'+i)}</option>`).join('');
  $('absOct').innerHTML=ABSOCT.map(v=>`<option value="${v}">${v==='var'?t('octVar'):`${v} (${esc(nm(7*(v-2),0,true))} – ${esc(nm(7*(v-2)+6,0,true))})`}</option>`).join('');
- {const m=S.kind==='maq'?MAQ.find(x=>x.id===S.id)||MAQ[0]:null,k0=m?m.tl%7:-1;$('ton').innerHTML=NM[S.nm].map((x,i)=>m&&!trOk(m,i)?'':`<option value="${i}">${x}${i===k0?' '+t('tonTrad'):''}</option>`).join('');$('ton').value=m?(cur().tr??k0):S.ton}
+ {const m=S.kind==='maq'?MAQ.find(x=>x.id===S.id)||MAQ[0]:null,k0=m?m.tl%7:-1;$('ton').innerHTML=tonOpts(m,m?(cur().tr??k0):S.ton);$('ton').value=m?(cur().tr??k0):S.ton}
  $('tun').value=S.tun;$('scl').value=S.scl;$('nm').value=S.nm;document.querySelectorAll('#langs [data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===S.lang)));$('qt').checked=!!S.qt;$('absLv').value=S.absLv;$('absOct').value=absOctV();
  const L=lesson();
  $('leslist').innerHTML=LES.map((l,i)=>`<button class="pick${S.prog[i]?' done':''}" data-les="${i}" aria-pressed="${S.les===i}">${i+1}${S.prog[i]?' ✓':''} · ${esc(l[S.lang][0])}</button>`).join('');
