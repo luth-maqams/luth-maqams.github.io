@@ -319,7 +319,7 @@ footer{font-size:14px;color:var(--mute);padding-bottom:40px}
   <div class="guide mqg" id="mqGuide"></div>
  </div>
 </section>
-<footer class="band"><div class="wrap"><div class="guide inhelp" id="instHelp"></div></div><div class="wrap" data-t="foot"></div><div class="wrap ver">v1.9.0</div></footer>
+<footer class="band"><div class="wrap"><div class="guide inhelp" id="instHelp"></div></div><div class="wrap" data-t="foot"></div><div class="wrap ver">v1.10.0</div></footer>
 
 <script>
 {
@@ -525,6 +525,7 @@ mqGt7:`7. Familles et modulations`,mqGb7:`<p>Une <b>famille</b> regroupe les maq
 mqGt8:`8. S'entraîner avec l'application`,mqGb8:`<ul><li><b>Explorer :</b> repérez la tonique et le ghammaz sur le manche, écoutez la montée puis la descente ;</li><li><b>Leçons et Trouver la note :</b> apprenez où tombent les notes de chaque jins, en particulier les quarts de ton ;</li><li><b>À l'oreille :</b> reconnaissez les maqams par leur couleur, d'abord ceux qui ne diffèrent que d'une note ;</li><li><b>Justesse, mode Voix :</b> chantez et tenez la tonique puis le ghammaz : une oreille qui chante juste ces deux notes entend tout le maqam ;</li><li><b>Quarts de ton :</b> leur hauteur exacte varie selon le maqam et la région ; servez-vous de l'application comme repère, et des enregistrements comme référence.</li></ul>`,
 scl:`Longueur de corde`,cmAt:c=>`(${c} cm du sillet)`,cmWr:(a,b)=>`Sur cette corde, la bonne note est à <b>${a} cm</b> du sillet ; vous étiez à ${b} cm.`,cmWr2:(a,b)=>`La bonne note est à <b>${a} cm</b> du sillet, sur la corde en turquoise ; vous étiez à ${b} cm.`,
 ivAsk:`Écoutez les deux notes : quel est l'écart ?`,iv2:`Demi-ton (½)`,iv3:`Trois quarts (¾)`,iv4:`Ton (1)`,ivN2:`un demi-ton`,ivN3:`trois quarts de ton`,ivN4:`un ton`,ivNext:`Paire suivante`,ivOk:(a,b,n)=>`<span class="ok">Exact :</span> ${a} → ${b}, ${n}.`,ivNo:(a,b,n)=>`<span class="no">Non :</span> c'était ${n} (${a} → ${b}). Touchez une réponse pour l'écouter et comparer.`,
+absGap:`Écart entre les notes`,
 instLink:`↓ Installer l'application (iPhone, Android)`,instHT:`Installer l'application (iPhone, Android)`,instHb:`<p>L'application s'installe gratuitement depuis le navigateur, sans passer par une boutique, à partir de la page <b>luth-maqams.github.io</b>. Une fois installée, elle s'ouvre en plein écran avec son icône et fonctionne hors connexion.</p><p><b>iPhone et iPad (Safari)</b></p><ol><li>Ouvrez la page dans Safari.</li><li>Touchez <b>Partager</b> (le carré avec une flèche vers le haut), en bas de l'écran sur iPhone, en haut sur iPad.</li><li>Faites défiler et touchez <b>« Sur l'écran d'accueil »</b>, puis <b>« Ajouter »</b>.</li></ol><p><b>Android (Chrome)</b></p><ol><li>Ouvrez la page dans Chrome.</li><li>Touchez <b>« Installer »</b> si Chrome le propose ; sinon, touchez le menu <b>⋮</b> en haut à droite, puis <b>« Installer l'application »</b> (ou « Ajouter à l'écran d'accueil »).</li><li>Confirmez : l'icône « Luth » apparaît sur l'écran d'accueil.</li></ol><p><b>Bon à savoir</b></p><ul><li>Micro : acceptez l'autorisation la première fois que vous l'allumez. Si vous l'avez refusée : sur iPhone, Réglages, puis Safari, puis Micro ; sur Android, menu ⋮ de Chrome, puis Paramètres, Paramètres des sites, Micro.</li><li>Mise à jour : fermez l'application et rouvrez-la. Le numéro de version est affiché en bas de page.</li><li>Vos réglages et vos scores restent sur chaque appareil : ils ne passent pas d'un téléphone à l'autre.</li></ul>`,instAsk:`Installez l'application pour l'ouvrir comme une app, même hors connexion.`,instIos:`Pour installer l'application sur l'iPhone : touchez Partager (carré avec une flèche), puis « Sur l'écran d'accueil ».`,instBtn:`Installer`,instClose:`Fermer`,
   impRate:`Trop de demandes pour le moment : réessayez dans quelques minutes.`,impPdfErr:`Ce PDF n'a pas pu être lu. Faites une capture d'écran de chaque page et importez les images.`,impMax:`8 pages au plus : les suivantes ont été ignorées.`,
   impWarn:`Remarques de la transcription :`,scans:`Partition`,scanDel:`Retirer cette page`,scanUpErr:`Le morceau est enregistré, mais les images de la partition n'ont pas pu être gardées.`,
@@ -618,6 +619,7 @@ mqGt7:`7. Families and modulations`,mqGb7:`<p>A <b>family</b> groups the maqams 
 mqGt8:`8. Practising with the app`,mqGb8:`<ul><li><b>Explore:</b> find the tonic and the ghammaz on the neck, listen to the ascent then the descent;</li><li><b>Lessons and Find the note:</b> learn where each jins's notes fall, especially the quarter tones;</li><li><b>By ear:</b> recognise maqams by their colour, starting with those that differ by a single note;</li><li><b>Pitch, Voice mode:</b> sing and hold the tonic then the ghammaz: an ear that sings these two notes in tune hears the whole maqam;</li><li><b>Quarter tones:</b> their exact pitch varies with the maqam and the region; use the app as a guide and recordings as the reference.</li></ul>`,
 scl:`String length`,cmAt:c=>`(${c} cm from the nut)`,cmWr:(a,b)=>`On this string the right note is <b>${a} cm</b> from the nut; you were at ${b} cm.`,cmWr2:(a,b)=>`The right note is <b>${a} cm</b> from the nut, on the turquoise string; you were at ${b} cm.`,
 ivAsk:`Listen to the two notes: what is the step?`,iv2:`Semitone (½)`,iv3:`Three quarters (¾)`,iv4:`Tone (1)`,ivN2:`a semitone`,ivN3:`three quarters of a tone`,ivN4:`a whole tone`,ivNext:`Next pair`,ivOk:(a,b,n)=>`<span class="ok">Right:</span> ${a} → ${b}, ${n}.`,ivNo:(a,b,n)=>`<span class="no">No:</span> it was ${n} (${a} → ${b}). Touch an answer to hear it and compare.`,
+absGap:`Gap between notes`,
 instLink:`↓ Install the app (iPhone, Android)`,instHT:`Install the app (iPhone, Android)`,instHb:`<p>The app installs for free from the browser, without an app store, from the page <b>luth-maqams.github.io</b>. Once installed, it opens full screen with its icon and works offline.</p><p><b>iPhone and iPad (Safari)</b></p><ol><li>Open the page in Safari.</li><li>Tap <b>Share</b> (the square with an upward arrow), at the bottom of the screen on iPhone, at the top on iPad.</li><li>Scroll and tap <b>"Add to Home Screen"</b>, then <b>"Add"</b>.</li></ol><p><b>Android (Chrome)</b></p><ol><li>Open the page in Chrome.</li><li>Tap <b>"Install"</b> if Chrome offers it; otherwise tap the <b>⋮</b> menu at the top right, then <b>"Install app"</b> (or "Add to Home screen").</li><li>Confirm: the "Luth" icon appears on the home screen.</li></ol><p><b>Good to know</b></p><ul><li>Microphone: accept the permission the first time you turn it on. If you refused it: on iPhone, Settings, then Safari, then Microphone; on Android, Chrome's ⋮ menu, then Settings, Site settings, Microphone.</li><li>Updates: close the app and open it again. The version number is shown at the bottom of the page.</li><li>Your settings and scores stay on each device: they do not move from one phone to another.</li></ul>`,instAsk:`Install the app to open it like an app, even offline.`,instIos:`To install the app on iPhone: tap Share (square with an arrow), then "Add to Home Screen".`,instBtn:`Install`,instClose:`Close`,
   impRate:`Too many requests right now: try again in a few minutes.`,impPdfErr:`This PDF could not be read. Take a screenshot of each page and import the images.`,impMax:`8 pages at most: the rest were ignored.`,
   impWarn:`Transcription notes:`,scans:`Score`,scanDel:`Remove this page`,scanUpErr:`The piece is saved, but the score images could not be kept.`,
@@ -711,6 +713,7 @@ mqGt7:`7. العائلات والتحويلات`,mqGb7:`<p><b>العائلة</b>
 mqGt8:`8. التدرّب بالتطبيق`,mqGb8:`<ul><li><b>استكشاف:</b> حدّد القرار والغماز على الزند، واستمع إلى الصعود ثم الهبوط؛</li><li><b>دروس و«ابحث عن النغمة»:</b> تعلّم مواضع نغمات كل جنس، وخاصة أرباع الأصوات؛</li><li><b>بالأذن:</b> تعرّف على المقامات بلونها، مبتدئاً بتلك التي لا تختلف إلا في نغمة واحدة؛</li><li><b>ضبط النغمة، وضع الصوت:</b> غنِّ القرار ثم الغماز وامددهما: الأذن التي تغني هاتين النغمتين بدقة تسمع المقام كله؛</li><li><b>أرباع الأصوات:</b> يختلف ارتفاعها الدقيق بحسب المقام والمنطقة؛ استعمل التطبيق دليلاً والتسجيلات مرجعاً.</li></ul>`,
 scl:`طول الوتر`,cmAt:c=>`(${c} سم من الأنف)`,cmWr:(a,b)=>`على هذا الوتر النغمة الصحيحة على بعد <b>${a} سم</b> من الأنف؛ كنتَ على ${b} سم.`,cmWr2:(a,b)=>`النغمة الصحيحة على بعد <b>${a} سم</b> من الأنف، على الوتر الفيروزي؛ كنتَ على ${b} سم.`,
 ivAsk:`استمع إلى النغمتين: ما المسافة بينهما؟`,iv2:`نصف بُعد (½)`,iv3:`ثلاثة أرباع (¾)`,iv4:`بُعد (1)`,ivN2:`نصف بُعد`,ivN3:`ثلاثة أرباع البُعد`,ivN4:`بُعداً كاملاً`,ivNext:`الزوج التالي`,ivOk:(a,b,n)=>`<span class="ok">صحيح:</span> ${a} ← ${b}، ${n}.`,ivNo:(a,b,n)=>`<span class="no">لا:</span> كانت المسافة ${n} (${a} ← ${b}). المس إجابة لتسمعها وتقارن.`,
+absGap:`المهلة بين النغمات`,
 instLink:`↓ تثبيت التطبيق (iPhone، Android)`,instHT:`تثبيت التطبيق (iPhone، Android)`,instHb:`<p>يُثبَّت التطبيق مجانًا من المتصفح، دون متجر تطبيقات، انطلاقًا من الصفحة <b>luth-maqams.github.io</b>. بعد التثبيت يُفتح بملء الشاشة بأيقونته ويعمل دون اتصال.</p><p><b>iPhone وiPad (Safari)</b></p><ol><li>افتح الصفحة في Safari.</li><li>المس <b>«مشاركة»</b> (المربع ذو السهم المتجه إلى الأعلى)، أسفل الشاشة على iPhone وأعلاها على iPad.</li><li>مرّر والمس <b>«إضافة إلى الشاشة الرئيسية»</b>، ثم <b>«إضافة»</b>.</li></ol><p><b>Android (Chrome)</b></p><ol><li>افتح الصفحة في Chrome.</li><li>المس <b>«تثبيت»</b> إن اقترحه Chrome؛ وإلا فالمس القائمة <b>⋮</b> أعلى الشاشة، ثم <b>«تثبيت التطبيق»</b> (أو «إضافة إلى الشاشة الرئيسية»).</li><li>أكّد: تظهر أيقونة «Luth» على الشاشة الرئيسية.</li></ol><p><b>معلومات مفيدة</b></p><ul><li>الميكروفون: اقبل الإذن عند تشغيله أول مرة. إن رفضته: على iPhone، الإعدادات ثم Safari ثم الميكروفون؛ على Android، قائمة ⋮ في Chrome ثم الإعدادات ثم إعدادات المواقع ثم الميكروفون.</li><li>التحديث: أغلق التطبيق وافتحه من جديد. رقم الإصدار ظاهر أسفل الصفحة.</li><li>إعداداتك ونتائجك تبقى على كل جهاز: لا تنتقل من هاتف إلى آخر.</li></ul>`,instAsk:`ثبّت التطبيق لتفتحه كتطبيق، حتى دون اتصال.`,instIos:`لتثبيت التطبيق على iPhone: المس «مشاركة» (مربع بسهم)، ثم «إضافة إلى الشاشة الرئيسية».`,instBtn:`تثبيت`,instClose:`إغلاق`,
   impRate:`طلبات كثيرة الآن: أعد المحاولة بعد بضع دقائق.`,impPdfErr:`تعذّرت قراءة ملف PDF هذا. التقط صورة شاشة لكل صفحة واستورد الصور.`,impMax:`ثماني صفحات على الأكثر: أُهملت الباقية.`,
   impWarn:`ملاحظات النسخ:`,scans:`المدوّنة`,scanDel:`أزل هذه الصفحة`,scanUpErr:`حُفظت المقطوعة، لكن تعذّر حفظ صور المدوّنة.`,
@@ -1759,7 +1762,7 @@ function scoreIt(ok){
  if(q.t==='abs'){const s=S.stats[q.pc]||(S.stats[q.pc]={n:0,ok:0});s.n++;if(ok)s.ok++}
  save();
 }
-function save(){try{localStorage.setItem('luth-maqams-v1',JSON.stringify({stats:S.stats,prog:S.prog,lang:S.lang,nm:S.nm,tun:S.tun,scl:S.scl,absLv:S.absLv,absOct:S.absOct,absLoop:S.absLoop,absFree:S.absFree,frLoop:S.frLoop,frWith:S.frWith,rhyC:S.rhyC,iqa:S.iqa,iqBpm:S.iqBpm,iqMode:S.iqMode,aref:S.aref,tmode:S.tmode,vl:S.vl,va:S.va,vany:S.vany,vmode:S.vmode,vmaq:S.vmaq,vsnap:S.vsnap,vseq:S.vseq,vloop:S.vloop,tchr:S.tchr,vding:S.vding,sgTxt:S.sgTxt,sgMode:S.sgMode,sgNotes:S.sgNotes,sgBpm:S.sgBpm,sgAmp:S.sgAmp,sgOct:S.sgOct,sgTol:S.sgTol,sgAny:S.sgAny,sgGuide:S.sgGuide}))}catch(e){}}
+function save(){try{localStorage.setItem('luth-maqams-v1',JSON.stringify({stats:S.stats,prog:S.prog,lang:S.lang,nm:S.nm,tun:S.tun,scl:S.scl,absLv:S.absLv,absOct:S.absOct,absLoop:S.absLoop,absGap:S.absGap,absFree:S.absFree,frLoop:S.frLoop,frWith:S.frWith,rhyC:S.rhyC,iqa:S.iqa,iqBpm:S.iqBpm,iqMode:S.iqMode,aref:S.aref,tmode:S.tmode,vl:S.vl,va:S.va,vany:S.vany,vmode:S.vmode,vmaq:S.vmaq,vsnap:S.vsnap,vseq:S.vseq,vloop:S.vloop,tchr:S.tchr,vding:S.vding,sgTxt:S.sgTxt,sgMode:S.sgMode,sgNotes:S.sgNotes,sgBpm:S.sgBpm,sgAmp:S.sgAmp,sgOct:S.sgOct,sgTol:S.sgTol,sgAny:S.sgAny,sgGuide:S.sgGuide}))}catch(e){}}
 function load(){try{return JSON.parse(localStorage.getItem('luth-maqams-v1')||'{}')||{}}catch(e){return{}}}
 
 const svg=$('neck');
@@ -2240,7 +2243,7 @@ function renderPanel(){
   h+=`<div class="ans">${(L?L.pool:[2,4]).map(iv=>{const c=q.st==='done'?(iv===q.target?' good':iv===q.ans?' bad':''):'';return`<button class="pick${c}" data-iv="${iv}">${t('iv'+iv)}</button>`}).join('')}</div>`;
   if(q.st==='done')h+=`<button class="act" id="next">${t('ivNext')}</button>`;
  }else{
-  h+=`<div class="q">${q.st==='ask'?t('absAsk'):q.msg}</div><button class="act" id="hear">${t('replay')}</button><label class="opts"><input type="checkbox" id="absLoop"${S.absLoop?' checked':''}> ${t('loop')}</label>`;
+  h+=`<div class="q">${q.st==='ask'?t('absAsk'):q.msg}</div><button class="act" id="hear">${t('replay')}</button><label class="opts"><input type="checkbox" id="absLoop"${S.absLoop?' checked':''}> ${t('loop')}</label><label class="opts">${t('absGap')} <select id="absGap" dir="ltr">${[.5,1,1.5,2,3].map(g=>`<option value="${g}"${absG()===g?' selected':''}>${dec(g,g%1?1:0)} s</option>`).join('')}</select></label>`;
   if(q.st==='done'&&q.ans!==q.pc)h+=`<button class="act alt" id="cmpb" aria-pressed="${!!q.cmp}">${q.cmp?t('cmpStop'):t('compare')}</button>`;
   h+=`<div class="ans">${q.pcs.map(pc=>{const c=q.st==='done'?(pc===q.pc?' good':pc===q.ans?' bad':''):'';return`<button class="pick${c}" data-pc="${pc}">${esc(pcName(pc))}</button>`}).join('')}</div>`;
   if(q.st==='done')h+=`<button class="act" id="next">${t('nextNote')}</button>`;
@@ -2253,6 +2256,7 @@ function renderPanel(){
  if(hear)hear.onclick=()=>{if(k==='ear'){const m=MAQ.find(x=>x.id===q.target);playSeq(notes({...m,kind:'maq'}).map(n=>n.p))}else if(k==='int')playSeq([q.p0,q.p0+q.target]);else pluck(q.target)};
  if($('next'))$('next').onclick=()=>{newQ();render();if(kind()==='abs')pluck(S.q.target);if(kind()==='int')playSeq([S.q.p0,S.q.p0+S.q.target])};
  if($('nles'))$('nles').onclick=()=>{S.les++;S.q=null;render()};
+ if($('absGap'))$('absGap').onchange=e=>{S.absGap=e.target.value;save();absLoopSync()};
  if($('absLoop'))$('absLoop').onchange=e=>{S.absLoop=e.target.checked;save();if(S.absLoop&&q.st==='ask')pluck(q.target);if(!S.absLoop&&q.cmp){q.cmp=false;render();return}absLoopSync()};
  absLoopSync();
  bindFree(P,q);
@@ -2282,10 +2286,10 @@ function frStart(q,mode,pc){
  const tick=()=>{
   if(!frL||S.q!==frL.q||kind()!=='abs'){frStop();return}
   const pcs=frL.mode==='one'?[frL.pc]:absSel.filter(x=>q.pcs.includes(x));if(!pcs.length){frStop();render();return}
-  const w=S.frWith!==false,d=w?1:0,seq=frL.mode==='seq';
+  const G=absG(),w=S.frWith!==false,d=w?G:0,seq=frL.mode==='seq';
   if(w)pluck(q.target);
-  [...pcs].sort((x,y)=>x-y).forEach((x,i)=>pluck(freeBase(q)+x,d+(seq?i*.6:0)));
-  frT=setTimeout(tick,(d+(seq?.6*(pcs.length-1):0)+1.6)*1000);
+  [...pcs].sort((x,y)=>x-y).forEach((x,i)=>pluck(freeBase(q)+x,d+(seq?i*.6*G:0)));
+  frT=setTimeout(tick,(d+(seq?.6*G*(pcs.length-1):0)+1+.6*G)*1000);
  };
  tick();
 }
@@ -2299,7 +2303,7 @@ function freeHTML(q){
   <div class="row"><label class="opts"><input type="checkbox" id="fr-loop"${S.frLoop?' checked':''}> ${t('loop')}</label><label class="opts"><input type="checkbox" id="fr-with"${S.frWith!==false?' checked':''}${S.frLoop?'':' disabled'}> ${t('frWith')}</label>${frL?`<button class="act alt" id="fr-stop">${t('frStop')}</button>`:''}</div>
   <p class="note">${t('frNote')}</p></div>`;
 }
-function freePlay(q,pcs,seq){const b=freeBase(q);[...pcs].sort((x,y)=>x-y).forEach((pc,i)=>pluck(b+pc,seq?i*.6:0))}
+function freePlay(q,pcs,seq){const b=freeBase(q),G=absG();[...pcs].sort((x,y)=>x-y).forEach((pc,i)=>pluck(b+pc,seq?i*.6*G:0))}
 function bindFree(P,q){
  P.querySelectorAll('[data-frm]').forEach(b=>b.onclick=()=>{S.absFree=b.dataset.frm;save();if(frStop())absLoopSync();render()});
  P.querySelectorAll('[data-fr]').forEach(b=>b.onclick=()=>{
@@ -2317,13 +2321,14 @@ function bindFree(P,q){
  if($('fr-stop'))$('fr-stop').onclick=()=>{frStop();absLoopSync();render()};
 }
 let absTimer=null;
-const absPair=q=>{pluck(q.target);pluck(q.target-q.pc+q.ans,1)};
+const absG=()=>{const g=+S.absGap;return g>=.5&&g<=3?g:1};
+const absPair=q=>{pluck(q.target);pluck(q.target-q.pc+q.ans,absG())};
 function absLoopSync(){
  clearInterval(absTimer);absTimer=null;
  const ok=()=>S.absLoop&&kind()==='abs'&&S.q&&S.q.t==='abs';
  const ask=()=>ok()&&!frL&&S.q.st==='ask',cmp=()=>ok()&&!frL&&S.q.st==='done'&&S.q.cmp&&S.q.ans!==S.q.pc;
- if(ask())absTimer=setInterval(()=>{if(ask())pluck(S.q.target);else{clearInterval(absTimer);absTimer=null}},2500);
- else if(cmp())absTimer=setInterval(()=>{if(cmp())absPair(S.q);else{clearInterval(absTimer);absTimer=null}},3200);
+ if(ask())absTimer=setInterval(()=>{if(ask())pluck(S.q.target);else{clearInterval(absTimer);absTimer=null}},(1.5+absG())*1000);
+ else if(cmp())absTimer=setInterval(()=>{if(cmp())absPair(S.q);else{clearInterval(absTimer);absTimer=null}},(2.2+2*absG())*1000);
 }
 function renderStats(){
  const box=$('absstats'),show=kind()==='abs';box.style.display=show?'block':'none';if(!show)return;
@@ -2400,7 +2405,7 @@ addEventListener('pointerdown',()=>actx(),{once:true,capture:true});
 function start(d){
  const ls=load();
  if(!ls.lang){const nl=String(navigator.language||'').slice(0,2).toLowerCase();if(nl==='ar'||nl==='en'){ls.lang=nl;if(nl==='en')ls.nm='en'}}
- S=Object.assign({tab:'explore',kind:'maq',id:'rast',ton:'0',tun:'csol',scl:'60',nm:'fr',lang:'fr',qt:false,q:null,absLv:'1',absOct:'var',absLoop:false,absFree:'one',frLoop:false,frWith:true,rhyC:'D..T..T.',iqa:'maqsum',iqBpm:'100',iqMode:'play',stats:{},prog:{},les:0,tuneS:'-1',aref:'440',tmode:'str',tchr:false,vl:12,va:0,vany:true,vcont:false,vmode:'man',vmaq:'rast',vsnap:'chr',vseq:'up',vloop:false,vding:true,sgTxt:'Le so-leil se lè-ve sur la *mer. Où vas-tu ce *soir ?',sgMode:'rule',sgNotes:[],sgBpm:'150',sgAmp:'2',sgOct:'0',sgTol:'30',sgAny:true,sgGuide:true,pc:'1',bpm:'80',loop:false,edit:null,draft:null},ls,d||{});
+ S=Object.assign({tab:'explore',kind:'maq',id:'rast',ton:'0',tun:'csol',scl:'60',nm:'fr',lang:'fr',qt:false,q:null,absLv:'1',absOct:'var',absLoop:false,absGap:'1',absFree:'one',frLoop:false,frWith:true,rhyC:'D..T..T.',iqa:'maqsum',iqBpm:'100',iqMode:'play',stats:{},prog:{},les:0,tuneS:'-1',aref:'440',tmode:'str',tchr:false,vl:12,va:0,vany:true,vcont:false,vmode:'man',vmaq:'rast',vsnap:'chr',vseq:'up',vloop:false,vding:true,sgTxt:'Le so-leil se lè-ve sur la *mer. Où vas-tu ce *soir ?',sgMode:'rule',sgNotes:[],sgBpm:'150',sgAmp:'2',sgOct:'0',sgTol:'30',sgAny:true,sgGuide:true,pc:'1',bpm:'80',loop:false,edit:null,draft:null},ls,d||{});
  if(S.tmode==='chr'){S.tmode='maq';S.tchr=true}
  if(S.edit&&!S.draft)S.edit=null;
  if(!d||d.les==null){const i=LES.findIndex((_,i)=>!S.prog[i]);S.les=i<0?0:i}
