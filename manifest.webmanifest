@@ -1,7 +1,7 @@
 {
   "name": "Luth et maqams",
   "short_name": "Luth",
-  "description": "Apprendre l'oud : manche, maqams arabes, modes occidentaux, oreille, accordeur, morceaux et rythmes.",
+  "description": "Apprendre l'oud et les maqams : chanter et jouer juste jusqu'au quart de ton, repérer les notes sur le manche, affûter son oreille musicale. Exercices, rythmes et morceaux.",
   "id": "./",
   "start_url": "./",
   "scope": "./",
