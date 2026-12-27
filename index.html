@@ -242,6 +242,7 @@ footer{font-size:14px;color:var(--mute);padding-bottom:40px}
    <div class="tabs" role="group" aria-label="Mode">
     <button id="tab-explore" data-tab="explore" data-t="tab_explore">Explorer</button>
     <button id="tab-abs" data-tab="abs" data-t="tab_abs">Oreille absolue</button>
+    <button id="tab-rel" data-tab="rel" data-t="tab_rel">Oreille relative</button>
     <button id="tab-tune" data-tab="tune" data-t="tab_tune">Justesse (cordes et voix)</button>
     <button id="tab-iqa" data-tab="iqa" data-t="tab_iqa">Rythmes</button>
     <button id="tab-lessons" data-tab="lessons" data-t="tab_les">Leçons</button>
@@ -277,6 +278,8 @@ footer{font-size:14px;color:var(--mute);padding-bottom:40px}
    </div>
    <p class="note" data-t="absNote"></p>
   </div>
+
+  <div id="relopt" class="tool"></div>
 
   <div class="scroll neckbox" dir="ltr"><svg id="neck" role="group" aria-label="Oud"></svg></div>
   <div id="panel"></div>
@@ -322,7 +325,7 @@ footer{font-size:14px;color:var(--mute);padding-bottom:40px}
   <div class="guide mqg" id="mqGuide"></div>
  </div>
 </section>
-<footer class="band"><div class="wrap"><div class="guide inhelp" id="instHelp"></div></div><div class="wrap" data-t="foot"></div><div class="wrap ver">v1.17.0</div></footer>
+<footer class="band"><div class="wrap"><div class="guide inhelp" id="instHelp"></div></div><div class="wrap" data-t="foot"></div><div class="wrap ver">v1.18.0</div></footer>
 <div class="fz b" aria-hidden="true"></div>
 
 <script>
@@ -529,7 +532,14 @@ mqGt7:`7. Familles et modulations`,mqGb7:`<p>Une <b>famille</b> regroupe les maq
 mqGt8:`8. S'entraîner avec l'application`,mqGb8:`<ul><li><b>Explorer :</b> repérez la tonique et le ghammaz sur le manche, écoutez la montée puis la descente ;</li><li><b>Leçons et Trouver la note :</b> apprenez où tombent les notes de chaque jins, en particulier les quarts de ton ;</li><li><b>À l'oreille :</b> reconnaissez les maqams par leur couleur, d'abord ceux qui ne diffèrent que d'une note ;</li><li><b>Justesse, mode Voix :</b> chantez et tenez la tonique puis le ghammaz : une oreille qui chante juste ces deux notes entend tout le maqam ;</li><li><b>Quarts de ton :</b> leur hauteur exacte varie selon le maqam et la région ; servez-vous de l'application comme repère, et des enregistrements comme référence.</li></ul>`,
 scl:`Longueur de corde`,cmAt:c=>`(${c} cm du sillet)`,cmWr:(a,b)=>`Sur cette corde, la bonne note est à <b>${a} cm</b> du sillet ; vous étiez à ${b} cm.`,cmWr2:(a,b)=>`La bonne note est à <b>${a} cm</b> du sillet, sur la corde en bleu ; vous étiez à ${b} cm.`,
 ivAsk:`Écoutez les deux notes : quel est l'écart ?`,iv2:`Demi-ton (½)`,iv3:`Trois quarts (¾)`,iv4:`Ton (1)`,ivN2:`un demi-ton`,ivN3:`trois quarts de ton`,ivN4:`un ton`,ivNext:`Paire suivante`,ivOk:(a,b,n)=>`<span class="ok">Exact :</span> ${a} → ${b}, ${n}.`,ivNo:(a,b,n)=>`<span class="no">Non :</span> c'était ${n} (${a} → ${b}). Touchez une réponse pour l'écouter et comparer.`,
-absGap:`Écart entre les notes`,
+absGap:`Écart entre les notes`,absGo:`Démarrer l'écoute`,absOff:`Arrêter l'écoute`,absIntro:`Touchez « Démarrer l'écoute » : une note est jouée (et rejouée en boucle si la case est cochée), puis touchez son nom. Rien ne sonne avant.`,
+tab_rel:`Oreille relative`,relEx:`Exercice`,relM_int:`Intervalles`,relM_deg:`Degré dans le maqam`,relM_jins:`Reconnaître un jins`,relLvI1:`1 · demi-ton et ton`,relLvI2:`2 · ½, ¾, 1 et 1½ ton`,relLvI3:`3 · jusqu'à l'octave`,relLvJ1:`1 · 4 ajnas`,relLvJ2:`2 · 7 ajnas`,relHow:`Jeu`,relH_up:`En montant`,relH_down:`En descendant`,relH_tog:`Ensemble`,relVar:`Varié`,relScale:`▶ Gamme du maqam`,relNext:`Question suivante`,relStats:`Vos résultats :`,
+relIntro:`Touchez « Démarrer l'écoute » : la question est jouée (et rejouée en boucle si la case est cochée), puis touchez la bonne réponse. Rien ne sonne avant.`,
+relAsk_int:`Écoutez les deux notes : quel est l'écart ?`,relAsk_deg:`La tonique, puis une note du maqam : quel degré ?`,relAsk_jins:`Quel jins avez-vous entendu ?`,
+relNote_int:`L'oreille relative reconnaît l'écart entre deux notes, sans avoir besoin de leur nom : c'est elle qui sert pour jouer à l'oreille et sentir un maqam. Deux notes sont jouées, la première change à chaque question. Le ¾ de ton et la tierce neutre (1¾ ton) sont les écarts propres aux maqams ; 1½ ton est l'écart du Hijaz.`,
+relNote_deg:`La tonique est jouée, puis une note de la gamme : dites quel degré c'est. « Gamme du maqam » rappelle toutes les notes ; le maqam est affiché sous le manche. Avec « Varié », le maqam change à chaque question.`,
+relNote_jins:`Quatre notes montantes : reconnaissez le jins à sa couleur. Rast : 1, ¾, ¾. Bayati : ¾, ¾, 1. Hijaz : ½, 1½, ½. Nahawand : 1, ½, 1. Saba : ¾, ¾, ½. Ajam : 1, 1, ½. Kurd : ½, 1, 1.`,
+ri2:`½ ton`,ri3:`¾ de ton`,ri4:`1 ton`,ri6:`1½ ton (tierce mineure)`,ri7:`Tierce neutre (1¾)`,ri8:`Tierce majeure (2 tons)`,ri10:`Quarte`,ri14:`Quinte`,ri24:`Octave`,
 micSens:`Sensibilité du micro`,micS_n:`Normale`,micS_h:`Haute`,micS_t:`Très haute`,micLev:`Niveau reçu par le micro : la barre doit dépasser le trait pour que la note soit détectée (verte quand elle l'est). Si vous devez forcer la voix, choisissez une sensibilité plus haute.`,
 instLink:`↓ Installer l'application (iPhone, Android)`,instHT:`Installer l'application (iPhone, Android)`,instHb:`<p>L'application s'installe gratuitement depuis le navigateur, sans passer par une boutique, à partir de la page <b>luth-maqams.github.io</b>. Une fois installée, elle s'ouvre en plein écran avec son icône et fonctionne hors connexion.</p><p><b>iPhone et iPad (Safari)</b></p><ol><li>Ouvrez la page dans Safari.</li><li>Touchez <b>Partager</b> (le carré avec une flèche vers le haut), en bas de l'écran sur iPhone, en haut sur iPad.</li><li>Faites défiler et touchez <b>« Sur l'écran d'accueil »</b>, puis <b>« Ajouter »</b>.</li></ol><p><b>Android (Chrome)</b></p><ol><li>Ouvrez la page dans Chrome.</li><li>Touchez <b>« Installer »</b> si Chrome le propose ; sinon, touchez le menu <b>⋮</b> en haut à droite, puis <b>« Installer l'application »</b> (ou « Ajouter à l'écran d'accueil »).</li><li>Confirmez : l'icône « Luth » apparaît sur l'écran d'accueil.</li></ol><p><b>Bon à savoir</b></p><ul><li>Micro : acceptez l'autorisation la première fois que vous l'allumez. Si vous l'avez refusée : sur iPhone, Réglages, puis Safari, puis Micro ; sur Android, menu ⋮ de Chrome, puis Paramètres, Paramètres des sites, Micro.</li><li>Mise à jour : fermez l'application et rouvrez-la. Le numéro de version est affiché en bas de page.</li><li>Vos réglages et vos scores restent sur chaque appareil : ils ne passent pas d'un téléphone à l'autre.</li></ul>`,instAsk:`Installez l'application pour l'ouvrir comme une app, même hors connexion.`,instIos:`Pour installer l'application sur l'iPhone : touchez Partager (carré avec une flèche), puis « Sur l'écran d'accueil ».`,instBtn:`Installer`,instClose:`Fermer`,
   impRate:`Trop de demandes pour le moment : réessayez dans quelques minutes.`,impPdfErr:`Ce PDF n'a pas pu être lu. Faites une capture d'écran de chaque page et importez les images.`,impMax:`8 pages au plus : les suivantes ont été ignorées.`,
@@ -624,7 +634,14 @@ mqGt7:`7. Families and modulations`,mqGb7:`<p>A <b>family</b> groups the maqams 
 mqGt8:`8. Practising with the app`,mqGb8:`<ul><li><b>Explore:</b> find the tonic and the ghammaz on the neck, listen to the ascent then the descent;</li><li><b>Lessons and Find the note:</b> learn where each jins's notes fall, especially the quarter tones;</li><li><b>By ear:</b> recognise maqams by their colour, starting with those that differ by a single note;</li><li><b>Pitch, Voice mode:</b> sing and hold the tonic then the ghammaz: an ear that sings these two notes in tune hears the whole maqam;</li><li><b>Quarter tones:</b> their exact pitch varies with the maqam and the region; use the app as a guide and recordings as the reference.</li></ul>`,
 scl:`String length`,cmAt:c=>`(${c} cm from the nut)`,cmWr:(a,b)=>`On this string the right note is <b>${a} cm</b> from the nut; you were at ${b} cm.`,cmWr2:(a,b)=>`The right note is <b>${a} cm</b> from the nut, on the blue string; you were at ${b} cm.`,
 ivAsk:`Listen to the two notes: what is the step?`,iv2:`Semitone (½)`,iv3:`Three quarters (¾)`,iv4:`Tone (1)`,ivN2:`a semitone`,ivN3:`three quarters of a tone`,ivN4:`a whole tone`,ivNext:`Next pair`,ivOk:(a,b,n)=>`<span class="ok">Right:</span> ${a} → ${b}, ${n}.`,ivNo:(a,b,n)=>`<span class="no">No:</span> it was ${n} (${a} → ${b}). Touch an answer to hear it and compare.`,
-absGap:`Gap between notes`,
+absGap:`Gap between notes`,absGo:`Start listening`,absOff:`Stop listening`,absIntro:`Tap "Start listening": a note is played (and repeated if the loop box is ticked), then tap its name. Nothing sounds before.`,
+tab_rel:`Relative pitch`,relEx:`Exercise`,relM_int:`Intervals`,relM_deg:`Degree in the maqam`,relM_jins:`Recognise a jins`,relLvI1:`1 · semitone and tone`,relLvI2:`2 · ½, ¾, 1 and 1½ tone`,relLvI3:`3 · up to the octave`,relLvJ1:`1 · 4 ajnas`,relLvJ2:`2 · 7 ajnas`,relHow:`Played`,relH_up:`Going up`,relH_down:`Going down`,relH_tog:`Together`,relVar:`Varied`,relScale:`▶ Maqam scale`,relNext:`Next question`,relStats:`Your results:`,
+relIntro:`Tap "Start listening": the question is played (and repeated if the loop box is ticked), then tap the right answer. Nothing sounds before.`,
+relAsk_int:`Listen to the two notes: what is the step?`,relAsk_deg:`The tonic, then a note of the maqam: which degree?`,relAsk_jins:`Which jins did you hear?`,
+relNote_int:`Relative pitch recognises the distance between two notes without needing their names: it is what you use to play by ear and feel a maqam. Two notes are played; the first one changes with each question. The ¾ tone and the neutral third (1¾ tones) are the steps typical of maqams; 1½ tones is the Hijaz step.`,
+relNote_deg:`The tonic is played, then a note of the scale: say which degree it is. "Maqam scale" plays all the notes again; the maqam is shown below the neck. With "Varied", the maqam changes with each question.`,
+relNote_jins:`Four rising notes: recognise the jins by its colour. Rast: 1, ¾, ¾. Bayati: ¾, ¾, 1. Hijaz: ½, 1½, ½. Nahawand: 1, ½, 1. Saba: ¾, ¾, ½. Ajam: 1, 1, ½. Kurd: ½, 1, 1.`,
+ri2:`½ tone`,ri3:`¾ tone`,ri4:`1 tone`,ri6:`1½ tones (minor third)`,ri7:`Neutral third (1¾)`,ri8:`Major third (2 tones)`,ri10:`Fourth`,ri14:`Fifth`,ri24:`Octave`,
 micSens:`Mic sensitivity`,micS_n:`Normal`,micS_h:`High`,micS_t:`Very high`,micLev:`Level received by the mic: the bar must pass the mark for the note to be detected (green when it is). If you have to force your voice, choose a higher sensitivity.`,
 instLink:`↓ Install the app (iPhone, Android)`,instHT:`Install the app (iPhone, Android)`,instHb:`<p>The app installs for free from the browser, without an app store, from the page <b>luth-maqams.github.io</b>. Once installed, it opens full screen with its icon and works offline.</p><p><b>iPhone and iPad (Safari)</b></p><ol><li>Open the page in Safari.</li><li>Tap <b>Share</b> (the square with an upward arrow), at the bottom of the screen on iPhone, at the top on iPad.</li><li>Scroll and tap <b>"Add to Home Screen"</b>, then <b>"Add"</b>.</li></ol><p><b>Android (Chrome)</b></p><ol><li>Open the page in Chrome.</li><li>Tap <b>"Install"</b> if Chrome offers it; otherwise tap the <b>⋮</b> menu at the top right, then <b>"Install app"</b> (or "Add to Home screen").</li><li>Confirm: the "Luth" icon appears on the home screen.</li></ol><p><b>Good to know</b></p><ul><li>Microphone: accept the permission the first time you turn it on. If you refused it: on iPhone, Settings, then Safari, then Microphone; on Android, Chrome's ⋮ menu, then Settings, Site settings, Microphone.</li><li>Updates: close the app and open it again. The version number is shown at the bottom of the page.</li><li>Your settings and scores stay on each device: they do not move from one phone to another.</li></ul>`,instAsk:`Install the app to open it like an app, even offline.`,instIos:`To install the app on iPhone: tap Share (square with an arrow), then "Add to Home Screen".`,instBtn:`Install`,instClose:`Close`,
   impRate:`Too many requests right now: try again in a few minutes.`,impPdfErr:`This PDF could not be read. Take a screenshot of each page and import the images.`,impMax:`8 pages at most: the rest were ignored.`,
@@ -719,7 +736,14 @@ mqGt7:`7. العائلات والتحويلات`,mqGb7:`<p><b>العائلة</b>
 mqGt8:`8. التدرّب بالتطبيق`,mqGb8:`<ul><li><b>استكشاف:</b> حدّد القرار والغماز على الزند، واستمع إلى الصعود ثم الهبوط؛</li><li><b>دروس و«ابحث عن النغمة»:</b> تعلّم مواضع نغمات كل جنس، وخاصة أرباع الأصوات؛</li><li><b>بالأذن:</b> تعرّف على المقامات بلونها، مبتدئاً بتلك التي لا تختلف إلا في نغمة واحدة؛</li><li><b>ضبط النغمة، وضع الصوت:</b> غنِّ القرار ثم الغماز وامددهما: الأذن التي تغني هاتين النغمتين بدقة تسمع المقام كله؛</li><li><b>أرباع الأصوات:</b> يختلف ارتفاعها الدقيق بحسب المقام والمنطقة؛ استعمل التطبيق دليلاً والتسجيلات مرجعاً.</li></ul>`,
 scl:`طول الوتر`,cmAt:c=>`(${c} سم من الأنف)`,cmWr:(a,b)=>`على هذا الوتر النغمة الصحيحة على بعد <b>${a} سم</b> من الأنف؛ كنتَ على ${b} سم.`,cmWr2:(a,b)=>`النغمة الصحيحة على بعد <b>${a} سم</b> من الأنف، على الوتر الأزرق؛ كنتَ على ${b} سم.`,
 ivAsk:`استمع إلى النغمتين: ما المسافة بينهما؟`,iv2:`نصف بُعد (½)`,iv3:`ثلاثة أرباع (¾)`,iv4:`بُعد (1)`,ivN2:`نصف بُعد`,ivN3:`ثلاثة أرباع البُعد`,ivN4:`بُعداً كاملاً`,ivNext:`الزوج التالي`,ivOk:(a,b,n)=>`<span class="ok">صحيح:</span> ${a} ← ${b}، ${n}.`,ivNo:(a,b,n)=>`<span class="no">لا:</span> كانت المسافة ${n} (${a} ← ${b}). المس إجابة لتسمعها وتقارن.`,
-absGap:`المهلة بين النغمات`,
+absGap:`المهلة بين النغمات`,absGo:`ابدأ الاستماع`,absOff:`أوقف الاستماع`,absIntro:`المس «ابدأ الاستماع»: تُعزف نغمة (وتتكرر إذا اخترت التكرار)، ثم المس اسمها. لا يُسمع شيء قبل ذلك.`,
+tab_rel:`الأذن النسبية`,relEx:`التمرين`,relM_int:`المسافات`,relM_deg:`الدرجة في المقام`,relM_jins:`التعرّف على الجنس`,relLvI1:`1 · نصف بُعد وبُعد`,relLvI2:`2 · ½ و¾ و1 و1½ بُعد`,relLvI3:`3 · حتى الديوان`,relLvJ1:`1 · 4 أجناس`,relLvJ2:`2 · 7 أجناس`,relHow:`العزف`,relH_up:`صعوداً`,relH_down:`هبوطاً`,relH_tog:`معاً`,relVar:`متغيّر`,relScale:`▶ سلّم المقام`,relNext:`السؤال التالي`,relStats:`نتائجك:`,
+relIntro:`المس «ابدأ الاستماع»: يُعزف السؤال (ويتكرر إذا اخترت التكرار)، ثم المس الإجابة الصحيحة. لا يُسمع شيء قبل ذلك.`,
+relAsk_int:`استمع إلى النغمتين: ما المسافة بينهما؟`,relAsk_deg:`القرار ثم نغمة من المقام: أي درجة؟`,relAsk_jins:`أي جنس سمعت؟`,
+relNote_int:`الأذن النسبية تعرف المسافة بين نغمتين دون الحاجة إلى اسميهما: بها نعزف بالسماع ونحسّ المقام. تُعزف نغمتان، وتتغير الأولى في كل سؤال. ثلاثة أرباع البُعد والثالثة المحايدة (1¾ بُعد) مسافتان خاصتان بالمقامات؛ و1½ بُعد مسافة الحجاز.`,
+relNote_deg:`يُعزف القرار ثم نغمة من السلّم: قل أي درجة هي. «سلّم المقام» يعيد كل النغمات، والمقام معروض تحت الزند. مع «متغيّر» يتغير المقام في كل سؤال.`,
+relNote_jins:`أربع نغمات صاعدة: تعرّف على الجنس من لونه. راست: 1، ¾، ¾. بياتي: ¾، ¾، 1. حجاز: ½، 1½، ½. نهاوند: 1، ½، 1. صبا: ¾، ¾، ½. عجم: 1، 1، ½. كرد: ½، 1، 1.`,
+ri2:`½ بُعد`,ri3:`¾ بُعد`,ri4:`بُعد`,ri6:`1½ بُعد (ثالثة صغيرة)`,ri7:`ثالثة محايدة (1¾)`,ri8:`ثالثة كبيرة (بُعدان)`,ri10:`رابعة`,ri14:`خامسة`,ri24:`ديوان`,
 micSens:`حساسية الميكروفون`,micS_n:`عادية`,micS_h:`عالية`,micS_t:`عالية جداً`,micLev:`المستوى الذي يستقبله الميكروفون: يجب أن يتجاوز الشريط العلامة لتُكتشف النغمة (أخضر عند اكتشافها). إن اضطررت إلى رفع صوتك فاختر حساسية أعلى.`,
 instLink:`↓ تثبيت التطبيق (iPhone، Android)`,instHT:`تثبيت التطبيق (iPhone، Android)`,instHb:`<p>يُثبَّت التطبيق مجانًا من المتصفح، دون متجر تطبيقات، انطلاقًا من الصفحة <b>luth-maqams.github.io</b>. بعد التثبيت يُفتح بملء الشاشة بأيقونته ويعمل دون اتصال.</p><p><b>iPhone وiPad (Safari)</b></p><ol><li>افتح الصفحة في Safari.</li><li>المس <b>«مشاركة»</b> (المربع ذو السهم المتجه إلى الأعلى)، أسفل الشاشة على iPhone وأعلاها على iPad.</li><li>مرّر والمس <b>«إضافة إلى الشاشة الرئيسية»</b>، ثم <b>«إضافة»</b>.</li></ol><p><b>Android (Chrome)</b></p><ol><li>افتح الصفحة في Chrome.</li><li>المس <b>«تثبيت»</b> إن اقترحه Chrome؛ وإلا فالمس القائمة <b>⋮</b> أعلى الشاشة، ثم <b>«تثبيت التطبيق»</b> (أو «إضافة إلى الشاشة الرئيسية»).</li><li>أكّد: تظهر أيقونة «Luth» على الشاشة الرئيسية.</li></ol><p><b>معلومات مفيدة</b></p><ul><li>الميكروفون: اقبل الإذن عند تشغيله أول مرة. إن رفضته: على iPhone، الإعدادات ثم Safari ثم الميكروفون؛ على Android، قائمة ⋮ في Chrome ثم الإعدادات ثم إعدادات المواقع ثم الميكروفون.</li><li>التحديث: أغلق التطبيق وافتحه من جديد. رقم الإصدار ظاهر أسفل الصفحة.</li><li>إعداداتك ونتائجك تبقى على كل جهاز: لا تنتقل من هاتف إلى آخر.</li></ul>`,instAsk:`ثبّت التطبيق لتفتحه كتطبيق، حتى دون اتصال.`,instIos:`لتثبيت التطبيق على iPhone: المس «مشاركة» (مربع بسهم)، ثم «إضافة إلى الشاشة الرئيسية».`,instBtn:`تثبيت`,instClose:`إغلاق`,
   impRate:`طلبات كثيرة الآن: أعد المحاولة بعد بضع دقائق.`,impPdfErr:`تعذّرت قراءة ملف PDF هذا. التقط صورة شاشة لكل صفحة واستورد الصور.`,impMax:`ثماني صفحات على الأكثر: أُهملت الباقية.`,
@@ -791,9 +815,11 @@ function closest(sc){
  return best.o;
 }
 
-let ac=null,out=null;const cache={};
+let ac=null,out=null,acStale=false;const cache={};
+const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
 function actx(){
  try{
+  if(ac&&(acStale||ac.state==='closed'||ac.state==='interrupted')){const o=ac;ac=null;out=null;acStale=false;for(const k in cache)delete cache[k];try{const q=o.close();if(q&&q.catch)q.catch(()=>{})}catch(e){}}
   if(!ac){
    const A=window.AudioContext||window.webkitAudioContext;
    if(!A){sndMsg(t('sndNo'));return null}
@@ -1147,6 +1173,7 @@ function view(){
  if(S.tab==='tune')return S.tmode==='maq'&&!S.tchr?cur():null;
  if(k==='ear')return S.q&&S.q.t==='ear'&&S.q.st==='done'?mq(S.q.target):null;
  if(S.tab==='lessons'&&k==='note'&&lesson().m)return mq(lesson().m);
+ if(S.tab==='rel')return relQ&&relQ.m==='deg'&&relQ.key===relKey()?mq(relQ.mid):null;
  return null;
 }
 
@@ -1808,7 +1835,7 @@ function scoreIt(ok){
  if(q.t==='abs'){const s=S.stats[q.pc]||(S.stats[q.pc]={n:0,ok:0});s.n++;if(ok)s.ok++}
  save();
 }
-function save(){try{localStorage.setItem('luth-maqams-v1',JSON.stringify({stats:S.stats,prog:S.prog,lang:S.lang,nm:S.nm,tun:S.tun,scl:S.scl,absLv:S.absLv,absOct:S.absOct,absLoop:S.absLoop,absGap:S.absGap,absFree:S.absFree,frLoop:S.frLoop,frWith:S.frWith,rhyC:S.rhyC,iqa:S.iqa,iqBpm:S.iqBpm,iqMode:S.iqMode,aref:S.aref,micSens:S.micSens,tmode:S.tmode,vl:S.vl,va:S.va,vany:S.vany,vmode:S.vmode,vmaq:S.vmaq,vsnap:S.vsnap,vseq:S.vseq,vloop:S.vloop,tchr:S.tchr,vding:S.vding,vcus:S.vcus,vgap:S.vgap,vok:S.vok,vcue:S.vcue,sgTxt:S.sgTxt,sgMode:S.sgMode,sgNotes:S.sgNotes,sgBpm:S.sgBpm,sgAmp:S.sgAmp,sgOct:S.sgOct,sgTol:S.sgTol,sgAny:S.sgAny,sgGuide:S.sgGuide}))}catch(e){}}
+function save(){try{localStorage.setItem('luth-maqams-v1',JSON.stringify({stats:S.stats,prog:S.prog,lang:S.lang,nm:S.nm,tun:S.tun,scl:S.scl,absLv:S.absLv,absOct:S.absOct,absLoop:S.absLoop,absGap:S.absGap,absFree:S.absFree,frLoop:S.frLoop,frWith:S.frWith,relMode:S.relMode,relLv:S.relLv,relHow:S.relHow,relMaq:S.relMaq,relJLv:S.relJLv,relLoop:S.relLoop,relGap:S.relGap,relSt:S.relSt,rhyC:S.rhyC,iqa:S.iqa,iqBpm:S.iqBpm,iqMode:S.iqMode,aref:S.aref,micSens:S.micSens,tmode:S.tmode,vl:S.vl,va:S.va,vany:S.vany,vmode:S.vmode,vmaq:S.vmaq,vsnap:S.vsnap,vseq:S.vseq,vloop:S.vloop,tchr:S.tchr,vding:S.vding,vcus:S.vcus,vgap:S.vgap,vok:S.vok,vcue:S.vcue,sgTxt:S.sgTxt,sgMode:S.sgMode,sgNotes:S.sgNotes,sgBpm:S.sgBpm,sgAmp:S.sgAmp,sgOct:S.sgOct,sgTol:S.sgTol,sgAny:S.sgAny,sgGuide:S.sgGuide}))}catch(e){}}
 function load(){try{return JSON.parse(localStorage.getItem('luth-maqams-v1')||'{}')||{}}catch(e){return{}}}
 
 const svg=$('neck');
@@ -2267,6 +2294,7 @@ function renderPanel(){
  if(S.tab==='pieces'){renderPieces(P);return}
  if(S.tab==='iqa'){renderIqa(P);return}
  if(S.tab==='sing'){renderSing(P);return}
+ if(S.tab==='rel'){renderRel(P);return}
  if(!k){
   const sc=cur();
   P.innerHTML=`<div class="big">${esc(sc.kind==='maq'?mqName(sc)+(sc.tr!=null?' '+t('on')+' '+NM[S.nm][sc.tr]:''):sc.title)}</div>
@@ -2292,10 +2320,14 @@ function renderPanel(){
   h+=`<div class="ans">${(L?L.pool:[2,4]).map(iv=>{const c=q.st==='done'?(iv===q.target?' good':iv===q.ans?' bad':''):'';return`<button class="pick${c}" data-iv="${iv}">${t('iv'+iv)}</button>`}).join('')}</div>`;
   if(q.st==='done')h+=`<button class="act" id="next">${t('ivNext')}</button>`;
  }else{
-  h+=`<div class="q">${q.st==='ask'?t('absAsk'):q.msg}</div><button class="act" id="hear">${t('replay')}</button><label class="opts"><input type="checkbox" id="absLoop"${S.absLoop?' checked':''}> ${t('loop')}</label><label class="opts">${t('absGap')} <select id="absGap" dir="ltr">${[.5,1,1.5,2,3].map(g=>`<option value="${g}"${absG()===g?' selected':''}>${dec(g,g%1?1:0)} s</option>`).join('')}</select></label>`;
+  const ao=`<label class="opts"><input type="checkbox" id="absLoop"${S.absLoop?' checked':''}> ${t('loop')}</label><label class="opts">${t('absGap')} <select id="absGap" dir="ltr">${[.5,1,1.5,2,3].map(g=>`<option value="${g}"${absG()===g?' selected':''}>${dec(g,g%1?1:0)} s</option>`).join('')}</select></label>`;
+  if(!absOn)h+=`<div class="q">${t('absIntro')}</div><button class="act" id="absgo">${t('absGo')}</button>${ao}`;
+  else{
+  h+=`<div class="q">${q.st==='ask'?t('absAsk'):q.msg}</div><button class="act" id="hear">${t('replay')}</button>${ao}<button class="act alt" id="absoff">${t('absOff')}</button>`;
   if(q.st==='done'&&q.ans!==q.pc)h+=`<button class="act alt" id="cmpb" aria-pressed="${!!q.cmp}">${q.cmp?t('cmpStop'):t('compare')}</button>`;
   h+=`<div class="ans">${q.pcs.map(pc=>{const c=q.st==='done'?(pc===q.pc?' good':pc===q.ans?' bad':''):'';return`<button class="pick${c}" data-pc="${pc}">${esc(pcName(pc))}</button>`}).join('')}</div>`;
   if(q.st==='done')h+=`<button class="act" id="next">${t('nextNote')}</button>`;
+  }
   if(!L)h+=freeHTML(q);
  }
  if(L)h+=`<div class="q" style="flex-basis:100%;font-size:16px;color:#d8c7ae">${t('goal')(q.streak,L.g)}</div>`;
@@ -2306,7 +2338,9 @@ function renderPanel(){
  if($('next'))$('next').onclick=()=>{newQ();render();if(kind()==='abs')pluck(S.q.target);if(kind()==='int')playSeq([S.q.p0,S.q.p0+S.q.target])};
  if($('nles'))$('nles').onclick=()=>{S.les++;S.q=null;render()};
  if($('absGap'))$('absGap').onchange=e=>{S.absGap=e.target.value;save();absLoopSync()};
- if($('absLoop'))$('absLoop').onchange=e=>{S.absLoop=e.target.checked;save();if(S.absLoop&&q.st==='ask')pluck(q.target);if(!S.absLoop&&q.cmp){q.cmp=false;render();return}absLoopSync()};
+ if($('absgo'))$('absgo').onclick=()=>{absOn=true;render();pluck(S.q.target)};
+ if($('absoff'))$('absoff').onclick=()=>{absOn=false;if(q.cmp)q.cmp=false;render()};
+ if($('absLoop'))$('absLoop').onchange=e=>{S.absLoop=e.target.checked;save();if(absOn&&S.absLoop&&q.st==='ask')pluck(q.target);if(!S.absLoop&&q.cmp){q.cmp=false;render();return}absLoopSync()};
  absLoopSync();
  bindFree(P,q);
  if($('cmpb'))$('cmpb').onclick=()=>{
@@ -2369,12 +2403,12 @@ function bindFree(P,q){
  if($('fr-with'))$('fr-with').onchange=e=>{S.frWith=e.target.checked;save()};
  if($('fr-stop'))$('fr-stop').onclick=()=>{frStop();absLoopSync();render()};
 }
-let absTimer=null;
+let absTimer=null,absOn=false;
 const absG=()=>{const g=+S.absGap;return g>=.5&&g<=3?g:1};
 const absPair=q=>{pluck(q.target);pluck(q.target-q.pc+q.ans,absG())};
 function absLoopSync(){
  clearInterval(absTimer);absTimer=null;
- const ok=()=>S.absLoop&&kind()==='abs'&&S.q&&S.q.t==='abs';
+ const ok=()=>absOn&&S.absLoop&&kind()==='abs'&&S.q&&S.q.t==='abs';
  const ask=()=>ok()&&!frL&&S.q.st==='ask',cmp=()=>ok()&&!frL&&S.q.st==='done'&&S.q.cmp&&S.q.ans!==S.q.pc;
  if(ask())absTimer=setInterval(()=>{if(ask())pluck(S.q.target);else{clearInterval(absTimer);absTimer=null}},(1.5+absG())*1000);
  else if(cmp())absTimer=setInterval(()=>{if(cmp())absPair(S.q);else{clearInterval(absTimer);absTimer=null}},(2.2+2*absG())*1000);
@@ -2384,6 +2418,86 @@ function renderStats(){
  const pcs=S.q?S.q.pcs:ABS[S.absLv];
  $('statgrid').innerHTML=pcs.filter(pc=>S.stats[pc]&&S.stats[pc].n).map(pc=>{const s=S.stats[pc],r=Math.round(100*s.ok/s.n);
   return`<div class="stat"><b>${esc(pcName(pc))}</b> · ${r} % (${s.ok}/${s.n})<div class="tr"><i style="width:${r}%"></i></div></div>`}).join('')||`<div class="stat">—</div>`;
+}
+const RELIV={1:[2,4],2:[2,3,4,6],3:[2,3,4,6,7,8,10,14,24]};
+const RELJ={Rast:[4,3,3],Bayati:[3,3,4],Hijaz:[2,6,2],Nahawand:[4,2,4],Saba:[3,3,2],Ajam:[4,4,2],Kurd:[2,4,4]};
+const RELJL={1:['Rast','Bayati','Hijaz','Nahawand'],2:Object.keys(RELJ)};
+const RELM=['int','deg','jins'],RELH=['up','down','tog'];
+let relQ=null,relOn=false,relT=null;
+const relG=()=>{const g=+S.relGap;return g>=.5&&g<=3?g:1};
+const relKey=()=>S.relMode+':'+(S.relMode==='int'?S.relLv+S.relHow:S.relMode==='deg'?S.relMaq:S.relJLv);
+function relOpts(){return S.relMode==='int'?RELIV[S.relLv]:S.relMode==='deg'?[1,2,3,4,5,6]:RELJL[S.relJLv]}
+function relNew(){
+ const m=S.relMode,key=relKey(),same=relQ&&relQ.key===key,o=same?relQ:{ok:0,n:0,streak:0},opts=relOpts();
+ const w=opts.map(x=>{const s=S.relSt[m[0]+x]||{n:0,ok:0};return(same&&x===relQ.target?.3:1)*(1+3*(1-(s.ok+1)/(s.n+2)))});
+ let r=Math.random()*w.reduce((a,b)=>a+b,0),i=0;while(r>w[i]&&i<opts.length-1){r-=w[i];i++}
+ const mid=S.relMaq==='var'?MAQ[Math.floor(Math.random()*MAQ.length)].id:S.relMaq;
+ relQ={key,m,ok:o.ok,n:o.n,streak:o.streak,st:'ask',msg:'',ans:null,cmp:false,opts,target:opts[i],p0:24+2*Math.floor(Math.random()*11),mid};
+}
+function relNotes(q,a){
+ if(q.m==='deg'){const ns=notes(mq(q.mid));return[ns[0].p,ns[a].p]}
+ if(q.m==='jins'){let p=q.p0;return[p,...RELJ[a].map(x=>p+=x)]}
+ return S.relHow==='down'?[q.p0+a,q.p0]:[q.p0,q.p0+a];
+}
+function relPlay(q,a,dt){
+ dt=dt||0;const ps=relNotes(q,a),st=q.m==='int'&&S.relHow==='tog'?0:(q.m==='jins'?.6:1)*relG();
+ ps.forEach((p,i)=>pluck(p,dt+i*st));return dt+(ps.length-1)*st+1;
+}
+const relPair=q=>relPlay(q,q.ans,relPlay(q,q.target)+.6);
+function relLoop(q,wait){
+ clearTimeout(relT);relT=null;
+ const go=()=>{relT=null;if(!relOn||S.tab!=='rel'||relQ!==q||!S.relLoop)return;
+  const d=q.st==='ask'?relPlay(q,q.target):q.cmp?relPair(q):0;if(d)relT=setTimeout(go,(d+1.5)*1000)};
+ if(wait!=null)relT=setTimeout(go,wait*1000);
+}
+function relOff(){relOn=false;clearTimeout(relT);relT=null;if(relQ)relQ.cmp=false}
+function relLab(q,a){
+ if(q.m==='int')return t('ri'+a);
+ if(q.m==='deg'){const n=notes(mq(q.mid))[a];return t('deg')(a)+' · '+nm(n.li,n.a,false)}
+ return S.lang==='ar'?JAR[a]:a;
+}
+function relOptHTML(){
+ const sel=(id,v,o)=>`<select id="${id}">${o.map(([k,l])=>`<option value="${k}"${String(v)===String(k)?' selected':''}>${esc(l)}</option>`).join('')}</select>`;
+ const m=S.relMode;let h=`<div class="opts"><label><span>${t('relEx')}</span> ${sel('relMode',m,RELM.map(x=>[x,t('relM_'+x)]))}</label>`;
+ if(m==='int')h+=`<label><span>${t('level')}</span> ${sel('relLv',S.relLv,[1,2,3].map(i=>[i,t('relLvI'+i)]))}</label><label><span>${t('relHow')}</span> ${sel('relHow',S.relHow,RELH.map(x=>[x,t('relH_'+x)]))}</label>`;
+ else if(m==='deg')h+=`<label><span>${t('maqam')}</span> ${sel('relMaq',S.relMaq,[['var',t('relVar')],...MAQ.map(x=>[x.id,mqName(x)])])}</label>`;
+ else h+=`<label><span>${t('level')}</span> ${sel('relJLv',S.relJLv,[1,2].map(i=>[i,t('relLvJ'+i)]))}</label>`;
+ return h+`<button class="small" id="relReset">${t('reset')}</button></div><p class="note">${t('relNote_'+m)}</p>`;
+}
+function renderRel(P){
+ if(!relQ||relQ.key!==relKey())relNew();
+ const q=relQ;
+ let h=`<div class="score">${q.ok} / ${q.n}<small>${q.streak} ${t('streak')}</small></div>`;
+ const ao=`<label class="opts"><input type="checkbox" id="relLoopC"${S.relLoop?' checked':''}> ${t('loop')}</label><label class="opts">${t('absGap')} <select id="relGap" dir="ltr">${[.5,1,1.5,2,3].map(g=>`<option value="${g}"${relG()===g?' selected':''}>${dec(g,g%1?1:0)} s</option>`).join('')}</select></label>`;
+ if(!relOn)h+=`<div class="q">${t('relIntro')}</div><button class="act" id="relgo">${t('absGo')}</button>${ao}`;
+ else{
+  h+=`<div class="q">${q.st==='ask'?t('relAsk_'+q.m):q.msg}</div><button class="act" id="relhear">${t('replay')}</button>`;
+  if(q.m==='deg')h+=`<button class="act alt" id="relscale">${t('relScale')}</button>`;
+  h+=`${ao}<button class="act alt" id="reloff">${t('absOff')}</button>`;
+  if(q.st==='done'&&q.ans!==q.target)h+=`<button class="act alt" id="relcmp" aria-pressed="${!!q.cmp}">${q.cmp?t('cmpStop'):t('compare')}</button>`;
+  h+=`<div class="ans">${q.opts.map(a=>{const c=q.st==='done'?(a===q.target?' good':a===q.ans?' bad':''):'';return`<button class="pick${c}" data-rel="${a}">${esc(relLab(q,a))}</button>`}).join('')}</div>`;
+  if(q.st==='done')h+=`<button class="act" id="relnext">${t('relNext')}</button>`;
+ }
+ const st=q.opts.filter(a=>(S.relSt[q.m[0]+a]||{}).n).map(a=>{const s=S.relSt[q.m[0]+a];return`${esc(relLab(q,a))} · ${Math.round(100*s.ok/s.n)} % (${s.ok}/${s.n})`});
+ h+=`<p class="note" style="flex-basis:100%">${t('relStats')} ${st.length?st.join(' ; '):'—'}</p>`;
+ P.innerHTML=h;
+ const start=()=>relLoop(relQ,relPlay(relQ,relQ.target)+1.5);
+ if($('relgo'))$('relgo').onclick=()=>{relOn=true;render();start()};
+ if($('reloff'))$('reloff').onclick=()=>{relOff();render()};
+ if($('relhear'))$('relhear').onclick=()=>{if(q.cmp){q.cmp=false;render()}if(q.st==='ask')start();else{clearTimeout(relT);relPlay(q,q.target)}};
+ if($('relscale'))$('relscale').onclick=()=>playSeq(notes(mq(q.mid)).map(n=>n.p));
+ if($('relnext'))$('relnext').onclick=()=>{clearTimeout(relT);relNew();render();start()};
+ $('relLoopC').onchange=e=>{S.relLoop=e.target.checked;save();if(!S.relLoop){clearTimeout(relT);if(q.cmp){q.cmp=false;render()}}else if(relOn&&q.st==='ask')start()};
+ $('relGap').onchange=e=>{S.relGap=e.target.value;save()};
+ if($('relcmp'))$('relcmp').onclick=()=>{if(q.cmp){q.cmp=false;clearTimeout(relT);render();return}const d=relPair(q);if(S.relLoop){q.cmp=true;render();relLoop(q,d+1.5)}};
+ P.querySelectorAll('[data-rel]').forEach(b=>b.onclick=()=>{
+  const a=q.m==='jins'?b.dataset.rel:+b.dataset.rel;
+  if(q.st!=='ask'){if(q.cmp){q.cmp=false;clearTimeout(relT);render()}relPlay(q,a);return}
+  clearTimeout(relT);const ok=a===q.target,ps=relNotes(q,q.target),nn=ps.map(p=>{const n=spell(p);return nm(n.li,n.a,true)}).join(' → ');
+  q.ans=a;q.n++;if(ok){q.ok++;q.streak++}else q.streak=0;q.st='done';
+  const s=S.relSt[q.m[0]+q.target]||(S.relSt[q.m[0]+q.target]={n:0,ok:0});s.n++;if(ok)s.ok++;save();
+  const x=esc(relLab(q,q.target))+' ('+esc(nn)+')';q.msg=ok?t('absOk')(x):t('absNo')(x,esc(relLab(q,a)));render();flash(ps[ps.length-1]);
+ });
 }
 function barHTML(st,mark){return st.map((x,i)=>`<div class="seg q${x}${mark&&mark.includes(i)?' x':''}" style="flex:${x}">${({2:'½',3:'¾',4:'1',6:'1½'})[x]||x/4}</div>`).join('')}
 function renderScale(){
@@ -2418,10 +2532,11 @@ function render(){
  const MG=$('mqGuide');if(MG&&MG.dataset.l!==S.lang){MG.dataset.l=S.lang;MG.innerHTML=`<h3>${t('mqGh')}</h3>${[1,2,3,4,5,6,7,8].map(i=>`<details><summary>${t('mqGt'+i)}</summary>${t('mqGb'+i)}</details>`).join('')}`}
  const IH=$('instHelp');if(IH&&IH.dataset.l!==S.lang){IH.dataset.l=S.lang;IH.innerHTML=`<details><summary>${t('instHT')}</summary>${t('instHb')}</details>`}
  document.querySelectorAll('[data-t]').forEach(e=>{const v=t(e.dataset.t);if(typeof v==='string')e.textContent=v});
- ['explore','abs','tune','iqa','lessons','note','ear','pieces','sing'].forEach(x=>$('tab-'+x).setAttribute('aria-pressed',S.tab===x));
+ ['explore','abs','rel','tune','iqa','lessons','note','ear','pieces','sing'].forEach(x=>$('tab-'+x).setAttribute('aria-pressed',S.tab===x));
  $('ctl').style.display=S.tab==='explore'?'':'none';
  $('les').style.display=S.tab==='lessons'?'':'none';
  $('absopt').style.display=S.tab==='abs'?'':'none';
+ $('relopt').style.display=S.tab==='rel'?'':'none';if(S.tab==='rel'){$('relopt').innerHTML=relOptHTML();if(!relQ||relQ.key!==relKey())relNew()}
  const fams=[...new Set(MAQ.map(m=>m.fam))];
  $('pm').innerHTML=fams.map(f=>`<span class="fgrp"><span class="flab">${esc(t('fam')(f))}</span>${MAQ.filter(m=>m.fam===f).map(m=>pickBtn('maq',m)).join('')}</span>`).join('');
  $('pw').innerHTML=MOD.map(m=>pickBtn('mod',m)).join('');
@@ -2436,7 +2551,10 @@ function render(){
  $('lest').textContent=(S.les+1)+'. '+L[S.lang][0];$('lesp').textContent=L[S.lang][1];
  drawNeck();renderPanel();renderStats();renderScale();renderCmp();
 }
-document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;S.tab=b.dataset.tab;seqCancel();stopPiece();if(S.tab!=='pieces'){prac=null;dictStop()}if(S.tab!=='sing')sgStop(true);if(S.tab!=='tune'&&S.tab!=='pieces'&&S.tab!=='sing')micStop();if(S.tab!=='tune'){exStop();vtStop();S.vcont=false}render()});
+function sndWake(){if(!ac||document.hidden||(!isIOS&&ac.state==='running'))return;acStale=true;absOn=false;relOff();seqCancel();stopPiece();dictStop();sgStop(true);micStop();exStop();vtStop();S.vcont=false;frStop();render()}
+document.addEventListener('visibilitychange',sndWake);
+addEventListener('pageshow',e=>{if(e.persisted)sndWake()});
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;S.tab=b.dataset.tab;absOn=false;seqCancel();relOff();stopPiece();if(S.tab!=='pieces'){prac=null;dictStop()}if(S.tab!=='sing')sgStop(true);if(S.tab!=='tune'&&S.tab!=='pieces'&&S.tab!=='sing')micStop();if(S.tab!=='tune'){exStop();vtStop();S.vcont=false}render()});
 $('ctl').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;if(b.dataset.k!==S.kind||b.dataset.id!==S.id)S.mton=null;S.kind=b.dataset.k;S.id=b.dataset.id;render();playSeq(notes(cur()).map(n=>n.p))});
 $('leslist').addEventListener('click',e=>{const b=e.target.closest('[data-les]');if(!b)return;S.les=+b.dataset.les;S.q=null;render()});
 $('ton').onchange=e=>{if(S.kind==='maq'){S.mton=e.target.value;S.mtonId=S.id}else S.ton=e.target.value;render()};
@@ -2447,6 +2565,8 @@ $('langs').onclick=e=>{const b=e.target.closest('[data-lang]');if(!b||b.dataset.
 $('qt').onchange=e=>{S.qt=e.target.checked;render()};
 $('absLv').onchange=e=>{S.absLv=e.target.value;S.q=null;save();render()};
 $('absOct').onchange=e=>{S.absOct=e.target.value;S.q=null;save();render()};
+$('relopt').addEventListener('change',e=>{const k=e.target.id;if(!['relMode','relLv','relHow','relMaq','relJLv'].includes(k))return;S[k]=e.target.value;relOff();save();render()});
+$('relopt').addEventListener('click',e=>{if(e.target.id!=='relReset')return;S.relSt={};relQ=null;relOff();save();render()});
 $('absReset').onclick=()=>{S.stats={};S.q=null;save();render()};
 $('chips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(c){const p=+c.dataset.p;pluck(p);flash(p)}});
 addEventListener('pointerdown',()=>actx(),{once:true,capture:true});
@@ -2454,8 +2574,9 @@ addEventListener('pointerdown',()=>actx(),{once:true,capture:true});
 function start(d){
  const ls=load();
  if(!ls.lang){const nl=String(navigator.language||'').slice(0,2).toLowerCase();if(nl==='ar'||nl==='en'){ls.lang=nl;if(nl==='en')ls.nm='en'}}
- S=Object.assign({tab:'explore',kind:'maq',id:'rast',ton:'0',tun:'csol',scl:'60',nm:'fr',lang:'fr',qt:false,q:null,absLv:'1',absOct:'var',absLoop:false,absGap:'1',absFree:'one',frLoop:false,frWith:true,rhyC:'D..T..T.',iqa:'maqsum',iqBpm:'100',iqMode:'play',stats:{},prog:{},les:0,tuneS:'-1',aref:'440',micSens:'h',tmode:'str',tchr:false,vl:12,va:0,vany:true,vcont:false,vmode:'man',vmaq:'rast',vsnap:'chr',vseq:'up',vloop:false,vding:true,vcus:[[2,-2],[2,-1],[2,0]],vgap:'2',vok:true,vcue:true,sgTxt:'Le so-leil se lè-ve sur la *mer. Où vas-tu ce *soir ?',sgMode:'rule',sgNotes:[],sgBpm:'150',sgAmp:'2',sgOct:'0',sgTol:'30',sgAny:true,sgGuide:true,pc:'1',bpm:'80',loop:false,edit:null,draft:null},ls,d||{});
+ S=Object.assign({tab:'explore',kind:'maq',id:'rast',ton:'0',tun:'csol',scl:'60',nm:'fr',lang:'fr',qt:false,q:null,absLv:'1',absOct:'var',absLoop:false,absGap:'1',absFree:'one',frLoop:false,frWith:true,relMode:'int',relLv:'1',relHow:'up',relMaq:'rast',relJLv:'1',relLoop:false,relGap:'1',relSt:{},rhyC:'D..T..T.',iqa:'maqsum',iqBpm:'100',iqMode:'play',stats:{},prog:{},les:0,tuneS:'-1',aref:'440',micSens:'h',tmode:'str',tchr:false,vl:12,va:0,vany:true,vcont:false,vmode:'man',vmaq:'rast',vsnap:'chr',vseq:'up',vloop:false,vding:true,vcus:[[2,-2],[2,-1],[2,0]],vgap:'2',vok:true,vcue:true,sgTxt:'Le so-leil se lè-ve sur la *mer. Où vas-tu ce *soir ?',sgMode:'rule',sgNotes:[],sgBpm:'150',sgAmp:'2',sgOct:'0',sgTol:'30',sgAny:true,sgGuide:true,pc:'1',bpm:'80',loop:false,edit:null,draft:null},ls,d||{});
  if(S.tmode==='chr'){S.tmode='maq';S.tchr=true}
+ if(!RELM.includes(S.relMode))S.relMode='int';if(!RELIV[S.relLv])S.relLv='1';if(!RELH.includes(S.relHow))S.relHow='up';if(!RELJL[S.relJLv])S.relJLv='1';if(S.relMaq!=='var'&&!MAQ.some(m=>m.id===S.relMaq))S.relMaq='rast';if(!S.relSt||typeof S.relSt!=='object')S.relSt={};
  if(S.vseq==='alt'||S.vseq==='altr')S.vseq='up';
  if(S.edit&&!S.draft)S.edit=null;
  if(!d||d.les==null){const i=LES.findIndex((_,i)=>!S.prog[i]);S.les=i<0?0:i}
