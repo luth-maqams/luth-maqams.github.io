@@ -237,7 +237,7 @@ footer{font-size:14px;color:var(--mute);padding-bottom:40px}
   <div class="top">
    <div>
     <h1 data-t="title">Le luth et les maqams</h1>
-    <p class="lead" data-t="lead">De la première note au maqam complet : apprenez à chanter et à jouer juste, jusqu'au quart de ton. Repérez chaque note sur le manche de l'oud, affûtez votre oreille musicale et perfectionnez votre voix avec des exercices, des rythmes et des morceaux.</p>
+    <p class="lead" data-t="lead">Chantez et jouez juste, jusqu'au quart de ton. Vérifiez votre justesse au micro, à la voix comme à l'oud, puis affûtez votre oreille musicale : l'oreille absolue pour reconnaître chaque note, l'oreille relative pour entendre les intervalles, les degrés et les ajnas des maqams. Un outil de travail précis pour les chanteurs et musiciens confirmés, et un vrai plaisir pour qui veut simplement chanter juste.</p>
    </div>
    <div class="tabs" role="group" aria-label="Mode">
     <button id="tab-explore" data-tab="explore" data-t="tab_explore">Explorer</button>
@@ -326,7 +326,7 @@ footer{font-size:14px;color:var(--mute);padding-bottom:40px}
   <div class="guide mqg" id="mqGuide"></div>
  </div>
 </section>
-<footer class="band"><div class="wrap"><div class="guide inhelp" id="instHelp"></div></div><div class="wrap" data-t="foot"></div><div class="wrap ver">v1.22.0</div></footer>
+<footer class="band"><div class="wrap"><div class="guide inhelp" id="instHelp"></div></div><div class="wrap" data-t="foot"></div><div class="wrap ver">v1.23.0</div></footer>
 <div class="fz b" aria-hidden="true"></div>
 
 <script>
@@ -474,7 +474,7 @@ const LES=[
  {k:'int',pool:[2,3,4],g:8,fr:[`Demi-ton, ¾ ou ton ?`,`Même exercice avec le trois quarts de ton, l'écart propre aux maqams (Ré → Mi½♭ dans le Rast) : plus large qu'un demi-ton, plus étroit qu'un ton, ni majeur ni mineur.`],ar:[`نصف بُعد أم ثلاثة أرباع أم بُعد؟`,`التمرين نفسه مع ثلاثة أرباع البُعد، المسافة الخاصة بالمقامات (ري ← مي نصف بيمول في الراست): أوسع من نصف البُعد وأضيق من البُعد، لا كبير ولا صغير.`],en:[`Semitone, ¾ or tone?`,`The same exercise with the three-quarter tone, the step typical of maqams (D → E½♭ in Rast): wider than a semitone, narrower than a tone, neither major nor minor.`]}
 ];
 const T={
- fr:{title:`Le luth et les maqams`,lead:`De la première note au maqam complet : apprenez à chanter et à jouer juste, jusqu'au quart de ton. Repérez chaque note sur le manche de l'oud, affûtez votre oreille musicale et perfectionnez votre voix avec des exercices, des rythmes et des morceaux.`,
+ fr:{title:`Le luth et les maqams`,lead:`Chantez et jouez juste, jusqu'au quart de ton. Vérifiez votre justesse au micro, à la voix comme à l'oud, puis affûtez votre oreille musicale : l'oreille absolue pour reconnaître chaque note, l'oreille relative pour entendre les intervalles, les degrés et les ajnas des maqams. Un outil de travail précis pour les chanteurs et musiciens confirmés, et un vrai plaisir pour qui veut simplement chanter juste.`,
   tab_explore:`Explorer`,tab_les:`Leçons`,tab_note:`Trouver la note`,tab_ear:`À l'oreille`,tab_abs:`Oreille absolue`,
   lab_maq:`Maqams arabes`,lab_mod:`Modes occidentaux`,ton:`Tonique`,tun:`Accordage`,names:`Noms`,lang:`Langue`,qt:`Toutes les positions en quarts de ton`,
   level:`Niveau`,lv1:`1 · notes naturelles`,lv2:`2 · les 12 demi-tons`,lv3:`3 · avec les quarts de ton`,octv:`Octave`,octVar:`Variée (3 et 4)`,reset:`Remettre à zéro`,stats:`Vos résultats par note`,
@@ -576,7 +576,7 @@ instLink:`↓ Installer l'application (iPhone, Android)`,instHT:`Installer l'app
   tip_vex:`Un signal bref annonce chaque note, puis l'application la joue, puis attend que vous la teniez juste (une demi-seconde à ±10 cents) avant de passer à la suivante ; au bout de 8 secondes, elle passe quand même. La suite suit le maqam choisi à partir de la note de départ. Les notes du maqam sont cerclées d'or sur le cercle et sur le manche, et un petit son confirme chaque note réussie ; la pause avant la note suivante se règle (2 secondes par défaut). Les pastilles montrent vos réussites. Le micro est ignoré pendant que la note est jouée.`,
   tip_maq:`Jouez une note, à vide ou en appuyant : l'accordeur la compare aux notes de la gamme visée et montre sa position sur le manche. Par défaut, c'est le maqam choisi, quarts de ton compris : en Rast, il vous dit si votre Mi½♭ est bien placé. Choisissez « 12 demi-tons » pour un accordeur chromatique classique, sans quarts de ton. Le cercle montre les notes de la gamme cerclées d'or et ses quarts de ton en pastilles.`,tAim:`Gamme visée`,tChr:`12 demi-tons (chromatique)`,loF:`Trop bas : avancez un peu le doigt vers la caisse`,hiF:`Trop haut : reculez un peu le doigt vers le sillet`,
   tuneTip:`Conseil : accordez d'abord une corde de référence (souvent le Ré3 ou le La2), puis les autres. Les deux cordes d'un même chœur doivent sonner à l'unisson. En mode Auto, l'accordeur choisit la corde la plus proche de ce qu'il entend. Le cercle montre la note jouée parmi les douze demi-tons ; les notes de la gamme choisie (« Notes du cercle ») y sont cerclées d'or.`},
- en:{title:`The oud and the maqams`,lead:`From your very first note to a full maqam: learn to sing and play in tune, down to the quarter tone. Find every note on the oud's neck, sharpen your musical ear and refine your voice with exercises, rhythms and pieces.`,
+ en:{title:`The oud and the maqams`,lead:`Sing and play in tune, down to the quarter tone. Check your pitch with the microphone, by voice or on the oud, then sharpen your musical ear: absolute pitch to recognise each note, relative pitch to hear the intervals, degrees and ajnas of the maqams. A precise working tool for experienced singers and musicians, and real fun for anyone who simply wants to sing in tune.`,
   tab_explore:`Explore`,tab_les:`Lessons`,tab_note:`Find the note`,tab_ear:`By ear`,tab_abs:`Absolute pitch`,
   lab_maq:`Arabic maqams`,lab_mod:`Western modes`,ton:`Tonic`,tun:`Tuning`,names:`Names`,lang:`Language`,qt:`All quarter-tone positions`,
   level:`Level`,lv1:`1 · natural notes`,lv2:`2 · the 12 semitones`,lv3:`3 · with quarter tones`,octv:`Octave`,octVar:`Varied (3 and 4)`,reset:`Reset`,stats:`Your results by note`,
@@ -678,7 +678,7 @@ instLink:`↓ Install the app (iPhone, Android)`,instHT:`Install the app (iPhone
   tip_vex:`A short signal announces each note, then the app plays it, then waits until you hold it in tune (half a second within ±10 cents) before moving on; after 8 seconds it moves on anyway. The sequence follows the chosen maqam from the start note. The maqam's notes are ringed in gold on the circle and on the neck, and a short sound confirms each note you hit; the pause before the next note can be set (2 seconds by default). The dots show your results. The mic is ignored while the note plays.`,
   tip_maq:`Play a note, open or stopped: the tuner compares it with the notes of the target scale and shows its position on the neck. By default this is the chosen maqam, quarter tones included: in Rast it tells you whether your E½♭ is well placed. Choose "12 semitones" for a classic chromatic tuner, without quarter tones. The circle shows the scale's notes ringed in gold and its quarter tones as small badges.`,tAim:`Target scale`,tChr:`12 semitones (chromatic)`,loF:`Too low: move your finger slightly towards the body`,hiF:`Too high: move your finger slightly towards the nut`,
   tuneTip:`Tip: first tune a reference string (often D3 or A2), then the others. The two strings of a course should sound in unison. In Auto mode, the tuner picks the string closest to what it hears. The circle shows the note played among the twelve semitones; the notes of the chosen scale (“Circle notes”) are ringed in gold.`},
- ar:{title:`العود والمقامات`,lead:`من أول نغمة إلى المقام كاملاً: تعلّم أن تغني وتعزف بدقة حتى ربع الصوت. اعرف موضع كل نغمة على زند العود، وأرهِف أذنك الموسيقية، واصقل صوتك بالتمارين والإيقاعات والمقطوعات.`,
+ ar:{title:`العود والمقامات`,lead:`غنِّ واعزف بدقة حتى ربع الصوت. اضبط نغمتك بالميكروفون، غناءً أو عزفاً على العود، ثم أرهِف أذنك الموسيقية: الأذن المطلقة لتمييز كل نغمة، والأذن النسبية لسماع المسافات والدرجات وأجناس المقامات. أداة عمل دقيقة للمغنين والعازفين المحترفين، ومتعة حقيقية لكل من يريد ببساطة أن يغني بنغمة صحيحة.`,
   tab_explore:`استكشاف`,tab_les:`دروس`,tab_note:`ابحث عن النغمة`,tab_ear:`بالأذن`,tab_abs:`الأذن المطلقة`,
   lab_maq:`المقامات العربية`,lab_mod:`السلالم الغربية`,ton:`القرار`,tun:`الدوزان`,names:`الأسماء`,lang:`اللغة`,qt:`كل مواضع أرباع الصوت`,
   level:`المستوى`,lv1:`1 · النغمات الطبيعية`,lv2:`2 · أنصاف الأصوات الاثنا عشر`,lv3:`3 · مع أرباع الصوت`,octv:`الديوان`,octVar:`متغيّر (3 و4)`,reset:`إعادة التصفير`,stats:`نتائجك لكل نغمة`,
